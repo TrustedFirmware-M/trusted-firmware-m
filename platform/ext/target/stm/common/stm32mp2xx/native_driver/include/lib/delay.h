@@ -6,11 +6,13 @@
 #ifndef  __DELAY_H__
 #define  __DELAY_H__
 
-#include <cmsis.h>
+#include <lib/timeout.h>
 
-/* TODO: must be defined with systick */
-__WEAK void udelay(unsigned long usec)
+void udelay(unsigned long usec);
+
+static inline void mdelay(unsigned long msec)
 {
-
+	udelay(USEC_PER_MSEC * msec);
 }
+
 #endif   /* ----- #ifndef __DELAY_H__  ----- */
