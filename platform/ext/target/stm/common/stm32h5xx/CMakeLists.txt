@@ -216,14 +216,6 @@ else()
     set(PREPROCESSOR_FILE ${STM_COMMON_DIR}/scripts/iar/preprocess.sh)
 endif()
 
-install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../platform/ext/target/stm/stm32h573i_dk/regression.sh
-         ${PREPROCESSOR_FILE}
-         ${STM_COMMON_DIR}/scripts/TFM_UPDATE.sh
-         ${STM_COMMON_DIR}/scripts/TFM_BIN2HEX.sh
-         ${STM_COMMON_DIR}/scripts/postbuild.sh
-         PERMISSIONS OWNER_EXECUTE OWNER_WRITE OWNER_READ
-         DESTINATION ${CMAKE_INSTALL_PREFIX} )
-
 install(FILES       ${CMAKE_CURRENT_LIST_DIR}/Device/Source/startup_stm32h5xx_ns.c
                     ${CMAKE_CURRENT_LIST_DIR}/Device/Source/Templates/system_stm32h5xx.c
         DESTINATION ${INSTALL_PLATFORM_NS_DIR}/Device/Source)

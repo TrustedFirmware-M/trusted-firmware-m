@@ -42,6 +42,15 @@ install(FILES
     ${STM32H573I_DK_DIR}/include/region_defs.h
     DESTINATION ${CMAKE_INSTALL_PREFIX}
 )
+
+install(FILES ${STM32H573I_DK_DIR}/regression.sh
+         ${PREPROCESSOR_FILE}
+         ${STM_COMMON_DIR}/scripts/TFM_UPDATE.sh
+         ${STM_COMMON_DIR}/scripts/TFM_BIN2HEX.sh
+         ${STM_COMMON_DIR}/scripts/postbuild.sh
+         PERMISSIONS OWNER_EXECUTE OWNER_WRITE OWNER_READ
+         DESTINATION ${CMAKE_INSTALL_PREFIX} )
+
 set (BL2_FILE_TO_PREPROCESS ${CMAKE_CURRENT_BINARY_DIR}/image_macros_to_preprocess_bl2.c)
 file(WRITE ${BL2_FILE_TO_PREPROCESS} ${BL2_PREPROCESSING})
 

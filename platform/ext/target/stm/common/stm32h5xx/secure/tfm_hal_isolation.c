@@ -72,7 +72,17 @@ const struct mpu_armv8m_region_cfg_t region_cfg[] = {
     {
         0, /* will be updated before using */
         (uint32_t)&REGION_NAME(Image$$, TFM_UNPRIV_CODE_START, $$RO$$Base),
+#if defined(BL2)
+        /* Keep the legacy BL2 limit
+         * (e.g. on STM32H573I-DK)
+         */
         FLASH_BASE_S + FLASH_AREA_0_OFFSET + FLASH_AREA_0_SIZE - 32,
+#else
+        /* Direct boot and OEMiROT use the exclusive end of the veneer
+         * reservation (e.g. on STM32H5F5J-DK).
+         */
+        CMSE_VENEER_REGION_START + CMSE_VENEER_REGION_SIZE,
+#endif /* defined(BL2) */
         MPU_ARMV8M_MAIR_ATTR_CODE_IDX,
         MPU_ARMV8M_XN_EXEC_OK,
         MPU_ARMV8M_AP_RO_PRIV_UNPRIV,
@@ -168,7 +178,12 @@ const struct mpu_armv8m_region_cfg_t region_cfg[] = {
     {
         0, /* will be updated before using */
         SRAM1_BASE_NS,
+#if defined(GTZC_MPCBB4) && defined(GTZC_MPCBB5)
+        /* SRAM1 to SRAM5 are contiguous in the Non-Secure space */
+        SRAM5_BASE_NS + SRAM5_SIZE,
+#else
         SRAM3_BASE_NS + SRAM3_SIZE,
+#endif /* defined(GTZC_MPCBB4) && defined(GTZC_MPCBB5) */
         MPU_ARMV8M_MAIR_ATTR_DATA_IDX,
         MPU_ARMV8M_XN_EXEC_NEVER,
         MPU_ARMV8M_AP_RW_PRIV_ONLY,
@@ -184,7 +199,14 @@ const struct mpu_armv8m_region_cfg_t region_cfg[] = {
     {
         0, /* will be updated before using */
         FLASH_BASE_NS,
+#if defined(STM32H5F5xx)
+        /* Cover the full Non-Secure flash alias. SAU and flash security
+         * attribution still apply to this address range.
+         */
+        FLASH_BASE_NS + FLASH_TOTAL_SIZE,
+#else
         FLASH_BASE_NS + FLASH_AREA_1_OFFSET + FLASH_AREA_1_SIZE - 32,
+#endif /* defined(STM32H5F5xx) */
         MPU_ARMV8M_MAIR_ATTR_DATANOCACHE_IDX,
         MPU_ARMV8M_XN_EXEC_NEVER,
         MPU_ARMV8M_AP_RO_PRIV_ONLY,
@@ -300,6 +322,16 @@ FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_set_up_static_boundaries(
     uFlowStage = FLOW_STAGE_CHK;
     gtzc_init_cfg();
     sau_and_idau_cfg();
+
+#if defined(STM32H5_DIRECT_BOOT)
+    /* TF-M is the first boot stage: start the HSI48 RNG clock and the HAL
+     * tick that BL2 or OEMiROT start otherwise. */
+    RCC->CR |= RCC_CR_HSI48ON;
+    while ((RCC->CR & RCC_CR_HSI48RDY) == 0U) {
+    }
+    SystemCoreClockUpdate();
+    (void)HAL_InitTick(TICK_INT_PRIORITY);
+#endif /* STM32H5_DIRECT_BOOT */
 
     /* Start HW randomization */
     if (RNG_Init()){

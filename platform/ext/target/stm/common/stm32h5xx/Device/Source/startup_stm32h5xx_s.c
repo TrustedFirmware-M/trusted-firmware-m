@@ -76,18 +76,18 @@ DEFAULT_IRQ_HANDLER(SysTick_Handler)
 DEFAULT_IRQ_HANDLER(WWDG_IRQHandler)
 DEFAULT_IRQ_HANDLER(PVD_AVD_IRQHandler)
 DEFAULT_IRQ_HANDLER(RTC_IRQHandler)
-#if defined(STM32H573xx) || defined (STM32H563xx)
+#if defined(STM32H573xx) || defined (STM32H563xx) || defined (STM32H5F5xx)
 DEFAULT_IRQ_HANDLER(RTC_S_IRQHandler)
 #endif
 DEFAULT_IRQ_HANDLER(TAMP_IRQHandler)
 DEFAULT_IRQ_HANDLER(RAMCFG_IRQHandler)
 DEFAULT_IRQ_HANDLER(FLASH_IRQHandler)
-#if defined(STM32H573xx) || defined (STM32H563xx)
+#if defined(STM32H573xx) || defined (STM32H563xx) || defined (STM32H5F5xx)
 DEFAULT_IRQ_HANDLER(FLASH_S_IRQHandler)
 #endif
 DEFAULT_IRQ_HANDLER(GTZC_IRQHandler)
 DEFAULT_IRQ_HANDLER(RCC_IRQHandler)
-#if defined(STM32H573xx) || defined (STM32H563xx)
+#if defined(STM32H573xx) || defined (STM32H563xx) || defined (STM32H5F5xx)
 DEFAULT_IRQ_HANDLER(RCC_S_IRQHandler)
 #endif
 DEFAULT_IRQ_HANDLER(EXTI0_IRQHandler)
@@ -115,7 +115,7 @@ DEFAULT_IRQ_HANDLER(GPDMA1_Channel5_IRQHandler)
 DEFAULT_IRQ_HANDLER(GPDMA1_Channel6_IRQHandler)
 DEFAULT_IRQ_HANDLER(GPDMA1_Channel7_IRQHandler)
 DEFAULT_IRQ_HANDLER(IWDG_IRQHandler)
-#ifdef STM32H573xx
+#if defined(STM32H573xx) || defined (STM32H5F5xx)
 DEFAULT_IRQ_HANDLER(SAES_IRQHandler)
 #endif
 DEFAULT_IRQ_HANDLER(ADC1_IRQHandler)
@@ -128,7 +128,7 @@ DEFAULT_IRQ_HANDLER(TIM1_TRG_COM_IRQHandler)
 DEFAULT_IRQ_HANDLER(TIM1_CC_IRQHandler)
 DEFAULT_IRQ_HANDLER(TIM2_IRQHandler)
 DEFAULT_IRQ_HANDLER(TIM3_IRQHandler)
-#if defined(STM32H573xx) || defined (STM32H563xx)
+#if defined(STM32H573xx) || defined (STM32H563xx) || defined (STM32H5F5xx)
 DEFAULT_IRQ_HANDLER(TIM4_IRQHandler)
 DEFAULT_IRQ_HANDLER(TIM5_IRQHandler)
 #endif
@@ -144,13 +144,13 @@ DEFAULT_IRQ_HANDLER(SPI3_IRQHandler)
 DEFAULT_IRQ_HANDLER(USART1_IRQHandler)
 DEFAULT_IRQ_HANDLER(USART2_IRQHandler)
 DEFAULT_IRQ_HANDLER(USART3_IRQHandler)
-#if defined(STM32H573xx) || defined (STM32H563xx)
+#if defined(STM32H573xx) || defined (STM32H563xx) || defined (STM32H5F5xx)
 DEFAULT_IRQ_HANDLER(UART4_IRQHandler)
 DEFAULT_IRQ_HANDLER(UART5_IRQHandler)
 #endif
 DEFAULT_IRQ_HANDLER(LPUART1_IRQHandler)
 DEFAULT_IRQ_HANDLER(LPTIM1_IRQHandler)
-#if defined(STM32H573xx) || defined (STM32H563xx)
+#if defined(STM32H573xx) || defined (STM32H563xx) || defined (STM32H5F5xx)
 DEFAULT_IRQ_HANDLER(TIM8_BRK_IRQHandler)
 DEFAULT_IRQ_HANDLER(TIM8_UP_IRQHandler)
 DEFAULT_IRQ_HANDLER(TIM8_TRG_COM_IRQHandler)
@@ -158,14 +158,14 @@ DEFAULT_IRQ_HANDLER(TIM8_CC_IRQHandler)
 DEFAULT_IRQ_HANDLER(ADC2_IRQHandler)
 #endif
 DEFAULT_IRQ_HANDLER(LPTIM2_IRQHandler)
-#if defined(STM32H573xx) || defined (STM32H563xx)
+#if defined(STM32H573xx) || defined (STM32H563xx) || defined (STM32H5F5xx)
 DEFAULT_IRQ_HANDLER(TIM15_IRQHandler)
 DEFAULT_IRQ_HANDLER(TIM16_IRQHandler)
 DEFAULT_IRQ_HANDLER(TIM17_IRQHandler)
 #endif
 DEFAULT_IRQ_HANDLER(OTG_FS_IRQHandler)
 DEFAULT_IRQ_HANDLER(CRS_IRQHandler)
-#if defined(STM32H573xx) || defined (STM32H563xx)
+#if defined(STM32H573xx) || defined (STM32H563xx) || defined (STM32H5F5xx)
 DEFAULT_IRQ_HANDLER(UCPD1_IRQHandler)
 DEFAULT_IRQ_HANDLER(FMC_IRQHandler)
 DEFAULT_IRQ_HANDLER(OCTOSPI1_IRQHandler)
@@ -189,7 +189,7 @@ DEFAULT_IRQ_HANDLER(GPDMA2_Channel4_IRQHandler)
 DEFAULT_IRQ_HANDLER(GPDMA2_Channel5_IRQHandler)
 DEFAULT_IRQ_HANDLER(GPDMA2_Channel6_IRQHandler)
 DEFAULT_IRQ_HANDLER(GPDMA2_Channel7_IRQHandler)
-#if defined(STM32H573xx) || defined (STM32H563xx)
+#if defined(STM32H573xx) || defined (STM32H563xx) || defined (STM32H5F5xx)
 DEFAULT_IRQ_HANDLER(UART7_IRQHandler)
 DEFAULT_IRQ_HANDLER(UART8_IRQHandler)
 DEFAULT_IRQ_HANDLER(UART9_IRQHandler)
@@ -202,7 +202,7 @@ DEFAULT_IRQ_HANDLER(I3C2_ER_IRQHandler)
 #endif
 DEFAULT_IRQ_HANDLER(FPU_IRQHandler)
 DEFAULT_IRQ_HANDLER(ICACHE_IRQHandler)
-#if defined(STM32H573xx) || defined (STM32H563xx)
+#if defined(STM32H573xx) || defined (STM32H563xx) || defined (STM32H5F5xx)
 DEFAULT_IRQ_HANDLER(DCACHE_IRQHandler)
 DEFAULT_IRQ_HANDLER(ETH_IRQHandler)
 DEFAULT_IRQ_HANDLER(ETH_WKUP_IRQHandler)
@@ -214,15 +214,15 @@ DEFAULT_IRQ_HANDLER(FMAC_IRQHandler)
 #endif
 DEFAULT_IRQ_HANDLER(DTS_IRQHandler)
 DEFAULT_IRQ_HANDLER(RNG_IRQHandler)
-#ifdef STM32H573xx
+#if defined(STM32H573xx) || defined (STM32H5F5xx)
 DEFAULT_IRQ_HANDLER(OTFDEC1_IRQHandler)
 DEFAULT_IRQ_HANDLER(AES_IRQHandler)
 #endif
 DEFAULT_IRQ_HANDLER(HASH_IRQHandler)
-#ifdef STM32H573xx
+#if defined(STM32H573xx) || defined (STM32H5F5xx)
 DEFAULT_IRQ_HANDLER(PKA_IRQHandler)
 #endif
-#if defined(STM32H573xx) || defined (STM32H563xx)
+#if defined(STM32H573xx) || defined (STM32H563xx) || defined (STM32H5F5xx)
 DEFAULT_IRQ_HANDLER(CEC_IRQHandler)
 DEFAULT_IRQ_HANDLER(TIM12_IRQHandler)
 DEFAULT_IRQ_HANDLER(TIM13_IRQHandler)
@@ -230,7 +230,7 @@ DEFAULT_IRQ_HANDLER(TIM14_IRQHandler)
 #endif
 DEFAULT_IRQ_HANDLER(I3C1_EV_IRQHandler)
 DEFAULT_IRQ_HANDLER(I3C1_ER_IRQHandler)
-#if defined(STM32H573xx) || defined (STM32H563xx)
+#if defined(STM32H573xx) || defined (STM32H563xx) || defined (STM32H5F5xx)
 DEFAULT_IRQ_HANDLER(I2C4_EV_IRQHandler)
 DEFAULT_IRQ_HANDLER(I2C4_ER_IRQHandler)
 DEFAULT_IRQ_HANDLER(LPTIM3_IRQHandler)
@@ -238,6 +238,40 @@ DEFAULT_IRQ_HANDLER(LPTIM4_IRQHandler)
 DEFAULT_IRQ_HANDLER(LPTIM5_IRQHandler)
 DEFAULT_IRQ_HANDLER(LPTIM6_IRQHandler)
 #endif
+#if defined (STM32H5F5xx)
+DEFAULT_IRQ_HANDLER(I3C2_EV_IRQHandler)
+DEFAULT_IRQ_HANDLER(I3C2_ER_IRQHandler)
+DEFAULT_IRQ_HANDLER(COMP_IRQHandler)
+DEFAULT_IRQ_HANDLER(DMA2D_IRQHandler)
+DEFAULT_IRQ_HANDLER(JPEG_IRQHandler)
+DEFAULT_IRQ_HANDLER(GPDMA1_Channel8_IRQHandler)
+DEFAULT_IRQ_HANDLER(GPDMA1_Channel9_IRQHandler)
+DEFAULT_IRQ_HANDLER(GPDMA1_Channel10_IRQHandler)
+DEFAULT_IRQ_HANDLER(GPDMA1_Channel11_IRQHandler)
+DEFAULT_IRQ_HANDLER(GPDMA2_Channel8_IRQHandler)
+DEFAULT_IRQ_HANDLER(GPDMA2_Channel9_IRQHandler)
+DEFAULT_IRQ_HANDLER(GPDMA2_Channel10_IRQHandler)
+DEFAULT_IRQ_HANDLER(GPDMA2_Channel11_IRQHandler)
+DEFAULT_IRQ_HANDLER(GFXTIM_IRQHandler)
+DEFAULT_IRQ_HANDLER(LCD_IRQHandler)
+DEFAULT_IRQ_HANDLER(LCD_GBL_ERROR_IRQHandler)
+DEFAULT_IRQ_HANDLER(PLAY1_IRQHandler)
+DEFAULT_IRQ_HANDLER(PLAY1_S_IRQHandler)
+DEFAULT_IRQ_HANDLER(ADC3_IRQHandler)
+DEFAULT_IRQ_HANDLER(OCTOSPI2_IRQHandler)
+DEFAULT_IRQ_HANDLER(OTFDEC2_IRQHandler)
+DEFAULT_IRQ_HANDLER(FDCAN3_IT0_IRQHandler)
+DEFAULT_IRQ_HANDLER(FDCAN3_IT1_IRQHandler)
+DEFAULT_IRQ_HANDLER(MDF1_FLT0_IRQHandler)
+DEFAULT_IRQ_HANDLER(MDF1_FLT1_IRQHandler)
+DEFAULT_IRQ_HANDLER(MDF1_FLT2_IRQHandler)
+DEFAULT_IRQ_HANDLER(MDF1_FLT3_IRQHandler)
+DEFAULT_IRQ_HANDLER(MDF1_FLT4_IRQHandler)
+DEFAULT_IRQ_HANDLER(MDF1_FLT5_IRQHandler)
+DEFAULT_IRQ_HANDLER(ADF1_FLT0_IRQHandler)
+DEFAULT_IRQ_HANDLER(OTG_HS_IRQHandler)
+#endif
+
 /*----------------------------------------------------------------------------
   Exception / Interrupt Vector table
  *----------------------------------------------------------------------------*/
@@ -268,7 +302,7 @@ extern const pFunc __VECTOR_TABLE[];
   WWDG_IRQHandler,                  /*   0: Window WatchDog */
   PVD_AVD_IRQHandler,               /*   1: PVD/AVD through EXTI Line detection Interrupt */
   RTC_IRQHandler,                   /*   2: RTC non-secure interrupt */
-#if defined(STM32H573xx) || defined (STM32H563xx)
+#if defined(STM32H573xx) || defined (STM32H563xx) || defined (STM32H5F5xx)
   RTC_S_IRQHandler,                 /*   3: RTC secure interrupt */
 #else
   0,                                /*   3: Reserved */
@@ -276,14 +310,14 @@ extern const pFunc __VECTOR_TABLE[];
   TAMP_IRQHandler,                  /*   4: Tamper non-secure interrupt  */
   RAMCFG_IRQHandler,                /*   5: RAMCFG global */
   FLASH_IRQHandler,                 /*   6: FLASH non-secure global interrupt */
-#if defined(STM32H573xx) || defined (STM32H563xx)
+#if defined(STM32H573xx) || defined (STM32H563xx) || defined (STM32H5F5xx)
   FLASH_S_IRQHandler,               /*   7: FLASH secure global interrupt */
 #else
   0,                                /*   7: Reserved */
 #endif
   GTZC_IRQHandler,                  /*   8: Global TrustZone Controller interrupt */
   RCC_IRQHandler,                   /*   9: RCC non-secure global interrupt */
-#if defined(STM32H573xx) || defined (STM32H563xx)
+#if defined(STM32H573xx) || defined (STM32H563xx) || defined (STM32H5F5xx)
   RCC_S_IRQHandler,                 /*  10: RCC secure global interrupt */
 #else
   0,                                /*  10: Reserved */
@@ -313,7 +347,7 @@ extern const pFunc __VECTOR_TABLE[];
   GPDMA1_Channel6_IRQHandler,       /*  33: GPDMA1 Channel 6 global interrupt */
   GPDMA1_Channel7_IRQHandler,       /*  34: GPDMA1 Channel 7 global interrupt */
   IWDG_IRQHandler,                  /*  35: IWDG global interrupt */
-#ifdef STM32H573xx
+#if defined(STM32H573xx) || defined (STM32H5F5xx)
   SAES_IRQHandler,                  /*  36: SAES global interrupt */
 #else
   0,                                /*  36: Reserved */
@@ -328,7 +362,7 @@ extern const pFunc __VECTOR_TABLE[];
   TIM1_CC_IRQHandler,               /*  44: TIM1 Capture Compare interrupt */
   TIM2_IRQHandler,                  /*  45: TIM2 global interrupt */
   TIM3_IRQHandler,                  /*  46: TIM3 global interrupt */
-#if defined(STM32H573xx) || defined (STM32H563xx)
+#if defined(STM32H573xx) || defined (STM32H563xx) || defined (STM32H5F5xx)
   TIM4_IRQHandler,                  /*  47: TIM4 global interrupt */
   TIM5_IRQHandler,                  /*  48: TIM5 global interrupt */
 #else
@@ -347,7 +381,7 @@ extern const pFunc __VECTOR_TABLE[];
   USART1_IRQHandler,                /*  58: USART1 global interrupt */
   USART2_IRQHandler,                /*  59: USART2 global interrupt */
   USART3_IRQHandler,                /*  60: USART3 global interrupt */
-#if defined(STM32H573xx) || defined (STM32H563xx)
+#if defined(STM32H573xx) || defined (STM32H563xx) || defined (STM32H5F5xx)
   UART4_IRQHandler,                 /*  61: UART4 global interrupt */
   UART5_IRQHandler,                 /*  62: UART5 global interrupt */
 #else
@@ -356,7 +390,7 @@ extern const pFunc __VECTOR_TABLE[];
 #endif
   LPUART1_IRQHandler,               /*  63: LPUART1 global interrupt */
   LPTIM1_IRQHandler,                /*  64: LPTIM1 global interrupt */
-#if defined(STM32H573xx) || defined (STM32H563xx)
+#if defined(STM32H573xx) || defined (STM32H563xx) || defined (STM32H5F5xx)
   TIM8_BRK_IRQHandler,              /*  65: TIM8 Break interrupt */
   TIM8_UP_IRQHandler,               /*  66: TIM8 Update interrupt */
   TIM8_TRG_COM_IRQHandler,          /*  67: TIM8 Trigger and Commutation interrupt */
@@ -370,7 +404,7 @@ extern const pFunc __VECTOR_TABLE[];
   0,                                /*  69: Reserved */
 #endif
   LPTIM2_IRQHandler,                /*  70: LPTIM2 global interrupt */
-#if defined(STM32H573xx) || defined (STM32H563xx)
+#if defined(STM32H573xx) || defined (STM32H563xx) || defined (STM32H5F5xx)
   TIM15_IRQHandler,                 /*  71: TIM15 global interrupt */
   TIM16_IRQHandler,                 /*  72: TIM16 global interrupt */
   TIM17_IRQHandler,                 /*  73: TIM17 global interrupt */
@@ -381,7 +415,7 @@ extern const pFunc __VECTOR_TABLE[];
 #endif
   OTG_FS_IRQHandler,                /*  74: USB OTG FS global interrupt */
   CRS_IRQHandler,                   /*  75: CRS global interrupt */
-#if defined(STM32H573xx) || defined (STM32H563xx)
+#if defined(STM32H573xx) || defined (STM32H563xx) || defined (STM32H5F5xx)
   UCPD1_IRQHandler,                 /*  76: UCPD1 global interrupt */
   FMC_IRQHandler,                   /*  77: FMC global interrupt */
   OCTOSPI1_IRQHandler,              /*  78: OctoSPI1 global interrupt */
@@ -420,7 +454,7 @@ extern const pFunc __VECTOR_TABLE[];
   GPDMA2_Channel5_IRQHandler,       /*  95: GPDMA2 Channel 5 global interrupt */
   GPDMA2_Channel6_IRQHandler,       /*  96: GPDMA2 Channel 6 global interrupt */
   GPDMA2_Channel7_IRQHandler,       /*  97: GPDMA2 Channel 7 global interrupt */
-#if defined(STM32H573xx) || defined (STM32H563xx)
+#if defined(STM32H573xx) || defined (STM32H563xx) || defined (STM32H5F5xx)
   UART7_IRQHandler,                 /*  98: UART7 global interrupt */
   UART8_IRQHandler,                 /*  99: UART8 global interrupt */
   UART9_IRQHandler,                 /* 100: UART9 global interrupt */
@@ -435,7 +469,7 @@ extern const pFunc __VECTOR_TABLE[];
 #endif
   FPU_IRQHandler,                   /* 103: FPU global interrupt */
   ICACHE_IRQHandler,                /* 104: Instruction cache global interrupt */
-#if defined(STM32H573xx) || defined (STM32H563xx)
+#if defined(STM32H573xx) || defined (STM32H563xx) || defined (STM32H5F5xx)
   DCACHE_IRQHandler,                /* 105: Data cache global interrupt */
   ETH_IRQHandler,                   /* 106: Ethernet global interrupt */
   ETH_WKUP_IRQHandler,              /* 107: Ethernet Wakeup global interrupt */
@@ -456,7 +490,7 @@ extern const pFunc __VECTOR_TABLE[];
 #endif
   DTS_IRQHandler,                   /* 113: DTS global interrupt */
   RNG_IRQHandler,                   /* 114: RNG global interrupt */
-#ifdef STM32H573xx
+#if defined(STM32H573xx) || defined (STM32H5F5xx)
   OTFDEC1_IRQHandler,               /* 115: OTFDEC1 global interrupt */
   AES_IRQHandler,                   /* 116: AES global interrupt */
 #else
@@ -464,12 +498,12 @@ extern const pFunc __VECTOR_TABLE[];
   0,                                /* 116: Reserved */
 #endif
   HASH_IRQHandler,                  /* 117: HASH global interrupt */
-#ifdef STM32H573xx
+#if defined(STM32H573xx) || defined (STM32H5F5xx)
   PKA_IRQHandler,                   /* 118: PKA global interrupt */
 #else
   0,                                /* 118: Reserved */
 #endif
-#if defined(STM32H573xx) || defined (STM32H563xx)
+#if defined(STM32H573xx) || defined (STM32H563xx) || defined (STM32H5F5xx)
   CEC_IRQHandler,                   /* 119: CEC global interrupt */
   TIM12_IRQHandler,                 /* 120: TIM12 global interrupt */
   TIM13_IRQHandler,                 /* 121: TIM13 global interrupt */
@@ -482,7 +516,7 @@ extern const pFunc __VECTOR_TABLE[];
 #endif
   I3C1_EV_IRQHandler,               /* 123: I3C1 event interrupt */
   I3C1_ER_IRQHandler,               /* 124: I3C1 error interrupt */
-#if defined(STM32H573xx) || defined (STM32H563xx)
+#if defined(STM32H573xx) || defined (STM32H563xx) || defined (STM32H5F5xx)
   I2C4_EV_IRQHandler,               /* 125: I2C4 event interrupt */
   I2C4_ER_IRQHandler,               /* 126: I2C4 error interrupt */
   LPTIM3_IRQHandler,                /* 127: LPTIM3 global interrupt */
@@ -496,6 +530,39 @@ extern const pFunc __VECTOR_TABLE[];
   0,                                /* 128: Reserved */
   0,                                /* 129: Reserved */
   0,                                /* 130: Reserved */
+#endif
+#if defined (STM32H5F5xx)
+  I3C2_EV_IRQHandler,               /* 131: I3C2_EV interrupt */
+  I3C2_ER_IRQHandler,               /* 132: I3C2_ER interrupt */
+  COMP_IRQHandler,                  /* 133: COMP interrupt */
+  DMA2D_IRQHandler,                 /* 134: DMA2D interrupt */
+  JPEG_IRQHandler,                  /* 135: JPEG interrupt */
+  GPDMA1_Channel8_IRQHandler,       /* 136: GPDMA1_Channel8 interrupt */
+  GPDMA1_Channel9_IRQHandler,       /* 137: GPDMA1_Channel9 interrupt */
+  GPDMA1_Channel10_IRQHandler,      /* 138: GPDMA1_Channel10 interrupt */
+  GPDMA1_Channel11_IRQHandler,      /* 139: GPDMA1_Channel11 interrupt */
+  GPDMA2_Channel8_IRQHandler,       /* 140: GPDMA2_Channel8 interrupt */
+  GPDMA2_Channel9_IRQHandler,       /* 141: GPDMA2_Channel9 interrupt */
+  GPDMA2_Channel10_IRQHandler,      /* 142: GPDMA2_Channel10 interrupt */
+  GPDMA2_Channel11_IRQHandler,      /* 143: GPDMA2_Channel11 interrupt */
+  GFXTIM_IRQHandler,                /* 144: GFXTIM interrupt */
+  LCD_IRQHandler,                   /* 145: LCD interrupt */
+  LCD_GBL_ERROR_IRQHandler,         /* 146: LCD_GBL_ERROR interrupt */
+  PLAY1_IRQHandler,                 /* 147: PLAY1 interrupt */
+  PLAY1_S_IRQHandler,               /* 148: PLAY1_S interrupt */
+  ADC3_IRQHandler,                  /* 149: ADC3 interrupt */
+  OCTOSPI2_IRQHandler,              /* 150: OCTOSPI2 interrupt */
+  OTFDEC2_IRQHandler,               /* 151: OTFDEC2 interrupt */
+  FDCAN3_IT0_IRQHandler,            /* 152: FDCAN3_IT0 interrupt */
+  FDCAN3_IT1_IRQHandler,            /* 153: FDCAN3_IT1 interrupt */
+  MDF1_FLT0_IRQHandler,             /* 154: MDF1_FLT0 interrupt */
+  MDF1_FLT1_IRQHandler,             /* 155: MDF1_FLT1 interrupt */
+  MDF1_FLT2_IRQHandler,             /* 156: MDF1_FLT2 interrupt */
+  MDF1_FLT3_IRQHandler,             /* 157: MDF1_FLT3 interrupt */
+  MDF1_FLT4_IRQHandler,             /* 158: MDF1_FLT4 interrupt */
+  MDF1_FLT5_IRQHandler,             /* 159: MDF1_FLT5 interrupt */
+  ADF1_FLT0_IRQHandler,             /* 160: ADF1_FLT0 interrupt */
+  OTG_HS_IRQHandler,                /* 161: OTG_HS interrupt */
 #endif
 };
 
@@ -534,6 +601,25 @@ void Reset_Handler(void)
 #endif
 
   SCB->VTOR = (uint32_t) &__VECTOR_TABLE[0];
+
+#if defined(STM32H5_DIRECT_BOOT)
+  /* TF-M is the first boot stage. A tamper event left in the backup domain
+   * by a previous configuration would trap in TAMP_IRQHandler, so reset the
+   * backup domain to clear it, as BL2 does. */
+  PWR->DBPCR |= PWR_DBPCR_DBP;
+  RCC->APB3ENR |= RCC_APB3ENR_RTCAPBEN;
+  tmp = RCC->APB3ENR;
+  (void)tmp;
+  if (TAMP->SR != 0U)
+  {
+    RCC->BDCR |= RCC_BDCR_VSWRST;
+    RCC->BDCR &= ~RCC_BDCR_VSWRST;
+    while (TAMP->SR != 0U)
+    {
+    }
+  }
+  NVIC_ClearPendingIRQ(TAMP_IRQn);
+#endif /* STM32H5_DIRECT_BOOT */
 
   /* Tamp IRQ prio is set to highest , and IRQ is enabled */
   NVIC_SetPriority(TAMP_IRQn, 0);

@@ -14,6 +14,7 @@ This document contains SOC and boards supported by stm32.
     nucleo_u3c5zi_q/readme.rst
     stm32l562e_dk/readme.rst
     stm32h573i_dk/readme.rst
+    stm32h5f5j_dk/readme.rst
     stm32wba65i-dk/readme.rst
     stm32mp2/readme.rst
 
