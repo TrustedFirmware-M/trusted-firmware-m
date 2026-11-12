@@ -1,5 +1,5 @@
 ;/*
-; * Copyright (c) 2021-2024 Arm Limited. All rights reserved.
+; * Copyright (c) 2021-2024, 2026 Arm Limited and/or its affiliates <open-source-office@arm.com>
 ; *
 ; * Licensed under the Apache License, Version 2.0 (the "License");
 ; * you may not use this file except in compliance with the License.
@@ -39,6 +39,9 @@ SECTIONS
         __vectors_end = .;
 
         *(.text*)
+
+#include "atfe/tfm_boot_startup_tables.ld"
+
         *(.rodata*)
     } > FLASH
 
@@ -63,9 +66,11 @@ SECTIONS
     . = BL1_2_DATA_START;
     Image$$BL1_2_ER_DATA_START$$Base = .;
 
-    .data : AT (__etext)
+    /* The startup routine copies .data in 32-bit words. */
+    .data : AT (__etext) ALIGN(4)
     {
         *(.data*)
+        . = ALIGN(4);
     } > RAM
     __data_start = ADDR(.data);
     __data_source = LOADADDR(.data);

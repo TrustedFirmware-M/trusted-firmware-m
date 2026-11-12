@@ -45,25 +45,11 @@ SECTIONS
 
         *(.text*)
 
-        /* .copy.table */
-        . = ALIGN(4);
-        __copy_table_start__ = .;
 #ifdef CODE_SHARING
-        LONG (LOADADDR(.tfm_shared_symbols))
-        LONG (ADDR(.tfm_shared_symbols))
-        LONG (SIZEOF(.tfm_shared_symbols) / 4)    /* Aligment checked after the section */
+#define TFM_BOOT_COPY_SHARED_SYMBOLS
 #endif
-        LONG (LOADADDR(.data))
-        LONG (ADDR(.data))
-        LONG (SIZEOF(.data) / 4)    /* Aligment checked after the section */
-        __copy_table_end__ = .;
-
-        /* .zero.table */
-        . = ALIGN(4);
-        __zero_table_start__ = .;
-        LONG (ADDR(.bss))
-        LONG (SIZEOF(.bss) / 4)    /* Aligment checked after the section */
-        __zero_table_end__ = .;
+#include "atfe/tfm_boot_startup_tables.ld"
+#undef TFM_BOOT_COPY_SHARED_SYMBOLS
 
         *(.rodata*)
     } > FLASH
