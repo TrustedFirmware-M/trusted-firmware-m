@@ -795,10 +795,8 @@ static int stm32_risaf_init(const struct device *dev)
 
 out:
 	clk_disable(clk);
-	if (err) {
-		EMSG("[%s] [LBA-%s] err:%d\n", dev->name, __func__, err);
+	if (err)
 		panic();
-	}
 
 out_access:
 	/* release firewall access right */
