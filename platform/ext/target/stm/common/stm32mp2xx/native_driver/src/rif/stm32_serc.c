@@ -60,6 +60,7 @@ struct stm32_serc_config {
 
 struct stm32_serc_data {
 	uint8_t num_ilac;
+	struct clk* clk;
 };
 
 static void stm32_serc_get_hwconfig(const struct device *dev)
@@ -119,12 +120,12 @@ static irqreturn_t stm32_serc_isr(void *data)
 	return IRQ_HANDLED;
 }
 
-static int stm32_serc_setup(const struct device *dev)
+static void stm32_serc_setup(const struct device *dev)
 {
 	const struct stm32_serc_config *drv_cfg = dev_get_config(dev);
 	struct stm32_serc_data *drv_data = dev_get_data(dev);
 	int nreg = div_round_up(drv_data->num_ilac, _PERIPH_IDS_PER_REG);
-	int err, i = 0;
+	int i;
 
 	for (i = 0; i < nreg; i++) {
 		uint32_t reg_ofst = drv_cfg->base + sizeof(uint32_t) * i;
@@ -144,40 +145,77 @@ static int stm32_serc_setup(const struct device *dev)
 			     BIT(bit_ofst));
 	}
 
-	err = interrupt_request(drv_cfg->int_spec, (void *)dev, stm32_serc_isr, IRQF_NONE);
-	if (err)
-		return err;
-
 	mmio_setbits_32(drv_cfg->base + _SERC_ENABLE, _SERC_ENABLE_SERFEN);
-
-	return 0;
 }
 
 static int stm32_serc_init(const struct device *dev)
 {
 	const struct stm32_serc_config *drv_cfg = dev_get_config(dev);
-	struct clk *clk;
+	struct stm32_serc_data *drv_data = dev_get_data(dev);
 	int err;
 
-	clk = clk_get(drv_cfg->clk_dev, drv_cfg->clk_subsys);
-	if (!clk)
+	err = interrupt_request(drv_cfg->int_spec, (void *)dev, stm32_serc_isr, IRQF_NONE);
+	if (err)
+		return err;
+
+	drv_data->clk = clk_get(drv_cfg->clk_dev, drv_cfg->clk_subsys);
+	if (!drv_data->clk)
 		return -ENODEV;
 
-	err = clk_enable(clk);
+	err = clk_enable(drv_data->clk);
 	if (err)
 		return err;
 
 	stm32_serc_get_hwconfig(dev);
+	stm32_serc_setup(dev);
 
-	return stm32_serc_setup(dev);
+	return 0;
 }
 
 #ifdef CONFIG_PM_DEVICE
+static int stm32_serc_pm_suspend(const struct device *dev)
+{
+	const struct stm32_serc_data *drv_data = dev_get_data(dev);
+	const struct stm32_serc_config *drv_cfg = dev_get_config(dev);
+
+	mmio_clrbits_32(drv_cfg->base + _SERC_ENABLE, _SERC_ENABLE_SERFEN);
+	interrupt_disable(drv_cfg->int_spec);
+	clk_disable(drv_data->clk);
+
+	return 0;
+}
+
+static int stm32_serc_pm_resume(const struct device *dev)
+{
+	const struct stm32_serc_data *drv_data = dev_get_data(dev);
+	const struct stm32_serc_config *drv_cfg = dev_get_config(dev);
+
+	err = clk_enable(drv_data->clk);
+	if (err)
+		return err;
+
+	err = stm32_serc_setup(dev);
+	if (err)
+		return err;
+
+	return interrupt_enable(drv_cfg->int_spec);
+}
+
 static int stm32_serc_pm_action(const struct device *dev,
 				enum pm_device_action action, uint32_t pm_hint)
 {
-	if (action == PM_DEVICE_ACTION_RESUME && PM_HINT_IS_STATE(pm_hint, CONTEXT))
-		return stm32_serc_init(dev);
+	if (!PM_HINT_IS_STATE(pm_hint, CONTEXT))
+		return 0;
+
+	switch (action) {
+	case PM_DEVICE_ACTION_SUSPEND:
+		return stm32_serc_pm_suspend(dev);
+	case PM_DEVICE_ACTION_RESUME:
+		return stm32_serc_pm_resume(dev);
+	default:
+		EMSG("unsupported pm action %d\r\n", action);
+		return -ENOTSUP;
+	}
 
 	return 0;
 }
