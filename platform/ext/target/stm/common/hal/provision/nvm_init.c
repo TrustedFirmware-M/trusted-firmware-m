@@ -25,7 +25,7 @@
 
 
 #if defined(__ICCARM__)
-__root 
+__root
 #endif
 #if defined(__ICCARM__)
 #pragma default_function_attributes = @ ".BL2_NVM_Const"

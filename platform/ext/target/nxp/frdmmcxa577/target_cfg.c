@@ -220,8 +220,8 @@ static void trdc_configs(void)
 
     (void)memset(&mbcBlockConfig, 0, sizeof(mbcBlockConfig));
     mbcBlockConfig.memoryAccessControlSelect = TRDC_ACCESS_CONTROL_POLICY_NS_INDEX;
-    /* MBC on this chip can't distinguish secure privilege, secure user, non-secure privilege, 
-    and non- secure user, when there is an access to flash, and MBC treat all access to flash 
+    /* MBC on this chip can't distinguish secure privilege, secure user, non-secure privilege,
+    and non- secure user, when there is an access to flash, and MBC treat all access to flash
     as secure user level. Because of it, SUR/SUW/SUX bits in MBC Global Access Control registers
     control the permission to flash. User should not set the NonSecure Enable (NSE) bits in
     MBC Global Access Control registe */

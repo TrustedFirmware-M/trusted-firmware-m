@@ -381,10 +381,10 @@ void init_cycfg_clocks(void)
 {
     /* Set worst case memory wait states (! ultra low power, 180 MHz), will update at the end */
     Cy_SysLib_SetWaitStates(false, 180UL);
-    
+
     /* Unlock WDT to be able to modify LFCLK registers */
     Cy_WDT_Unlock();
-    
+
     #ifdef CY_CFG_PWR_ENABLED
         #ifdef CY_CFG_PWR_INIT
             init_cycfg_power();
@@ -392,49 +392,49 @@ void init_cycfg_clocks(void)
             #warning Power system will not be configured. Update power personality to v1.20 or later.
         #endif /* CY_CFG_PWR_INIT */
     #endif /* CY_CFG_PWR_ENABLED */
-    
+
     #if defined(CORE_NAME_CM33_0)
     /* Disable FLL */
     #ifdef CY_CFG_SYSCLK_FLL_ENABLED
         Cy_SysClk_FllDeInit();
     #endif
-    
+
     /* Enable all source clocks */
     #ifdef CY_CFG_SYSCLK_PILO_ENABLED
         Cy_SysClk_PiloInit();
     #endif
-    
+
     #ifdef CY_CFG_SYSCLK_WCO_ENABLED
         Cy_SysClk_WcoInit();
     #endif
-    
+
     #ifdef CY_CFG_SYSCLK_ECO_ENABLED
         Cy_SysClk_EcoInit();
     #endif
-    
+
     #ifdef CY_CFG_SYSCLK_CLKLF_ENABLED
         Cy_SysClk_ClkLfInit();
     #endif
-    
+
     #ifdef CY_CFG_SYSCLK_EXTCLK_ENABLED
         Cy_SysClk_ExtClkInit();
     #endif
-    
+
     #ifdef CY_CFG_SYSCLK_IHO_ENABLED
         Cy_SysClk_IhoInit();
     #endif
-    
+
     #ifdef CY_CFG_SYSCLK_ALTHF_ENABLED
         Cy_SysClk_AltHfInit();
     #endif
-    
+
     #if defined (SRSS_PLL_250M_0_PATH_NUM) && !defined (CY_CFG_SYSCLK_DPLL_LP0_ENABLED)
         Cy_SysClk_PllDisable(SRSS_PLL_250M_0_PATH_NUM);
     #endif
     #if defined (SRSS_PLL_250M_1_PATH_NUM) && !defined (CY_CFG_SYSCLK_DPLL_LP1_ENABLED)
         Cy_SysClk_PllDisable(SRSS_PLL_250M_1_PATH_NUM);
     #endif
-    
+
     /* Configure Path Clocks */
     #ifdef CY_CFG_SYSCLK_CLKPATH1_ENABLED
         Cy_SysClk_ClkPath1Init();
@@ -481,7 +481,7 @@ void init_cycfg_clocks(void)
     #ifdef CY_CFG_SYSCLK_CLKPATH15_ENABLED
         Cy_SysClk_ClkPath15Init();
     #endif
-    
+
     /* Configure and enable PLLs */
     #ifdef CY_CFG_SYSCLK_DPLL_LP0_ENABLED
         Cy_SysClk_Dpll_Lp0_Init();
@@ -535,72 +535,72 @@ void init_cycfg_clocks(void)
     #ifdef CY_CFG_SYSCLK_CLKHF15_ENABLED
         Cy_SysClk_ClkHf15Init();
     #endif
-    
+
     /* Configure miscellaneous clocks */
     #ifdef CY_CFG_SYSCLK_CLKALTSYSTICK_ENABLED
         Cy_SysClk_ClkAltSysTickInit();
     #endif
-    
+
     #ifdef CY_CFG_SYSCLK_CLKPUMP_ENABLED
         Cy_SysClk_ClkPumpInit();
     #endif
-    
+
     #ifdef CY_CFG_SYSCLK_CLKBAK_ENABLED
         Cy_SysClk_ClkBakInit();
     #endif
-    
+
     /* Configure default enabled clocks */
     #ifdef CY_CFG_SYSCLK_ILO_ENABLED
         Cy_SysClk_IloInit();
     #endif
-    
+
     #ifndef CY_CFG_SYSCLK_IMO_ENABLED
         #error the IMO must be enabled for proper chip operation
     #endif
-    
+
     #ifdef CY_CFG_SYSCLK_MFO_ENABLED
         Cy_SysClk_MfoInit();
     #endif
-    
+
     #ifdef CY_CFG_SYSCLK_CLKMF_ENABLED
         Cy_SysClk_ClkMfInit();
     #endif
-    
+
     #ifdef CY_CFG_SYSCLK_CLKPWR_ENABLED
         Cy_SysClk_ClkPwrInit();
     #endif
-    
+
     #ifdef CY_CFG_SYSCLK_CLKPATH0_ENABLED
         Cy_SysClk_ClkPath0Init();
     #endif
-    
+
     /* Configure and enable FLL */
     #ifdef CY_CFG_SYSCLK_FLL_ENABLED
         Cy_SysClk_FllInit();
     #endif
-    
+
     Cy_SysClk_ClkHf0Init();
-    
+
     /* Disable Unused Clock Sources */
     #ifndef CY_CFG_SYSCLK_IHO_ENABLED
         Cy_SysClk_IhoDisable();
     #endif
-    
+
     /* Set accurate flash wait states */
     #if (defined (CY_CFG_PWR_ENABLED) && defined (CY_CFG_SYSCLK_CLKHF0_ENABLED))
         Cy_SysLib_SetWaitStates(CY_CFG_PWR_USING_ULP != 0, CY_CFG_SYSCLK_CLKHF0_FREQ_MHZ);
     #endif
-    
+
     #if defined(CY_CFG_SYSCLK_ECO_PRESCALER_ENABLED)
         Cy_SysClk_EcoPrescalerInit();
     #endif /* defined (CY_CFG_SYSCLK_ECO_PRESCALER_ENABLED) */
-    
+
     #endif /* defined(CORE_NAME_CM33_0) */
-    
+
     #ifdef CY_CFG_SYSCLK_CLKALTSYSTICK_ENABLED
         Cy_SysClk_ClkAltSysTickInit();
     #endif
-    
+
     /* Update System Core Clock values for correct Cy_SysLib_Delay functioning */
     SystemCoreClockUpdate();
     /* Configure HF clocks CSV */
@@ -646,7 +646,7 @@ void init_cycfg_clocks(void)
     #ifdef CY_CFG_SYSCLK_CLKHF13_CSV_ENABLED
         Cy_SysClk_ClkHf13CsvInit();
     #endif
-    
+
     /* Configure LF clocks CSV */
     #ifdef CY_CFG_SYSCLK_CLKLF_CSV_ENABLED
         Cy_SysClk_ClkLfCsvInit();

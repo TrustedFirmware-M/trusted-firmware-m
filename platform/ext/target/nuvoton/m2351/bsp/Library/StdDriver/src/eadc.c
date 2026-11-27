@@ -29,7 +29,7 @@
   * @return None
   * @details This function is used to set analog input mode and enable A/D Converter.
   *         Before starting A/D conversion function, ADCEN bit (EADC_CTL[0]) should be set to 1.
- 
+
   */
 void EADC_Open(EADC_T *eadc, uint32_t u32InputMode)
 {

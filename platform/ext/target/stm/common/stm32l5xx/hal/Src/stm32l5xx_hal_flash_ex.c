@@ -263,7 +263,7 @@ HAL_StatusTypeDef HAL_FLASHEx_Erase_IT(FLASH_EraseInitTypeDef *pEraseInit)
     /* Set internal variables used by the IRQ handler */
     pFlash.ProcedureOnGoing = pEraseInit->TypeErase;
     pFlash.Bank = pEraseInit->Banks;
-    
+
     /* Access to SECCR or NSCR depends on operation type */
     reg_cr = IS_FLASH_SECURE_OPERATION() ? &(FLASH->SECCR) : &(FLASH->NSCR);
 
@@ -743,7 +743,7 @@ uint32_t HAL_FLASHEx_GetLVEPin(void)
 static void FLASH_MassErase(uint32_t Banks)
 {
   __IO uint32_t *reg;
-  
+
 #if defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
   uint32_t primask_bit;
 
@@ -751,7 +751,7 @@ static void FLASH_MassErase(uint32_t Banks)
   primask_bit = __get_PRIMASK();
   __disable_irq();
 #endif
-  
+
   /* Access to SECCR or NSCR registers depends on operation type */
   reg = IS_FLASH_SECURE_OPERATION() ? &(FLASH->SECCR) : &(FLASH_NS->NSCR);
 

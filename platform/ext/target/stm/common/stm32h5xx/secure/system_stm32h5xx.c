@@ -276,7 +276,7 @@ void SystemCoreClockUpdate(void)
   *         be used by the user application to setup the SysTick timer or configure
   *         other parameters.
   * @retval SystemCoreClock value (HCLK)
-  
+
 CMSE_NS_ENTRY uint32_t SECURE_SystemCoreClockUpdate(void)
 {
   SystemCoreClockUpdate();

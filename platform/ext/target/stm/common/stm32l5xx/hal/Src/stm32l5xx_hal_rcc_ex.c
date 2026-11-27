@@ -2279,7 +2279,7 @@ uint32_t HAL_RCCEx_CRSWaitSynchronization(uint32_t Timeout)
   {
     crsstatus = RCC_CRS_TIMEOUT;
   }
-  
+
   return crsstatus;
 }
 

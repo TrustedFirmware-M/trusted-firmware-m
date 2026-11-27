@@ -102,7 +102,7 @@ static void GPIO_PortClockEnable(GPIO_Type *base, bool enable);
     defined(FSL_FEATURE_SOC_PORT_COUNT) || defined(GPIO_RESETS_ARRAY) || \
     (!(defined(FSL_SDK_DISABLE_DRIVER_CLOCK_CONTROL) && FSL_SDK_DISABLE_DRIVER_CLOCK_CONTROL) && \
     defined(GPIO_CLOCKS_ARRAY))
-     
+
 static uint32_t GPIO_GetInstance(GPIO_Type *base)
 {
     uint32_t instance;

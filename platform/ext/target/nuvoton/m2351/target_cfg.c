@@ -250,7 +250,7 @@ enum tfm_plat_err_t nvic_interrupt_enable(void)
     NVIC_EnableIRQ(SCU_IRQn);
 
 #ifdef PSA_FF_TEST_SECURE_UART2
-# error "Not support PSA_FF_TEST_SECURE_UART2 in M2354"    
+# error "Not support PSA_FF_TEST_SECURE_UART2 in M2354"
 #endif
 
     return TFM_PLAT_ERR_SUCCESS;

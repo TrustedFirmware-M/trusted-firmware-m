@@ -123,9 +123,9 @@ static int32_t ARM_LPUARTx_Deinitialize(UARTx_Resources* uart_dev)
 static int32_t ARM_LPUARTx_Send(UARTx_Resources* uart_dev, const uint8_t *data, size_t length)
 {
     LPUART_WriteBlocking(uart_dev->base, data, length);
-    
+
     uart_dev->tx_nbr_bytes = length;
-    
+
     return ARM_DRIVER_OK;
 }
 

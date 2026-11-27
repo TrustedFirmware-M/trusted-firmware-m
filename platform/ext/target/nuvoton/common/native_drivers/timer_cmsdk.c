@@ -44,7 +44,7 @@ enum interrupt_reg_bits_t{
 
 void cmsdk_timer_init(const struct cmsdk_timer_dev_t* dev)
 {
-    TIMER_T* tmr = (TIMER_T*)dev->cfg->base;            
+    TIMER_T* tmr = (TIMER_T*)dev->cfg->base;
 
     if (dev->data->is_initialized == 0) {
 

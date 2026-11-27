@@ -27,7 +27,7 @@
  * Current version: 2.1.0
  *
  * Change log:
- 
+
  * - Version 2.1.0
  *   - Choosing CRC clocks from CRC clock array according to instance instead of hardcoded value.
  *

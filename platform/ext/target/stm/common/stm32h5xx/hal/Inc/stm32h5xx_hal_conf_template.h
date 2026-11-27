@@ -280,11 +280,11 @@ in voltage and temperature.*/
 #ifdef HAL_RCC_MODULE_ENABLED
 #include "stm32h5xx_hal_rcc.h"
 #endif /* HAL_RCC_MODULE_ENABLED */
-  
+
 #ifdef HAL_CCB_MODULE_ENABLED
 #include "stm32h5xx_hal_ccb.h"
 #endif /* HAL_CCB_MODULE_ENABLED */
-  
+
 #ifdef HAL_GPIO_MODULE_ENABLED
 #include "stm32h5xx_hal_gpio.h"
 #endif /* HAL_GPIO_MODULE_ENABLED */

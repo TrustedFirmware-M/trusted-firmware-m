@@ -453,9 +453,9 @@ status_t SPC_EnableLowPowerModeCoreLowVoltageDetect(SPC_Type *base, bool enable)
  *
  * This function selects the system VDD low-voltage level. Changing system VDD low-voltage level
  * must be done after disabling the System VDD low voltage reset and interrupt.
- * 
+ *
  * @deprecated In latest RM, reserved for all devices, will removed in next release.
- * 
+ *
  * param base SPC peripheral base address.
  * param level System VDD Low-Voltage level selection. See @ref spc_low_voltage_level_select_t for details.
  */
@@ -1483,7 +1483,7 @@ void SPC_SetDCDCBurstConfig(SPC_Type *base, spc_dcdc_burst_config_t *config)
         /* Clear DCDC burst acknowledge flag. */
         base->DCDC_BURST_CFG |= SPC_DCDC_BURST_CFG_BURST_ACK_MASK;
     }
-    
+
     if (config->externalBurstRequest)
     {
         base->DCDC_BURST_CFG |= SPC_DCDC_BURST_CFG_EXT_BURST_EN_MASK;

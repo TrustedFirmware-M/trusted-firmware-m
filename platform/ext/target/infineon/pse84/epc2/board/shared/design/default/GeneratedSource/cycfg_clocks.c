@@ -173,46 +173,46 @@
 
 static const cycfg_clkhf_config_t * cycfg_clkhf_configs[] =
 {
-    &cycfg_hf0Config, 
-    &cycfg_hf1Config, 
-    &cycfg_hf2Config, 
-    &cycfg_hf3Config, 
-    &cycfg_hf4Config, 
-    &cycfg_hf5Config, 
-    &cycfg_hf6Config, 
-    &cycfg_hf7Config, 
-    &cycfg_hf8Config, 
-    &cycfg_hf9Config, 
-    &cycfg_hf10Config, 
-    &cycfg_hf11Config, 
-    &cycfg_hf12Config, 
-    &cycfg_hf13Config, 
+    &cycfg_hf0Config,
+    &cycfg_hf1Config,
+    &cycfg_hf2Config,
+    &cycfg_hf3Config,
+    &cycfg_hf4Config,
+    &cycfg_hf5Config,
+    &cycfg_hf6Config,
+    &cycfg_hf7Config,
+    &cycfg_hf8Config,
+    &cycfg_hf9Config,
+    &cycfg_hf10Config,
+    &cycfg_hf11Config,
+    &cycfg_hf12Config,
+    &cycfg_hf13Config,
 };
 static const cycfg_clkhf_csv_config_t * cycfg_clkhf_csv_configs[] =
 {
-    NULL, 
-    NULL, 
-    NULL, 
-    NULL, 
-    NULL, 
-    NULL, 
-    NULL, 
-    NULL, 
-    NULL, 
-    NULL, 
-    NULL, 
-    NULL, 
-    NULL, 
-    NULL, 
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
 };
 static const cy_en_clkpath_in_sources_t cycfg_clkpath_configs[] =
 {
-    CY_CFG_SYSCLK_CLKPATH0_SOURCE, 
-    CY_CFG_SYSCLK_CLKPATH1_SOURCE, 
-    CY_CFG_SYSCLK_CLKPATH2_SOURCE, 
-    CY_CFG_SYSCLK_CLKPATH3_SOURCE, 
-    CY_CFG_SYSCLK_CLKPATH4_SOURCE, 
-    CY_CFG_SYSCLK_CLKPATH5_SOURCE, 
+    CY_CFG_SYSCLK_CLKPATH0_SOURCE,
+    CY_CFG_SYSCLK_CLKPATH1_SOURCE,
+    CY_CFG_SYSCLK_CLKPATH2_SOURCE,
+    CY_CFG_SYSCLK_CLKPATH3_SOURCE,
+    CY_CFG_SYSCLK_CLKPATH4_SOURCE,
+    CY_CFG_SYSCLK_CLKPATH5_SOURCE,
 };
 const cy_stc_rtc_config_t CYBSP_RTC_config =
 {
@@ -418,7 +418,7 @@ void init_cycfg_ns_clocks(void)
     #ifdef CY_CFG_SYSCLK_EXTCLK_ENABLED
         Cy_SysClk_ExtClkSetFrequency(CY_CFG_SYSCLK_EXTCLK_FREQ);
     #endif
-    
+
     /* Update global variables used by Cy_SysLib_Delay functions */
     uint32_t clk_hf0_freq_hz = 0;
     #if (CY_CFG_SYSCLK_CLKHF0_FREQ_MHZ)
@@ -429,7 +429,7 @@ void init_cycfg_ns_clocks(void)
     clk_hf1_freq_hz = CY_CFG_SYSCLK_CLKHF1_FREQ_MHZ * 1000000;
     #endif /* CY_CFG_SYSCLK_CLKHF1_FREQ_MHZ */
     SystemCoreClockSetup((CY_SYSCLK_CLK_CORE_HF_PATH_NUM == 0 ? clk_hf0_freq_hz : clk_hf1_freq_hz), clk_hf0_freq_hz);
-    
+
     #endif /* (!defined(COMPONENT_SECURE_DEVICE)) */
 }
 __STATIC_INLINE void Cy_SysClk_EcoInit(void)
@@ -483,13 +483,13 @@ __STATIC_INLINE void Cy_SysClk_Dpll_Lp0_Init(void)
     if (Cy_SysClk_PllIsEnabled(SRSS_DPLL_LP_0_PATH_NUM))
         return;
     #endif
-    
+
     Cy_SysClk_PllDisable(SRSS_DPLL_LP_0_PATH_NUM);
     if (CY_SYSCLK_SUCCESS != Cy_SysClk_PllManualConfigure(SRSS_DPLL_LP_0_PATH_NUM, &srss_0_clock_0_pll250m_0_pllConfig))
     {
         cycfg_ClockStartupError(CY_CFG_SYSCLK_PLL_ERROR);
     }
-    
+
     #if (defined (CY_IP_MXS22SRSS_VERSION) && defined (CY_IP_MXS22SRSS_VERSION)) && \
        ((CY_IP_MXS22SRSS_VERSION == 1) && (CY_IP_MXS22SRSS_VERSION_MINOR == 0))
         /* The workaround for devices with MXS22SRSS block 1.0 */
@@ -499,7 +499,7 @@ __STATIC_INLINE void Cy_SysClk_Dpll_Lp0_Init(void)
             Cy_SysClk_ClkHfEnableDirectMuxWithMask(clkHfMask, true);
         }
     #endif /* ((CY_IP_MXS22SRSS_VERSION == 1) && (CY_IP_MXS22SRSS_VERSION_MINOR == 0)) */
-    
+
     if (CY_SYSCLK_SUCCESS != Cy_SysClk_PllEnable(SRSS_DPLL_LP_0_PATH_NUM, 10000u))
     {
         cycfg_ClockStartupError(CY_CFG_SYSCLK_PLL_ERROR);
@@ -520,13 +520,13 @@ __STATIC_INLINE void Cy_SysClk_Dpll_Lp1_Init(void)
     if (Cy_SysClk_PllIsEnabled(SRSS_DPLL_LP_1_PATH_NUM))
         return;
     #endif
-    
+
     Cy_SysClk_PllDisable(SRSS_DPLL_LP_1_PATH_NUM);
     if (CY_SYSCLK_SUCCESS != Cy_SysClk_PllManualConfigure(SRSS_DPLL_LP_1_PATH_NUM, &srss_0_clock_0_pll250m_1_pllConfig))
     {
         cycfg_ClockStartupError(CY_CFG_SYSCLK_PLL_ERROR);
     }
-    
+
     #if (defined (CY_IP_MXS22SRSS_VERSION) && defined (CY_IP_MXS22SRSS_VERSION)) && \
        ((CY_IP_MXS22SRSS_VERSION == 1) && (CY_IP_MXS22SRSS_VERSION_MINOR == 0))
         /* The workaround for devices with MXS22SRSS block 1.0 */
@@ -536,7 +536,7 @@ __STATIC_INLINE void Cy_SysClk_Dpll_Lp1_Init(void)
             Cy_SysClk_ClkHfEnableDirectMuxWithMask(clkHfMask, true);
         }
     #endif /* ((CY_IP_MXS22SRSS_VERSION == 1) && (CY_IP_MXS22SRSS_VERSION_MINOR == 0)) */
-    
+
     if (CY_SYSCLK_SUCCESS != Cy_SysClk_PllEnable(SRSS_DPLL_LP_1_PATH_NUM, 10000u))
     {
         cycfg_ClockStartupError(CY_CFG_SYSCLK_PLL_ERROR);
@@ -575,7 +575,7 @@ void init_cycfg_clocks(void)
             Cy_SysLib_ResetBackupDomain();
         }
     #endif /* CY_CFG_PWR_VBACKUP_USING_VDDD */
-    
+
     /* Set up a temporary fail-safe bypass for the IHO/IMO to the active core */
     Cy_SysClk_IhoInit();
     Cy_SysClk_ClkPathSetSource(CY_CFG_SYSCLK_FIRST_CLKPATH_DIRECT, CY_SYSCLK_CLKPATH_IN_IHO);
@@ -587,14 +587,14 @@ void init_cycfg_clocks(void)
     {
         (void)Cy_SysClk_PllDisable(pll);
     }
-    
+
     /* Enable all source clocks */
     Cy_SysClk_PiloInit();
     Cy_SysClk_WcoInit();
     Cy_SysClk_EcoInit();
     Cy_SysClk_ClkLfInit();
     Cy_SysClk_ExtClkInit();
-    
+
     /* Configure the path clocks, except for the fail-safe bypass for the IHO/IMO */
     for (uint32_t i = 0; i < CY_SRSS_NUM_CLKPATH; i++)
     {
@@ -603,9 +603,9 @@ void init_cycfg_clocks(void)
             Cy_SysClk_ClkPathSetSource(i, cycfg_clkpath_configs[i]);
         }
     }
-    
+
     /* Configure PLL clocks */
-    
+
     /* Configure the HF clocks, excluding the HF clock of the active core */
     for (uint32_t i = 0U; i < CY_SRSS_NUM_HFROOT; i++)
     {
@@ -654,15 +654,15 @@ void init_cycfg_clocks(void)
     #ifdef CY_CFG_SYSCLK_CLKALTSYSTICK_ENABLED
         Cy_SysClk_ClkAltSysTickInit();
     #endif
-    
+
     /* Configure default enabled clocks */
     /* Disable unused clock sources */
     /* Wait 4 ILO cycles in case of unfinished CLKLF clock source transition */
     Cy_SysLib_DelayUs(200U);
-    
+
     /* Update System configuration based on clock configuration */
     SystemCoreClockUpdate();
-    
+
     /* Configure clock supervisors */
     for (uint32_t i = 0U; i < CY_SRSS_NUM_HFROOT; i++)
     {
@@ -676,6 +676,6 @@ void init_cycfg_clocks(void)
             Cy_SysClk_ClkHfCsvDisable(i);
         }
     }
-    
-    
+
+
 }

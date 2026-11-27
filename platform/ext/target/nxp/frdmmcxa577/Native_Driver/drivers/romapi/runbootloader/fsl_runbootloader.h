@@ -59,7 +59,7 @@ extern "C" {
 #endif
 
 #ifdef MCUX_ROMAPI_TFM_INTERFACE
-#include "fsl_romapi_tfm_ns.h" 
+#include "fsl_romapi_tfm_ns.h"
 #elif !defined(MCUX_ROMAPI_TFM_INTERFACE) && (defined(DOMAIN_NS) && (DOMAIN_NS == 1))
 #error "You need to enable the MCUX_COMPONENT_middleware.tfm.ns.romapi for accessing the ROM APIs in NSPE!"
 #else
@@ -83,6 +83,6 @@ void ROMAPI_RunBootloader(void *arg);
  * @}
  */
 
-#endif /* MCUX_ROMAPI_TFM_INTERFACE */ 
+#endif /* MCUX_ROMAPI_TFM_INTERFACE */
 
 #endif /* FSL_RUN_BOOTLOADER_H_ */

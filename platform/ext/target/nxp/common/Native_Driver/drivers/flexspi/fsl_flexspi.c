@@ -375,7 +375,7 @@ void FLEXSPI_Init(FLEXSPI_Type *base, const flexspi_config_t *config)
                    FLEXSPI_AHBCR_BUFFERABLEEN(config->ahbConfig.enableAHBBufferable ? 1U : 0U) |
 #if (defined(FSL_FEATURE_FLEXSPI_HAS_RESUMEDISABLE_BIT_CONFIG_SUPPORT) && FSL_FEATURE_FLEXSPI_HAS_RESUMEDISABLE_BIT_CONFIG_SUPPORT)
                    FLEXSPI_AHBCR_RESUMEDISABLE(config->ahbConfig.disableAhbReadResume ? 1UL : 0UL) |
-#endif 
+#endif
                    FLEXSPI_AHBCR_CACHABLEEN(config->ahbConfig.enableAHBCachable ? 1UL : 0UL);
     base->AHBCR = configValue;
 

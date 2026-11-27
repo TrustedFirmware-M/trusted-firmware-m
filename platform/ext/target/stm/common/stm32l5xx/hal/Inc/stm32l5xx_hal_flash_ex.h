@@ -59,7 +59,7 @@ typedef struct
   uint32_t Bank;                                        /*!< Configuration of the associated bank of Block-based Secure Area.
                                                             This parameter must be a value of @ref FLASH_Banks */
   uint32_t BBAttributesType;                            /*!< Block-Based Attributes type.
-                                                             This parameter must be a value of @ref FLASHEx_BB_Attributes */     
+                                                             This parameter must be a value of @ref FLASHEx_BB_Attributes */
   uint32_t BBAttributes_array[FLASH_BLOCKBASED_NB_REG]; /*!< Each bit specifies the block-based attribute configuration of a page.
                                                              0 means non-secure, 1 means secure */
 } FLASH_BBAttributesTypeDef;

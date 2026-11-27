@@ -1091,7 +1091,7 @@ HAL_StatusTypeDef HAL_DMA_ConfigChannelAttributes(DMA_HandleTypeDef *hdma, uint3
 #if defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
   uint32_t ccr_SECM;
 #endif
-  
+
   /* Check the DMA peripheral handle */
   if(hdma == NULL)
   {
@@ -1239,11 +1239,11 @@ HAL_StatusTypeDef HAL_DMA_GetConfigChannelAttributes(DMA_HandleTypeDef *hdma, ui
 
   /* Get security attributes of the destination */
   attributes |= ((read_attributes & DMA_CCR_DSEC) == 0U) ? DMA_CHANNEL_DEST_NSEC : DMA_CHANNEL_DEST_SEC;
-  
+
 #else
   /* Get secure or non-secure attributes */
   read_attributes = READ_BIT(hdma->Instance->CCR, DMA_CCR_PRIV);
-    
+
   attributes = ((read_attributes & DMA_CCR_PRIV) == 0U) ? DMA_CHANNEL_NPRIV : DMA_CHANNEL_PRIV;
 #endif /* __ARM_FEATURE_CMSE */
 

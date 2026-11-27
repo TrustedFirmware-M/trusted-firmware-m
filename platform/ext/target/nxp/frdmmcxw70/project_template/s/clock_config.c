@@ -68,7 +68,7 @@ static void CLOCK_CONFIG_SetScgOutSel(clock_clkout_src_t setting)
  * Description   : This function is used to safely configure FIRC clock.
  *                 In default out of reset, the CPU is clocked from FIRC.
  *                 Before setting FIRC, change to use SIRC as system clock,
- *                 then configure FIRC. 
+ *                 then configure FIRC.
  * Param fircConfig  : FIRC configuration.
  *
  *END**************************************************************************/

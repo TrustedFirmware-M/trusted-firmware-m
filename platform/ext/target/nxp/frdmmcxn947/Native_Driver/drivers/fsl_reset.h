@@ -312,7 +312,7 @@ static inline void RESET_ReleasePeripheralReset(reset_ip_name_t peripheral)
 
 /*!
  * @brief Set/clear the CPU1 reset signal.
- * 
+ *
  * @param enable True to set the reset signal, false to clear the reset signal.
  */
 static inline void CLOCK_SetCpu1Reset(SYSCON_Type *base, bool enable)

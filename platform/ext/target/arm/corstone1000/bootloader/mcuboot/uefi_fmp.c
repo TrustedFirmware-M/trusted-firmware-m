@@ -235,14 +235,14 @@ static psa_status_t pack_image_info(void *buffer, uint32_t size)
                "ImageVersionName size = %u\n\r", __func__, __LINE__,
                sizeof(EFI_FIRMWARE_IMAGE_DESCRIPTOR), fmp_info[i].ImageNameSize,
                fmp_info[i].ImageVersionNameSize);
-   
+
        memcpy(&packed_buffer->variable[runner], &fmp_info[i], size_requirement_1);
        runner += size_requirement_1;
-   
+
        memcpy(&packed_buffer->variable[runner], fmp_info[i].ImageName,
                                        fmp_info[i].ImageNameSize);
        runner += fmp_info[i].ImageNameSize;
-   
+
        memcpy(&packed_buffer->variable[runner], fmp_info[i].ImageVersionName,
                                        fmp_info[i].ImageVersionNameSize);
        runner += fmp_info[i].ImageVersionNameSize;

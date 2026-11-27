@@ -41,7 +41,7 @@
 #define FLASH_CHUNK_SIZE                512
 
 /* Possible states of the bank.
- * Naming convention here matches the implementation in U-Boot 
+ * Naming convention here matches the implementation in U-Boot
  */
 #define FWU_BANK_INVALID	(uint8_t)0xFF
 #define FWU_BANK_VALID		(uint8_t)0xFE
@@ -147,7 +147,7 @@ struct fwu_metadata {
         /* Reserved */
         uint16_t reserved1;
 
-        /* The state of each bank 
+        /* The state of each bank
          * Each bank_state entry can take one of the following values:
          *  • 0xFF: invalid – One or more images in the bank are corrupted or were partially overwritten.
          *  • 0xFE: valid – The bank contains a valid set of images, but some images are in an unaccepted state.
@@ -382,7 +382,7 @@ static psa_status_t private_metadata_read(
     }
 
     if (ret != sizeof(*priv_metadata)) {
-        FWU_LOG_MSG("%s: ERROR - Incomplete metadata read (expected %zu, got %d)\n\r", 
+        FWU_LOG_MSG("%s: ERROR - Incomplete metadata read (expected %zu, got %d)\n\r",
                     __func__, sizeof(*priv_metadata), ret);
         return PSA_ERROR_INSUFFICIENT_DATA;
     }
@@ -426,7 +426,7 @@ static psa_status_t private_metadata_read(
     }
 
     if (ret != sizeof(*priv_metadata)) {
-        FWU_LOG_MSG("%s: ERROR - Incomplete metadata read (expected %zu, got %d)\n\r", 
+        FWU_LOG_MSG("%s: ERROR - Incomplete metadata read (expected %zu, got %d)\n\r",
                     __func__, sizeof(*priv_metadata), ret);
         return PSA_ERROR_INSUFFICIENT_DATA;
     }
@@ -464,7 +464,7 @@ static psa_status_t private_metadata_write(
     }
 
     if (ret != sizeof(*priv_metadata)) {
-        FWU_LOG_MSG("%s: ERROR - Incomplete metadata write (expected %zu, written %d)\n\r", 
+        FWU_LOG_MSG("%s: ERROR - Incomplete metadata write (expected %zu, written %d)\n\r",
                     __func__, sizeof(*priv_metadata), ret);
         return PSA_ERROR_INSUFFICIENT_DATA;
     }
@@ -513,7 +513,7 @@ static psa_status_t private_metadata_write(
     }
 
     if (ret != sizeof(*priv_metadata)) {
-        FWU_LOG_MSG("%s: ERROR - Incomplete metadata write (expected %zu, written %d)\n\r", 
+        FWU_LOG_MSG("%s: ERROR - Incomplete metadata write (expected %zu, written %d)\n\r",
                     __func__, sizeof(*priv_metadata), ret);
         return PSA_ERROR_INSUFFICIENT_DATA;
     }
@@ -580,7 +580,7 @@ static psa_status_t metadata_read(struct fwu_metadata *metadata, uint8_t replica
     }
 
     if (ret != sizeof(*metadata)) {
-        FWU_LOG_MSG("%s: ERROR - Incomplete metadata read (expected %zu, got %d)\n\r", 
+        FWU_LOG_MSG("%s: ERROR - Incomplete metadata read (expected %zu, got %d)\n\r",
                     __func__, sizeof(*metadata), ret);
         return PSA_ERROR_INSUFFICIENT_DATA;
     }
@@ -641,7 +641,7 @@ static psa_status_t metadata_read(struct fwu_metadata *metadata, uint8_t replica
     }
 
     if (ret != sizeof(*metadata)) {
-        FWU_LOG_MSG("%s: ERROR - Incomplete metadata read (expected %zu, got %d)\n\r", 
+        FWU_LOG_MSG("%s: ERROR - Incomplete metadata read (expected %zu, got %d)\n\r",
                     __func__, sizeof(*metadata), ret);
         return PSA_ERROR_INSUFFICIENT_DATA;
     }
@@ -698,7 +698,7 @@ static psa_status_t metadata_write(
     }
 
     if (ret != sizeof(*metadata)) {
-        FWU_LOG_MSG("%s: ERROR - Incomplete metadata write (expected %zu, written %d)\n\r", 
+        FWU_LOG_MSG("%s: ERROR - Incomplete metadata write (expected %zu, written %d)\n\r",
                     __func__, sizeof(*metadata), ret);
         return PSA_ERROR_INSUFFICIENT_DATA;
     }
@@ -760,7 +760,7 @@ static psa_status_t metadata_write(
     }
 
     if (ret != sizeof(*metadata)) {
-        FWU_LOG_MSG("%s: ERROR - Incomplete metadata write (expected %zu, written %d)\n\r", 
+        FWU_LOG_MSG("%s: ERROR - Incomplete metadata write (expected %zu, written %d)\n\r",
                     __func__, sizeof(*metadata), ret);
         return PSA_ERROR_INSUFFICIENT_DATA;
     }
@@ -2454,7 +2454,7 @@ psa_status_t fwu_bootloader_install_image(const psa_fwu_component_t *candidates,
 
 psa_status_t fwu_bootloader_mark_image_accepted(const psa_fwu_component_t *trials,
                                                 uint8_t number)
-{    
+{
     if (!trials) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
@@ -2706,8 +2706,8 @@ psa_status_t fwu_bootloader_get_image_info(psa_fwu_component_t component,
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
-    /* Skipping image at 0th index 
-     * The image index in the capsule starts from 1 
+    /* Skipping image at 0th index
+     * The image index in the capsule starts from 1
      */
     if (!component) {
         if(query_state)

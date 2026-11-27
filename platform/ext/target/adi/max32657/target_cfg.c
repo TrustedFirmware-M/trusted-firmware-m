@@ -595,7 +595,7 @@ FIH_RET_TYPE(int32_t) ppc_init_cfg(void)
     }
 
     /*
-     * Selectively open up and allow interrupts to peripherals in the NS space 
+     * Selectively open up and allow interrupts to peripherals in the NS space
      * All peripherals will be privileged unless NSPC is configured otherwise
      */
     for (i = 0; i < sizeof(ns_periph_arr); i++) {

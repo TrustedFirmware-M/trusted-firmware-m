@@ -802,8 +802,8 @@ __STATIC_INLINE uint32_t DL_FlashCTL_getCommandByteEnable(
  * command. For devices which only support single word programming, only the
  * CMDDATA0 and CMDDATA1 registers are used to load data to be programmed to
  * the flash memory. CMDDATA0 is always loaded with BIT31-BIT0 of the target
- * data, CMDDATA1 is always loaded with BIT63-BIT32 of the target data, 
- * CMDDATA2 is always loaded with BIT95-BIT64 of the target data and 
+ * data, CMDDATA1 is always loaded with BIT63-BIT32 of the target data,
+ * CMDDATA2 is always loaded with BIT95-BIT64 of the target data and
  * CMDDATA3 is always loaded with BIT127-BIT96 of the target data.
  * If fewer than 128 data bits are being programmed, see the special handling
  * requirements section in the device TRM for programming less than one flash
@@ -837,8 +837,8 @@ __STATIC_INLINE void DL_FlashCTL_setCommandData(
  * For devices which only support single word programming, only the
  * CMDDATA0, CMDDATA1, CMDDATA2 and CMDDATA3 registers are used to load data to be programmed to
  * the flash memory. CMDDATA0 is always loaded with BIT31-BIT0 of the target
- * data, CMDDATA1 is always loaded with BIT63-BIT32 of the target data, 
- * CMDDATA2 is always loaded with BIT95-BIT64 of the target data and 
+ * data, CMDDATA1 is always loaded with BIT63-BIT32 of the target data,
+ * CMDDATA2 is always loaded with BIT95-BIT64 of the target data and
  * CMDDATA3 is always loaded with BIT127-BIT96 of the target data.
  *
  *  @param[in]  flashctl   Pointer to the register overlay for the peripheral
@@ -1112,7 +1112,7 @@ __STATIC_INLINE uint32_t DL_FlashCTL_getFlashSectorNumberInBank(
  *                           - 40MHZ: 0 wait state
  *                           - 110MHz: 1 wait state
  *                           - 160MHz: 2 wait states
- *                           
+ *
  */
 __STATIC_INLINE void DL_FlashCTL_setWaitState(
     FLASHCTL_Regs *flashctl, uint32_t waitState)

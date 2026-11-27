@@ -153,7 +153,7 @@ void CLOCK_AttachClk(clock_attach_id_t connection)
 clock_attach_id_t CLOCK_GetClockAttachId(clock_attach_id_t attachId)
 {
     assert(attachId < kNONE_to_NONE);
-    
+
     uint8_t mux;
     uint8_t actualSel;
     uint32_t tmp32 = (uint32_t)attachId;

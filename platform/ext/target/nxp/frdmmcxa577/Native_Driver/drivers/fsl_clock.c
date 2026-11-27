@@ -574,7 +574,7 @@ status_t CLOCK_SetupOsc32KClocking(uint32_t id)
 
     /* Enable LDO */
     SCG0->LDOCSR |= SCG_LDOCSR_LDOEN_MASK;
-    
+
     VBAT0->OSCCFGA = (VBAT0->OSCCFGA & ~VBAT_OSCCFGA_INIT_TRIM_MASK) | VBAT_OSCCFGA_INIT_TRIM(3);
 
     temp32 = VBAT0->OSCCTLA;

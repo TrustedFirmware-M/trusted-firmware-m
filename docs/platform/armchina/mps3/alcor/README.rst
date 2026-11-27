@@ -3,7 +3,7 @@ Arm China Alcor with Cortex-M52 Example Subsystem for MPS3 (AN557)
 Introduction
 ------------
 
-Alcor is an ArmChina reference subsystem for secure System 
+Alcor is an ArmChina reference subsystem for secure System
 on Chips containing an Armv8.1-M Cortex-M52 processor.
 It is an MPS3 based platform with the usual MPS3 peripherals.
 

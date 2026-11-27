@@ -464,7 +464,7 @@ const cy_en_prot_region_t M33S_ppc_0_regions[] =
     PROT_MXAES_MAIN2,
     PROT_MXAES_BOOT2,
     PROT_EFUSE_DATA_BOOT1,
-    PROT_SCB3, 
+    PROT_SCB3,
 };
 const cy_en_prot_region_t M33_ppc_0_regions[] =
 {
@@ -655,7 +655,7 @@ const cy_en_prot_region_t M33_ppc_0_regions[] =
     PROT_MCPASS_INFRA,
     PROT_MCPASS_MMIO,
     PROT_I3C0,
-    PROT_USBFS0, 
+    PROT_USBFS0,
 };
 const cy_stc_ppc_attribute_t M33S_ppc_0_cfg =
 {
@@ -830,7 +830,7 @@ cy_rslt_t _cycfg_mpc_init_regions(const cy_stc_mpc_regions_t* region, const cy_s
         cy_rslt_t retResult = CY_RSLT_SUCCESS;
         // Will track the current iteration for errors
         cy_rslt_t currentResult = CY_RSLT_SUCCESS;
-    
+
         for (uint32_t cfg_idx = 0; cfg_idx < cfg_count; ++cfg_idx)
         {
             // Call the configuration function for each region and config
@@ -840,7 +840,7 @@ cy_rslt_t _cycfg_mpc_init_regions(const cy_stc_mpc_regions_t* region, const cy_s
                 retResult = currentResult;
             }
         }
-    
+
         return retResult;
 }
 #endif /* defined(CY_PDL_TZ_ENABLED) */
@@ -849,9 +849,9 @@ cy_rslt_t _cycfg_mpc_init_regions(const cy_stc_mpc_regions_t* region, const cy_s
 cy_rslt_t _cycfg_mpc_init_regions_nonrot(const cy_stc_mpc_regions_t* region, const cy_stc_mpc_cfg_t* cfg)
 {
         cy_rslt_t result = CY_RSLT_SUCCESS;
-    
+
         result = (cy_rslt_t)Cy_Mpc_ConfigMpcStruct(region->base, region->offset, region->size, cfg);
-    
+
         return result;
 }
 #endif /* defined(CY_DEVICE_FEATURE_SOME_MPC_ROT_LOCKED) && defined(CY_PDL_TZ_ENABLED) */
@@ -871,18 +871,18 @@ cy_rslt_t init_cycfg_mpc(void)
         cy_rslt_t retResult = CY_RSLT_SUCCESS;
         // Will track the current iteration for errors
         cy_rslt_t currentResult = CY_RSLT_SUCCESS;
-    
+
         // When executing from RRAM, the SMIF must be initialized and enabled to
         // hold onto any MPC configurations performed on the SMIF memory regions.
         // We can disable them after performing the MPC configurations.
-    #if (smif_0_mpc_0_REGION_COUNT > 0U) 
+    #if (smif_0_mpc_0_REGION_COUNT > 0U)
         bool isSmif0Uninitialized = false;
         if (!Cy_SMIF_IsEnabled(SMIF0_CORE))
         {
-            isSmif0Uninitialized = true; 
-    
+            isSmif0Uninitialized = true;
+
             cy_stc_smif_context_t SMIF_CORE0_Context;
-    
+
             static const cy_stc_smif_config_t SMIF_0_CORE_0_config =
             {
                 .mode = (uint32_t)CY_SMIF_NORMAL,
@@ -890,21 +890,21 @@ cy_rslt_t init_cycfg_mpc(void)
                 .blockEvent = (uint32_t)CY_SMIF_BUS_ERROR,
                 .enable_internal_dll = false
             };
-    
+
             /* Enable IP with default configuration */
             (void) Cy_SMIF_Init(SMIF0_CORE, &SMIF_0_CORE_0_config, TIMEOUT_1_MS, &SMIF_CORE0_Context);
             Cy_SMIF_Enable(SMIF0_CORE, &SMIF_CORE0_Context);
         }
     #endif // (smif_0_mpc_0_REGION_COUNT > 0U)
-    
+
     #if (smif_1_mpc_0_REGION_COUNT > 0U)
         bool isSmif1Uninitialized = false;
         if (!Cy_SMIF_IsEnabled(SMIF1_CORE))
         {
-            isSmif1Uninitialized = true; 
-    
+            isSmif1Uninitialized = true;
+
             cy_stc_smif_context_t SMIF_CORE1_Context;
-    
+
             static const cy_stc_smif_config_t SMIF_0_CORE_1_config =
             {
                 .mode = (uint32_t)CY_SMIF_NORMAL,
@@ -912,32 +912,32 @@ cy_rslt_t init_cycfg_mpc(void)
                 .blockEvent = (uint32_t)CY_SMIF_BUS_ERROR,
                 .enable_internal_dll = false
             };
-    
+
             /* Enable IP with default configuration */
             (void) Cy_SMIF_Init(SMIF1_CORE, &SMIF_0_CORE_1_config, TIMEOUT_1_MS, &SMIF_CORE1_Context);
             Cy_SMIF_Enable(SMIF1_CORE, &SMIF_CORE1_Context);
         }
     #endif // (smif_1_mpc_0_REGION_COUNT > 0U)
-    
+
     #if (socmem_0_mpc_0_REGION_COUNT > 0U)
         /* Enable SOCMEM */
         Cy_SysEnableSOCMEM(true);
     #endif //(socmem_0_mpc_0_REGION_COUNT > 0U)
-    
+
         for (size_t memory_idx = 0;  memory_idx < cy_response_mpcs_count;  memory_idx++)
         {
             Cy_Mpc_SetViolationResponse(cy_response_mpcs[memory_idx].base, cy_response_mpcs[memory_idx].response);
         }
-    
-    
+
+
         for (size_t domain_idx = 0; domain_idx < unified_mpc_domains_count; ++domain_idx)
         {
             const cy_stc_mpc_unified_t* domain = &unified_mpc_domains[domain_idx];
-    
+
             for (uint32_t region_idx = 0; region_idx < domain->region_count; ++region_idx)
             {
                 const cy_stc_mpc_regions_t* region = &domain->regions[region_idx];
-    
+
                 if (region->base != (MPC_Type*)FLASHC_MPC0)
                 {
                     // Check for an empty regions struct
@@ -946,24 +946,24 @@ cy_rslt_t init_cycfg_mpc(void)
                         currentResult = _cycfg_mpc_init_regions(region, &(domain->cfg[0]), domain->cfg_count);
                     }
                 }
-    
+
                 if (CY_RSLT_SUCCESS != currentResult)
                 {
                     retResult = currentResult;
                 }
             }
-    
+
     #if defined(CY_DEVICE_FEATURE_SOME_MPC_ROT_LOCKED)
             /* Process locked ROT regions */
             for (uint32_t region_idx = 0; region_idx < domain->locked_rot_region_count; ++region_idx)
             {
                 const cy_stc_mpc_regions_t* region = &domain->locked_rot_regions[region_idx];
-    
+
                 if (region->base != NULL)
                 {
                     currentResult = _cycfg_mpc_init_regions_nonrot(region, domain->locked_rot_cfg);
                 }
-    
+
                 if (CY_RSLT_SUCCESS != currentResult)
                 {
                     retResult = currentResult;
@@ -971,23 +971,23 @@ cy_rslt_t init_cycfg_mpc(void)
             }
     #endif /* defined(CY_DEVICE_FEATURE_SOME_MPC_ROT_LOCKED) */
         }
-    
+
     #if (smif_1_mpc_0_REGION_COUNT > 0U)
-        if(isSmif1Uninitialized) 
+        if(isSmif1Uninitialized)
         {
             /* Disable IP as MPC configuration is complete*/
             Cy_SMIF_Disable(SMIF1_CORE);
         }
     #endif // (smif_1_mpc_0_REGION_COUNT > 0U)
-    
+
     #if (smif_0_mpc_0_REGION_COUNT > 0U)
-        if(isSmif0Uninitialized) 
+        if(isSmif0Uninitialized)
         {
             /* Disable IP as MPC configuration is complete*/
             Cy_SMIF_Disable(SMIF0_CORE);
         }
     #endif // (smif_0_mpc_0_REGION_COUNT > 0U)
-    
+
         return retResult;
 }
 #endif /* defined(CY_PDL_TZ_ENABLED) */
@@ -996,7 +996,7 @@ cy_rslt_t init_cycfg_mpc(void)
 cy_rslt_t Cy_PPC_Init(PPC_Type* base, const cy_stc_ppc_cfg_t cfg[], uint32_t count, cy_en_ppc_resp_cfg_t response)
 {
     cy_rslt_t ret = Cy_Ppc_InitPpc(base, response);
-    
+
     for (size_t domain_idx = 0; ret == CY_PPC_SUCCESS && domain_idx < count; domain_idx++)
     {
         const cy_stc_ppc_cfg_t* ppc_config = &cfg[domain_idx];
@@ -1026,5 +1026,5 @@ void init_cycfg_system(void)
             #warning Power system will not be configured. Update power personality to v1.20 or later.
         #endif /* CY_CFG_PWR_INIT */
     #endif /* CY_CFG_PWR_ENABLED */
-    
+
 }

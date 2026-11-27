@@ -18,7 +18,7 @@ if(NOT IFX_CRYPTOSUITE_ENABLED)
     target_sources(ifx_mbedtls_acceleration
         PRIVATE
             ${IFX_MBEDTLS_ACCELERATION_LIB_PATH}${IFX_CRYPTOLITE_COMPONENT_PATH}/mbedtls_MXCRYPTOLITE/aes_alt_mxcryptolite.c
-    ) 
+    )
 endif()
 
 target_sources(ifx_mbedtls_acceleration

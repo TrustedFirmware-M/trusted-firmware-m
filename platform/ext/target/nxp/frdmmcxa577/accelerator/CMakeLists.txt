@@ -22,10 +22,10 @@ endif()
 ############################ Crypto Service ####################################
 if(TFM_PARTITION_CRYPTO)
 
-    # include sgi_pkc and psa_crypto_driver libraries. 
+    # include sgi_pkc and psa_crypto_driver libraries.
     add_subdirectory(${NXP_HW_ACCEL_SGI_PKC_PATH}sgi_pkc/cmake sgi_pkc)
     add_subdirectory(${NXP_HW_ACCEL_SGI_PKC_PATH}psa_crypto_driver psa_crypto_driver)
-        
+
     target_sources(crypto_service_crypto_hw
         PRIVATE
             ${PLATFORM_DIR}/ext/target/${TFM_PLATFORM}/accelerator/dummy.c
@@ -39,7 +39,7 @@ if(TFM_PARTITION_CRYPTO)
             # Those directories are declared in the included library cmake file and can be used here:
             "$<TARGET_PROPERTY:McuxPsaCryptoDriverSgiPkc,INTERFACE_INCLUDE_DIRECTORIES>"
     )
-    
+
     target_include_directories(crypto_service_tfpsacrypto
         PUBLIC
             # crypto_service_tfpsacrypto does not link against PsaCryptoDriverSgiPkc directly, but we need to include it's
@@ -95,7 +95,7 @@ if(TFM_PARTITION_CRYPTO)
             # Those directories are declared in the included library cmake file and can be used here:
             "$<TARGET_PROPERTY:McuxPsaCryptoDriverSgiPkc,INTERFACE_INCLUDE_DIRECTORIES>"
     )
-    
+
     target_include_directories(psa_crypto_config
         INTERFACE
             $<BUILD_INTERFACE:${PLATFORM_DIR}/ext/target/${TFM_PLATFORM}/accelerator/>

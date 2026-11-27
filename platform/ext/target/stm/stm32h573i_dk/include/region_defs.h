@@ -83,7 +83,7 @@
 
 #ifndef BL2_HEADER_SIZE
 #define BL2_HEADER_SIZE                     (0x400) /*!< Appli image header size */
-#endif 
+#endif
 #ifndef BL2_TRAILER_SIZE
 #define BL2_TRAILER_SIZE                    (0x400)
 #endif
@@ -220,7 +220,7 @@
 #define LOADER_IMAGE_S_CODE_SIZE            (FLASH_AREA_LOADER_SIZE)
 
 #define LOADER_S_CODE_START                 (LOADER_S_ROM_ALIAS(FLASH_AREA_LOADER_OFFSET))
-#define LOADER_S_CODE_SIZE                  (LOADER_IMAGE_S_CODE_SIZE) 
+#define LOADER_S_CODE_SIZE                  (LOADER_IMAGE_S_CODE_SIZE)
 #define LOADER_S_CODE_LIMIT                 (LOADER_S_CODE_START + LOADER_S_CODE_SIZE -1)
 #define LOADER_S_DATA_START                 (S_RAM_ALIAS(_SRAM1_SIZE_MAX))
 #define LOADER_S_DATA_SIZE                  (_SRAM2_SIZE_MAX)

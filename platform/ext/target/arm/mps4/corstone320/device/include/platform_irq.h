@@ -77,9 +77,9 @@ typedef enum _IRQn_Type {
     GPIO1_Combined_IRQn                = 70,   /* GPIO 1 Combined Interrupt */
     /* Reserved                        = 71:72    Reserved */
     GPIO0_0_IRQn                       = 73,   /* GPIO 0 line 0 Individual Interrupt */
-    GPIO0_1_IRQn                       = 74,   /* GPIO 0 line 1 Individual Interrupt */ 
+    GPIO0_1_IRQn                       = 74,   /* GPIO 0 line 1 Individual Interrupt */
     GPIO0_2_IRQn                       = 75,   /* GPIO 0 line 2 Individual Interrupt */
-    GPIO0_3_IRQn                       = 76,   /* GPIO 0 line 3 Individual Interrupt */ 
+    GPIO0_3_IRQn                       = 76,   /* GPIO 0 line 3 Individual Interrupt */
     GPIO0_4_IRQn                       = 77,   /* GPIO 0 line 4 Individual Interrupt */
     GPIO0_5_IRQn                       = 78,   /* GPIO 0 line 5 Individual Interrupt */
     GPIO0_6_IRQn                       = 79,   /* GPIO 0 line 6 Individual Interrupt */
@@ -93,9 +93,9 @@ typedef enum _IRQn_Type {
     GPIO0_14_IRQn                      = 87,   /* GPIO 0 line 14 Individual Interrupt */
     GPIO0_15_IRQn                      = 88,   /* GPIO 0 line 15 Individual Interrupt */
     GPIO1_0_IRQn                       = 89,   /* GPIO 1 line 0 Individual Interrupt */
-    GPIO1_1_IRQn                       = 90,   /* GPIO 1 line 1 Individual Interrupt */ 
+    GPIO1_1_IRQn                       = 90,   /* GPIO 1 line 1 Individual Interrupt */
     GPIO1_2_IRQn                       = 91,   /* GPIO 1 line 2 Individual Interrupt */
-    GPIO1_3_IRQn                       = 92,   /* GPIO 1 line 3 Individual Interrupt */ 
+    GPIO1_3_IRQn                       = 92,   /* GPIO 1 line 3 Individual Interrupt */
     GPIO1_4_IRQn                       = 93,   /* GPIO 1 line 4 Individual Interrupt */
     GPIO1_5_IRQn                       = 94,   /* GPIO 1 line 5 Individual Interrupt */
     GPIO1_6_IRQn                       = 95,   /* GPIO 1 line 6 Individual Interrupt */

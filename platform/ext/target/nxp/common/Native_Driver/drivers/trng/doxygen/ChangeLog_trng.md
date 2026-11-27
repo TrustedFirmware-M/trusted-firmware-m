@@ -19,7 +19,7 @@
 
 - New features:
   - Added support for MCXA devices.
-  
+
 ## [2.0.19]
 
 - New features:

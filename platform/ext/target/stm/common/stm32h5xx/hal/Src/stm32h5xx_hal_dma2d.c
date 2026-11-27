@@ -213,7 +213,7 @@
             - The memory address where the command list instructions will be stored.
             - The size of this buffer.
 
-             Once initialized, you can start building your command lists by adding commands that configure 
+             Once initialized, you can start building your command lists by adding commands that configure
              the DMA2D Hardware.
 
       [...] Command List instructions build
@@ -223,8 +223,8 @@
                   output color mode, output offset, and alpha position using the HAL_DMA2D_CL_Init() function.
 
                  (#) Program Layer required configuration through the following parameters: input color mode,
-                 input alpha value, alpha mode, red/blue swap mode, inverted alpha mode, input offset, 
-                 and alpha position using the HAL_DMA2D_CL_AddConfigLayerCMD() function 
+                 input alpha value, alpha mode, red/blue swap mode, inverted alpha mode, input offset,
+                 and alpha position using the HAL_DMA2D_CL_AddConfigLayerCMD() function
                  for the foreground and/or background layer.
 
                  (#) Program the stencil buffer address, stencil mode, and line offset with pixels to be skipped
@@ -241,7 +241,7 @@
                 (#) Optionally, configure the line watermark in using the function HAL_DMA2D_CL_AddLineEventCMD().
 
       [...] Command List Copy ans Data Transfers Enable
-                 Use the following APIs to enable data transfer for the selected operating mode and to copy 
+                 Use the following APIs to enable data transfer for the selected operating mode and to copy
                  the constructed command list to the address pointed to by pCommandList, as chosen by the user.
 
                  Each API appends the necessary instructions and register values to the command list buffer,
@@ -294,8 +294,8 @@
                   (+)MspDeInitCallback : DMA2D MspDeInit.
             (+) The above list of most used macros in DMA2D HAL driver can be used
 
-            (+) The Command List execution can be suspended and resumed through 
-                HAL_DMA2D_CL_Suspend() and HAL_DMA2D_CL_Resume() 
+            (+) The Command List execution can be suspended and resumed through
+                HAL_DMA2D_CL_Suspend() and HAL_DMA2D_CL_Resume()
                 You can Abort command list execution immediately if needed by HAL_DMA2D_CL_Abort()
 
      [..]
@@ -2207,11 +2207,11 @@ HAL_StatusTypeDef HAL_DMA2D_ConfigDownscaling(DMA2D_HandleTypeDef *hdma2d, uint3
 
   /* Config scaling Height and Width */
   MODIFY_REG(hdma2d->Instance->SNLR, (DMA2D_SNLR_NL | DMA2D_SNLR_PL), (pDownscalingCfg->NumberOfLines |
-                                                                       (pDownscalingCfg->PixelPerLines << 
+                                                                       (pDownscalingCfg->PixelPerLines <<
                                                                         DMA2D_SNLR_PL_Pos)));
 
   /* Config scaling HSEP and VSTEP */
-  MODIFY_REG(hdma2d->Instance->SSR, (DMA2D_SSR_HSTEP | DMA2D_SSR_VSTEP), (hstep | (((uint32_t)vstep) << 
+  MODIFY_REG(hdma2d->Instance->SSR, (DMA2D_SSR_HSTEP | DMA2D_SSR_VSTEP), (hstep | (((uint32_t)vstep) <<
                                                                                     DMA2D_SSR_VSTEP_Pos)));
 
   /* Config scaling HPHASE and VPHASE */
@@ -2727,7 +2727,7 @@ HAL_StatusTypeDef HAL_DMA2D_CL_AddConfigLayerCMD(DMA2D_CL_HandleTypeDef *hdma2d,
 
 /**
   * @brief  Add Rotation Configuration LDM with the specified parameters.
-  * @note This function sets up the register values for the rotation configuration along with 
+  * @note This function sets up the register values for the rotation configuration along with
   *       the specific LDM instruction.
   *       These will be saved in the chosen command list via HAL_DMA2D_CL_InsertCommandList().
   *       When the Command List execution begins, the internal registers will be loaded according to the prepared
@@ -3164,7 +3164,7 @@ HAL_StatusTypeDef HAL_DMA2D_CL_InsertCommandList(DMA2D_CL_HandleTypeDef *hdma2d,
   uint64_t *descriptor;
   uint32_t *CLaddress = (uint32_t *)pCommandList->Address;
 
-  uint32_t ring_buffer_size = RBS_TO_RING_BUFFER_SIZE(((hdma2d->Instance->CLCR & DMA2D_CLCR_RBS_Msk) >> 
+  uint32_t ring_buffer_size = RBS_TO_RING_BUFFER_SIZE(((hdma2d->Instance->CLCR & DMA2D_CLCR_RBS_Msk) >>
                                                         DMA2D_CLCR_RBS_Pos));
 
 
@@ -4070,7 +4070,7 @@ HAL_StatusTypeDef HAL_DMA2D_CL_UnRegisterCallback(DMA2D_CL_HandleTypeDef *hdma2d
   */
 HAL_StatusTypeDef HAL_DMA2D_CL_Register_GeneralPurposeEvent_Callback(DMA2D_CL_HandleTypeDef *hdma2d,
                                                                      HAL_DMA2D_CL_CallbackIDTypeDef CallbackID,
-                                                                     pDMA2D_CL_GeneralPurposeEventCallbackTypeDef 
+                                                                     pDMA2D_CL_GeneralPurposeEventCallbackTypeDef
                                                                      pCallback)
 {
 

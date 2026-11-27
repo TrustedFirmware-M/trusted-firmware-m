@@ -29,7 +29,7 @@ if (CONFIG_MCUX_COMPONENT_driver.romapi_nboot)
     mcux_component_version(2.0.0)
 
     mcux_add_source(
-        SOURCES 
+        SOURCES
             ./nboot/fsl_nboot.c
             ./nboot/fsl_nboot_hal.h
             ./nboot/fsl_nboot.h

@@ -19,7 +19,7 @@ void BOARD_InitHardware(void)
     BOARD_InitDebugConsole();
 }
 
-void SystemInitHook (void) 
+void SystemInitHook (void)
 {
     /* Void implementation of the weak function. */
     extern void *__VECTOR_TABLE[];

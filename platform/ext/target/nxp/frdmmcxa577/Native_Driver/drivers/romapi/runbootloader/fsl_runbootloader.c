@@ -5,7 +5,7 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#ifndef MCUX_ROMAPI_TFM_INTERFACE 
+#ifndef MCUX_ROMAPI_TFM_INTERFACE
 
 #include "fsl_runbootloader.h"
 #include "fsl_romapi_tree.h"

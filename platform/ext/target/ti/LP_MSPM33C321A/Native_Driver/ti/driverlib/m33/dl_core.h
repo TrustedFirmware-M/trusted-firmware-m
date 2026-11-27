@@ -171,7 +171,7 @@ __STATIC_INLINE uint32_t DL_CORE_getArchitecture(void)
  *
  *  @return  Value that defines the processor
  *
- *  @retval  0x0D21 
+ *  @retval  0x0D21
  */
 __STATIC_INLINE uint32_t DL_CORE_getPartNumber(void)
 {
@@ -268,7 +268,7 @@ __STATIC_INLINE void DL_CORE_setECCTestMode(uint32_t mode)
     FRI->FLASH_CTRL_REGS.FECC_CTRL_TOPOARIA = ((FRI_FECC_CTRL_TOPOARIA_ECC_TEST_EN_MASK) & mode);
 }
 
-/* Enable 'WS0_Mode' for flash read/fetch. It will force zero waitstates for flash read/fetch and ignore the 
+/* Enable 'WS0_Mode' for flash read/fetch. It will force zero waitstates for flash read/fetch and ignore the
    RWAIT and TRIMENGR waitstates values */
 __STATIC_INLINE void DL_CORE_enableWS0_MODE(void)
 {

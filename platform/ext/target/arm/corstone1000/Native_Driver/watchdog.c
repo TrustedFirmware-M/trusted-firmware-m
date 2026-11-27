@@ -76,7 +76,7 @@ int corstone1000_watchdog_init()
         return ARM_DRIVER_ERROR_UNSUPPORTED;
 
     __enable_irq();
-    
+
     return ARM_DRIVER_OK;
 }
 

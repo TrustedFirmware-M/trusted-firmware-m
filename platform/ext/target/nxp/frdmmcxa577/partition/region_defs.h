@@ -34,10 +34,10 @@
 
 #ifndef NS_HEAP_SIZE
 #define NS_HEAP_SIZE            (0x0000800)
-#endif 
+#endif
 #ifndef NS_STACK_SIZE
 #define NS_STACK_SIZE           (0x0000600)
-#endif 
+#endif
 
 /* eFlash MPC granularity is 4 KB on Musca_B1. Alignment
  * of partitions is defined in accordance with this constraint.
@@ -161,7 +161,7 @@ security tier by programing corresponding registers in secure AHB controller. */
 #define DATA_REGION1_SUBREGION_NUMBER   (8)
 #define DATA_REGION1_SUBREGION_SIZE     (1024 * 4)      /* 4 KB*/
 #define DATA_REGION1_SIZE               (DATA_REGION1_SUBREGION_NUMBER * DATA_REGION1_SUBREGION_SIZE)      /* 32 KB */
-                          
+
 
 /* NS partition information is used for MPC and SAU configuration */
 #define NS_PARTITION_START \

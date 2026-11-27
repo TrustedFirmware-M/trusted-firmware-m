@@ -1563,7 +1563,7 @@ void POWER_Xtal16mhzCapabankTrim(int32_t pi32_16MfXtalIecLoadpF_x100,
     assert((i64Tmp <= INT32_MAX) && (i64Tmp >= INT32_MIN));
     iXOCapInpF_x100 = (int32_t)i64Tmp;
     i64Tmp = 2 * (int64_t)pi32_16MfXtalIecLoadpF_x100 - (int64_t)pi32_16MfXtalPPcbParCappF_x100 - 21;
-    assert((i64Tmp <= INT32_MAX) && (i64Tmp >= INT32_MIN));    
+    assert((i64Tmp <= INT32_MAX) && (i64Tmp >= INT32_MIN));
     iXOCapOutpF_x100 = (int32_t)i64Tmp;
 
     /* In & out XO_OSC_CAP_Code_CTRL calculation, with rounding */

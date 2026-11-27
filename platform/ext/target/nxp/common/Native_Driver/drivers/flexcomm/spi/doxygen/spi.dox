@@ -82,7 +82,7 @@ function with the kStatus_SPI_Idle status.
     spi_config_t masterConfig;
     spi_transfer_t xfer;
     volatile bool isFinished;
-    
+
     uint8_t sendData[BUFFER_LEN] = ...;
     uint8_t receiveBuff[BUFFER_LEN];
 

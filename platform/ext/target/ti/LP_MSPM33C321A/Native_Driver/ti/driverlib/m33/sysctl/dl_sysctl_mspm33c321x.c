@@ -86,18 +86,18 @@ void DL_SYSCTL_configSYSPLL(DL_SYSCTL_SYSPLLConfig *config)
            (SYSCTL_SYSPLLCFG1_QDIV_MASK | SYSCTL_SYSPLLCFG1_PDIV_MASK));
 
 
-    // populate SYSPLLPARAM0/1 
+    // populate SYSPLLPARAM0/1
     SYSCTL->SOCLOCK.SYSPLLPARAM0 =
         *(volatile uint32_t *) ((uint32_t) config->inputFreq);
     SYSCTL->SOCLOCK.SYSPLLPARAM1 =
         *(volatile uint32_t *) ((uint32_t) config->inputFreq + (uint32_t) 0x4);
 
     SYSCTL->SOCLOCK.SYSPLLPARAM2 =
-        *(volatile uint32_t *) ((uint32_t) DL_SYSCTL_SYSPLLPARAM2);  
+        *(volatile uint32_t *) ((uint32_t) DL_SYSCTL_SYSPLLPARAM2);
     SYSCTL->SOCLOCK.SYSPLLLDOCTL =
-        *(volatile uint32_t *) ((uint32_t) DL_SYSCTL_SYSPLLLDOCTL); 
+        *(volatile uint32_t *) ((uint32_t) DL_SYSCTL_SYSPLLLDOCTL);
     SYSCTL->SOCLOCK.SYSPLLLDOPROG =
-        *(volatile uint32_t *) ((uint32_t) DL_SYSCTL_SYSPLLLDOPROG);   
+        *(volatile uint32_t *) ((uint32_t) DL_SYSCTL_SYSPLLLDOPROG);
     // enable SYSPLL
     SYSCTL->SOCLOCK.HSCLKEN |= SYSCTL_HSCLKEN_SYSPLLEN_ENABLE;
 

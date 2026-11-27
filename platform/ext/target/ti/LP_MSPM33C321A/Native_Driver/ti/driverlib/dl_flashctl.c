@@ -239,7 +239,7 @@ bool DL_FlashCTL_massEraseMultiBank(FLASHCTL_Regs *flashctl, DL_ERASE_DATABANK_C
         bankIndex++;
     }
     DL_FlashCTL_disableAddressOverrideMode(flashctl);
-    
+
     if ((DL_FactoryRegion_getDATAFlashSize()!=0) && (status != false) && (flag == DL_ERASE_WITH_DATABANK)) {
         status = DL_FlashCTL_eraseDataBank(flashctl);
     }
@@ -978,7 +978,7 @@ void DL_FlashCTL_programMemory64WithECCManual(FLASHCTL_Regs *flashctl,
     else
     {
         flashctl->GEN.CMDDATAECC0 = *eccCode;
-    } 
+    }
 
     /* Set bit to execute command */
     flashctl->GEN.CMDEXEC = FLASHCTL_CMDEXEC_VAL_EXECUTE;
@@ -1527,7 +1527,7 @@ void DL_FlashCTL_unprotectSector(FLASHCTL_Regs *flashctl, uint32_t addr,
     uint32_t sectorMask;
 
     if ((uint32_t) regionSelect == FLASHCTL_CMDCTL_REGIONSEL_MAIN) {
-        
+
         if (sectorInBank < (uint32_t) 32) {
             /* Use CMDWEPROTA */
             sectorMask = (uint32_t) 1 << sectorInBank;

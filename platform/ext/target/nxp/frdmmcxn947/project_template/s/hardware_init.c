@@ -46,7 +46,7 @@ void SystemInit(void)
     SYSCON->TRACECLKDIV = 0;
 
     /******************* TBD -> Recheck these settings based on Secure world TFM */
-    
+
     /* enable the flash cache LPCAC */
     SYSCON->LPCAC_CTRL &= ~SYSCON_LPCAC_CTRL_DIS_LPCAC_MASK;
 

@@ -1305,7 +1305,7 @@ HAL_StatusTypeDef HAL_PWREx_SMPS_SetMode(uint32_t OperatingMode)
       if (READ_BIT(pwr_sr1, PWR_SR1_SMPSHPRDY | PWR_SR1_SMPSBYPRDY) == 0U)
       {
         /* Already in SMPS Low-power mode */
-        /* Nothing to configure      */   
+        /* Nothing to configure      */
       }
       else
       {

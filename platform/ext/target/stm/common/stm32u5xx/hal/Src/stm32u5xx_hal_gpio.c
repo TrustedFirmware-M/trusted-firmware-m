@@ -302,7 +302,7 @@ void HAL_GPIO_Init(GPIO_TypeDef  *GPIOx, const GPIO_InitTypeDef *pGPIO_Init)
         p_gpio->OTYPER = tmp;
       }
 
-      if ((pGPIO_Init->Mode != GPIO_MODE_ANALOG) || 
+      if ((pGPIO_Init->Mode != GPIO_MODE_ANALOG) ||
           ((pGPIO_Init->Mode == GPIO_MODE_ANALOG) && (pGPIO_Init->Pull != GPIO_PULLUP)))
       {
         /* Check the Pull parameters */

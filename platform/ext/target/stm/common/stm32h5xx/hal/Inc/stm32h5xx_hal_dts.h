@@ -497,7 +497,7 @@ void HAL_DTS_AsyncHighCallback(DTS_HandleTypeDef *hdts);
 
 #define IS_DTS_REFCLK(__SEL__)      (((__SEL__) == DTS_REFCLKSEL_LSE) || \
                                      ((__SEL__) == DTS_REFCLKSEL_PCLK))
-             
+
 
 #if defined(LPTIM3) && defined(PLAY1)
 #define IS_DTS_TRIGGERINPUT(__INPUT__)  ( \

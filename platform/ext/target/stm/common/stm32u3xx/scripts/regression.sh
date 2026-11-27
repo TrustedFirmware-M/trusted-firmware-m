@@ -28,7 +28,7 @@ stm32programmercli="STM32_Programmer_CLI"
  # Secure boot address
 secbootadd0=
 # SECWM1_PEND value (end of secure zone for bank1)
-sec_pend_offset=    
+sec_pend_offset=
 
 # Connection
 connect="-c port=SWD ${sn_option} mode=UR"

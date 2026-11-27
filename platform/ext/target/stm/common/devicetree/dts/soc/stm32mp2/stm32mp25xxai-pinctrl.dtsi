@@ -6,7 +6,7 @@
 
 &pinctrl {
         #gpio-range-cells = <3>;
-	
+
 	gpioa: gpio@54240000 {
 		status = "okay";
 		ngpios = <16>;

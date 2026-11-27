@@ -261,7 +261,7 @@ typedef struct {
 /* FACTORYREGION_BSLPIN_CAN[CAN_TXD_PF] Bits */
 #define FACTORYREGION_BSLPIN_CAN_CAN_TXD_PF_OFS (24)                            /* !< CAN_TXD_PF Offset */
 #define FACTORYREGION_BSLPIN_CAN_CAN_TXD_PF_MASK ((uint32_t)0xFF000000U)         /* !< CAN TXD Pin Function Selection
-                                                                                    Value */                                                                                 
+                                                                                    Value */
 
 /* FACTORYREGION_BSLPIN_INVOKE Bits */
 /* FACTORYREGION_BSLPIN_INVOKE[BSL_PAD] Bits */

@@ -2428,7 +2428,7 @@ hal_uart_dma_status_t HAL_UartDMAAbortReceive(hal_uart_handle_t handle)
     uartDmaHandle = uartHandle->dmaHandle;
 
     assert(uartDmaHandle);
-	
+
 #if (defined(HAL_UART_DMA_RING_BUFFER_ENABLE) && (HAL_UART_DMA_RING_BUFFER_ENABLE > 0U))
     /* Make sure to re-initialize the ring bufferIndex */
     ringBufferIndex[uartDmaHandle->instance] = 0U;

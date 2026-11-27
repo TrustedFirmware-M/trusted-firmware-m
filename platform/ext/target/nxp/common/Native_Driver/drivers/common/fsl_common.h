@@ -301,20 +301,20 @@ typedef int32_t status_t;
 
 /*!
  * @brief Bit mask inversion macros to avoid type promotion
- * 
- * These macros are designed to solve INT-31 (integer conversion result in 
+ *
+ * These macros are designed to solve INT-31 (integer conversion result in
  * lost or misinterpreted data) issues when inverting bit masks for register
- * operations. The bitwise NOT operator (~) promotes operands to int type, 
+ * operations. The bitwise NOT operator (~) promotes operands to int type,
  * which can cause issues when assigning to smaller register types.
- * 
+ *
  * Example:
  * @code
  * uint16_t reg = 0x1234;
  * uint16_t mask = 0x00F0;
- * 
+ *
  * // Problem: ~mask promotes to int (0xFFFFFF0F)
  * reg &= ~mask;  // May cause INT-31 violation
- * 
+ *
  * // Solution: Use type-safe inversion
  * reg &= MCUX_MASK_INVERT_16(mask);  // Result: 0xFF0F (uint16_t)
  * @endcode

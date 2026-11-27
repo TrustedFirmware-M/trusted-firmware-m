@@ -112,7 +112,7 @@ enum _spc_power_domains
 /*!
  * @brief The enumeration of all analog module that can be controlled by SPC in active or low-power modes.
  *
- * @note Enumerations may not suitable for all devices, please check the specific device's RM for 
+ * @note Enumerations may not suitable for all devices, please check the specific device's RM for
  *   supported analog modules.
  * @anchor spc_analog_module_control
  */
@@ -919,7 +919,7 @@ static inline spc_bandgap_mode_t SPC_GetActiveModeBandgapMode(SPC_Type *base)
 #if (defined(FSL_FEATURE_MCX_SPC_ACTIVE_REG_HAS_VDD_VD_DISABLE_BIT) && FSL_FEATURE_MCX_SPC_ACTIVE_REG_HAS_VDD_VD_DISABLE_BIT)
 /*!
  * @brief Masks all LVDs and HVDs when changing the active voltage levels.
- * 
+ *
  * @param base SPC peripheral base address.
  */
 static inline void SPC_MaskActiveModeVoltageDetections(SPC_Type *base)
@@ -929,7 +929,7 @@ static inline void SPC_MaskActiveModeVoltageDetections(SPC_Type *base)
 
 /*!
  * @brief Un-masks all LVDs and HVDs when change the active voltage levels.
- * 
+ *
  * @param base SPC peripheral base address.
  */
 static inline void SPC_UnMaskActiveModeVoltageDetections(SPC_Type *base)

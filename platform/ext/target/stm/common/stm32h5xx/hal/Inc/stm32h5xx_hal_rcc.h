@@ -5858,7 +5858,7 @@ typedef struct
                                              ((ITEM) == RCC_PLL2)   || \
                                              ((ITEM) == RCC_HSI48)  || \
                                              ((ITEM) == RCC_RMVF)   || \
-                                             ((ITEM) == RCC_CKPERSEL))	
+                                             ((ITEM) == RCC_CKPERSEL))
 #endif /* RCC_CR_PLL3ON */
 #endif /* RCC_SECCFGR_HSISEC */
 

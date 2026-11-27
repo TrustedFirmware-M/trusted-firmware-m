@@ -39,7 +39,7 @@ extern "C" {
 #define CDOG                    CDOG0
 #define CDOG_IRQn               CDOG0_IRQn
 #define CDOG_DriverIRQHandler   CDOG0_DriverIRQHandler
-  
+
 struct platform_data_t;
 
 extern struct platform_data_t tfm_peripheral_std_uart;

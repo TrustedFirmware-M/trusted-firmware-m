@@ -31,7 +31,7 @@
 
 /**
  * \brief Master AES enable
- * 
+ *
  * \details
  *  Enabled if any AES cipher mode is configured. This controls the
  *  availability of AES cipher operations in the transparent driver.

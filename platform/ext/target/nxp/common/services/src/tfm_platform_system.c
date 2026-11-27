@@ -19,7 +19,7 @@ void tfm_platform_hal_system_reset(void)
 /*
  * Board-specific IOCTL hook.
  * Each board that needs platform IOCTL support provides this function in its
- * own services. The weak default below is used by boards that have no 
+ * own services. The weak default below is used by boards that have no
  * board-specific IOCTL handlers.
  */
 __attribute__((weak))

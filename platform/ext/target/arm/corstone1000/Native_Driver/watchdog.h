@@ -24,7 +24,7 @@ int corstone1000_watchdog_init();
 
 /**
  *  \brief Reset the Secure Enclave & SoC Watchdog's.
- * 
+ *
  *  \returns ARM Driver return code.
  */
 int corstone1000_watchdog_reset_timer();

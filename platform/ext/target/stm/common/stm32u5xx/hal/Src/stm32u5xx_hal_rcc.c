@@ -2110,7 +2110,7 @@ void HAL_RCC_ConfigAttributes(uint32_t Item, uint32_t Attributes)
       CLEAR_BIT(RCC->SECCFGR, Item);
       CLEAR_BIT(RCC->PRIVCFGR, RCC_PRIVCFGR_NSPRIV);
       break;
-#else    
+#else
     /* Non-secure Privilege attribute */
     case RCC_NSEC_PRIV:
       SET_BIT(RCC->PRIVCFGR, RCC_PRIVCFGR_NSPRIV);

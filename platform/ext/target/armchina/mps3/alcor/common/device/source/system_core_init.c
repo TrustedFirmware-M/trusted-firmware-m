@@ -60,9 +60,9 @@ void SystemInit (void)
     SCB->VTOR = (uint32_t)(&__VECTOR_TABLE[0]);
 #endif
 
-    /* Set CPDLPSTATE.RLPSTATE to 0       
+    /* Set CPDLPSTATE.RLPSTATE to 0
        Set CPDLPSTATE.CLPSTATE to 0, so PDCORE will not enter low-power state. */
-    PWRMODCTL->CPDLPSTATE &= ~(PWRMODCTL_CPDLPSTATE_RLPSTATE_Msk |                               
+    PWRMODCTL->CPDLPSTATE &= ~(PWRMODCTL_CPDLPSTATE_RLPSTATE_Msk |
                                PWRMODCTL_CPDLPSTATE_CLPSTATE_Msk  );
 
 #if (defined (__FPU_USED) && (__FPU_USED == 1U)) || \

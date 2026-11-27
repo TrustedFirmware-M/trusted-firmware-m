@@ -241,7 +241,7 @@ int32_t ppc_init_cfg(void)
      *  2    Secure, user access allowed.
      *  3    Secure, privileged access allowed. */
 
-    /* Write access attributes for AHB_SECURE_CTRL module are tier-4 (secure privileged). */ 
+    /* Write access attributes for AHB_SECURE_CTRL module are tier-4 (secure privileged). */
 
     /* Security access rules for APB Bridge 0 peripherals. */
     AHB_SECURE_CTRL->SEC_CTRL_APB_BRIDGE[0].SEC_CTRL_APB_BRIDGE0_MEM_CTRL0 =

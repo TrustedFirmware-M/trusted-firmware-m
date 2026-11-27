@@ -11,7 +11,7 @@ set(NUCLEO_L552ZE_Q_DIR ${CMAKE_CURRENT_LIST_DIR})
 set(STM_COMMON_DIR ${NUCLEO_L552ZE_Q_DIR}/../common)
 
 #def for stm32l5xx
-include(${STM_COMMON_DIR}/stm32l5xx/CMakeLists.txt) 
+include(${STM_COMMON_DIR}/stm32l5xx/CMakeLists.txt)
 #========================= Platform defs ===============================#
 
 # Specify the location of platform specific build dependencies.
