@@ -40,7 +40,9 @@ To build S and NS application image, run the following commands:
 1.2 Building TF-M regression tests
 ==================================
 
-To build the S and NS regression tests, run the following commands:
+To build the S and NS regression tests, run the following commands.
+Pass ``-DMCU_SDK_REGRESSION=ON`` to both the SPE and the NS build, so that
+both images use the larger regression memory layout:
 
 * Profile Medium:
 
@@ -50,10 +52,11 @@ To build the S and NS regression tests, run the following commands:
     cmake -S spe -B build_spe -DTFM_PLATFORM=nxp/frdmkw43 \
           -DCONFIG_TFM_SOURCE_PATH=<TF-M base folder>/trusted-firmware-m \
           -G "Unix Makefiles" -DTFM_PROFILE=profile_medium \
-          -DTEST_S=ON -DTEST_NS=ON -DBL2=OFF
+          -DTEST_S=ON -DTEST_NS=ON -DBL2=OFF -DMCU_SDK_REGRESSION=ON
     cmake --build build_spe -- install
     cmake -S . -B build_test -G"Unix Makefiles" \
-          -DCONFIG_SPE_PATH=<TF-M base folder>/tf-m-tests/tests_reg/build_spe/api_ns
+          -DCONFIG_SPE_PATH=<TF-M base folder>/tf-m-tests/tests_reg/build_spe/api_ns \
+          -DMCU_SDK_REGRESSION=ON
     cmake --build build_test
 
 .. note::
