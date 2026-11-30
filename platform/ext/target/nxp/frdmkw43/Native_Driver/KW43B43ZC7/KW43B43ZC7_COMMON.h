@@ -6,9 +6,9 @@
 **                          Keil ARM C/C++ Compiler
 **                          MCUXpresso Compiler
 **
-**     Reference manual:    Rev. 1 Draft F, 2025-10-18
+**     Reference manual:    Rev. 1, 2026-07-08
 **     Version:             rev. 1.0, 2020-05-12
-**     Build:               b260316
+**     Build:               b260721
 **
 **     Abstract:
 **         CMSIS Peripheral Access Layer for KW43B43ZC7
@@ -158,14 +158,14 @@ typedef enum IRQn {
   FLEXPWM0_SUBMODULE2_RELOAD_IRQn = 87,            /**< PWM_RELOAD2: Submodule 2 Reload interrupt */
   FLEXPWM0_RELOAD_ERROR_IRQn   = 88,               /**< PWM_RERR: Reload Error interrupt */
   FLEXPWM0_FAULT_IRQn          = 89,               /**< PWM_FAULT: PWM fault input interrupt */
-  ITRC_IRQn                    = 90,               /**< Output of Intrusion and tamper response controller (ITRC_IRQ) */
+  ITRC0_IRQn                   = 90,               /**< Output of Intrusion and tamper response controller (ITRC_IRQ) */
   TDET_IRQn                    = 91,               /**< Tamper detection interrupt */
   MU0_IRQn                     = 92,               /**< Interrupt from MU0 to CPU0 */
   INTM_IRQn                    = 93,               /**< Error flag to show Radio interrrupt is not serviced in time */
   SGI_IRQn                     = 94,               /**< SGI Interrupt */
   SECURE_ERR_IRQn              = 95,               /**< Secure IP Error Interrupt */
   PKC_IRQn                     = 96,               /**< PKC Module Error */
-  TRNG_IRQn                    = 97,               /**< TRNG Module Error */
+  TRNG0_IRQn                   = 97,               /**< TRNG Module Error */
   FLASH_Arbiter_IRQn           = 98,               /**< Combined interrupt from Flash Arbiter  */
   BLE_INT0_IRQn                = 99,               /**< BLE LL interrupt Set 0 (BLE_INT0_IRQn) */
   BLE_INT1_IRQn                = 100,              /**< BLE LL interrupt Set 1 (BLE_INT1_IRQn) */
@@ -319,9 +319,9 @@ typedef enum IRQn {
   /** Peripheral AXBS_0 base pointer */
   #define AXBS_0_NS                                ((AXBS_Type *)AXBS_0_BASE_NS)
   /** Peripheral AXBS_MAIN_0 base address */
-  #define AXBS_MAIN_0_BASE                         (0x503D0000u)
+  #define AXBS_MAIN_0_BASE                         (0x5003D000u)
   /** Peripheral AXBS_MAIN_0 base address */
-  #define AXBS_MAIN_0_BASE_NS                      (0x403D0000u)
+  #define AXBS_MAIN_0_BASE_NS                      (0x4003D000u)
   /** Peripheral AXBS_MAIN_0 base pointer */
   #define AXBS_MAIN_0                              ((AXBS_Type *)AXBS_MAIN_0_BASE)
   /** Peripheral AXBS_MAIN_0 base pointer */
@@ -340,7 +340,7 @@ typedef enum IRQn {
   /** Peripheral AXBS_0 base pointer */
   #define AXBS_0                                   ((AXBS_Type *)AXBS_0_BASE)
   /** Peripheral AXBS_MAIN_0 base address */
-  #define AXBS_MAIN_0_BASE                         (0x403D0000u)
+  #define AXBS_MAIN_0_BASE                         (0x4003D000u)
   /** Peripheral AXBS_MAIN_0 base pointer */
   #define AXBS_MAIN_0                              ((AXBS_Type *)AXBS_MAIN_0_BASE)
   /** Array initializer of AXBS peripheral base addresses */
@@ -351,14 +351,6 @@ typedef enum IRQn {
 
 /* BLE2_REG - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
-  /** Peripheral BLE2 base address */
-  #define BLE2_BASE                                (0x50110000u)
-  /** Peripheral BLE2 base address */
-  #define BLE2_BASE_NS                             (0x40110000u)
-  /** Peripheral BLE2 base pointer */
-  #define BLE2                                     ((BLE2_REG_Type *)BLE2_BASE)
-  /** Peripheral BLE2 base pointer */
-  #define BLE2_NS                                  ((BLE2_REG_Type *)BLE2_BASE_NS)
   /** Peripheral BLE2_REG base address */
   #define BLE2_REG_BASE                            (0x50110000u)
   /** Peripheral BLE2_REG base address */
@@ -368,26 +360,22 @@ typedef enum IRQn {
   /** Peripheral BLE2_REG base pointer */
   #define BLE2_REG_NS                              ((BLE2_REG_Type *)BLE2_REG_BASE_NS)
   /** Array initializer of BLE2_REG peripheral base addresses */
-  #define BLE2_REG_BASE_ADDRS                      { BLE2_BASE, BLE2_REG_BASE }
+  #define BLE2_REG_BASE_ADDRS                      { BLE2_REG_BASE }
   /** Array initializer of BLE2_REG peripheral base pointers */
-  #define BLE2_REG_BASE_PTRS                       { BLE2, BLE2_REG }
+  #define BLE2_REG_BASE_PTRS                       { BLE2_REG }
   /** Array initializer of BLE2_REG peripheral base addresses */
-  #define BLE2_REG_BASE_ADDRS_NS                   { BLE2_BASE_NS, BLE2_REG_BASE_NS }
+  #define BLE2_REG_BASE_ADDRS_NS                   { BLE2_REG_BASE_NS }
   /** Array initializer of BLE2_REG peripheral base pointers */
-  #define BLE2_REG_BASE_PTRS_NS                    { BLE2_NS, BLE2_REG_NS }
+  #define BLE2_REG_BASE_PTRS_NS                    { BLE2_REG_NS }
 #else
-  /** Peripheral BLE2 base address */
-  #define BLE2_BASE                                (0x40110000u)
-  /** Peripheral BLE2 base pointer */
-  #define BLE2                                     ((BLE2_REG_Type *)BLE2_BASE)
   /** Peripheral BLE2_REG base address */
   #define BLE2_REG_BASE                            (0x40110000u)
   /** Peripheral BLE2_REG base pointer */
   #define BLE2_REG                                 ((BLE2_REG_Type *)BLE2_REG_BASE)
   /** Array initializer of BLE2_REG peripheral base addresses */
-  #define BLE2_REG_BASE_ADDRS                      { BLE2_BASE, BLE2_REG_BASE }
+  #define BLE2_REG_BASE_ADDRS                      { BLE2_REG_BASE }
   /** Array initializer of BLE2_REG peripheral base pointers */
-  #define BLE2_REG_BASE_PTRS                       { BLE2, BLE2_REG }
+  #define BLE2_REG_BASE_PTRS                       { BLE2_REG }
 #endif
 
 /* BRIC - Peripheral instance base addresses */
@@ -544,31 +532,31 @@ typedef enum IRQn {
 
 /* CCM32K - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
-  /** Peripheral ANAREG_0 base address */
-  #define ANAREG_0_BASE                            (0x5018A000u)
-  /** Peripheral ANAREG_0 base address */
-  #define ANAREG_0_BASE_NS                         (0x4018A000u)
-  /** Peripheral ANAREG_0 base pointer */
-  #define ANAREG_0                                 ((CCM32K_Type *)ANAREG_0_BASE)
-  /** Peripheral ANAREG_0 base pointer */
-  #define ANAREG_0_NS                              ((CCM32K_Type *)ANAREG_0_BASE_NS)
+  /** Peripheral CCM32K_0 base address */
+  #define CCM32K_0_BASE                            (0x5018A000u)
+  /** Peripheral CCM32K_0 base address */
+  #define CCM32K_0_BASE_NS                         (0x4018A000u)
+  /** Peripheral CCM32K_0 base pointer */
+  #define CCM32K_0                                 ((CCM32K_Type *)CCM32K_0_BASE)
+  /** Peripheral CCM32K_0 base pointer */
+  #define CCM32K_0_NS                              ((CCM32K_Type *)CCM32K_0_BASE_NS)
   /** Array initializer of CCM32K peripheral base addresses */
-  #define CCM32K_BASE_ADDRS                        { ANAREG_0_BASE }
+  #define CCM32K_BASE_ADDRS                        { CCM32K_0_BASE }
   /** Array initializer of CCM32K peripheral base pointers */
-  #define CCM32K_BASE_PTRS                         { ANAREG_0 }
+  #define CCM32K_BASE_PTRS                         { CCM32K_0 }
   /** Array initializer of CCM32K peripheral base addresses */
-  #define CCM32K_BASE_ADDRS_NS                     { ANAREG_0_BASE_NS }
+  #define CCM32K_BASE_ADDRS_NS                     { CCM32K_0_BASE_NS }
   /** Array initializer of CCM32K peripheral base pointers */
-  #define CCM32K_BASE_PTRS_NS                      { ANAREG_0_NS }
+  #define CCM32K_BASE_PTRS_NS                      { CCM32K_0_NS }
 #else
-  /** Peripheral ANAREG_0 base address */
-  #define ANAREG_0_BASE                            (0x4018A000u)
-  /** Peripheral ANAREG_0 base pointer */
-  #define ANAREG_0                                 ((CCM32K_Type *)ANAREG_0_BASE)
+  /** Peripheral CCM32K_0 base address */
+  #define CCM32K_0_BASE                            (0x4018A000u)
+  /** Peripheral CCM32K_0 base pointer */
+  #define CCM32K_0                                 ((CCM32K_Type *)CCM32K_0_BASE)
   /** Array initializer of CCM32K peripheral base addresses */
-  #define CCM32K_BASE_ADDRS                        { ANAREG_0_BASE }
+  #define CCM32K_BASE_ADDRS                        { CCM32K_0_BASE }
   /** Array initializer of CCM32K peripheral base pointers */
-  #define CCM32K_BASE_PTRS                         { ANAREG_0 }
+  #define CCM32K_BASE_PTRS                         { CCM32K_0 }
 #endif
 
 /* CDOG - Peripheral instance base addresses */
@@ -1007,35 +995,6 @@ typedef enum IRQn {
   #define GENFSK_BASE_PTRS                         { GENFSK }
 #endif
 
-/* GLIKEY - Peripheral instance base addresses */
-#if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
-  /** Peripheral GLIKEY base address */
-  #define GLIKEY_BASE                              (0x5019FD00u)
-  /** Peripheral GLIKEY base address */
-  #define GLIKEY_BASE_NS                           (0x4019FD00u)
-  /** Peripheral GLIKEY base pointer */
-  #define GLIKEY                                   ((GLIKEY_Type *)GLIKEY_BASE)
-  /** Peripheral GLIKEY base pointer */
-  #define GLIKEY_NS                                ((GLIKEY_Type *)GLIKEY_BASE_NS)
-  /** Array initializer of GLIKEY peripheral base addresses */
-  #define GLIKEY_BASE_ADDRS                        { GLIKEY_BASE }
-  /** Array initializer of GLIKEY peripheral base pointers */
-  #define GLIKEY_BASE_PTRS                         { GLIKEY }
-  /** Array initializer of GLIKEY peripheral base addresses */
-  #define GLIKEY_BASE_ADDRS_NS                     { GLIKEY_BASE_NS }
-  /** Array initializer of GLIKEY peripheral base pointers */
-  #define GLIKEY_BASE_PTRS_NS                      { GLIKEY_NS }
-#else
-  /** Peripheral GLIKEY base address */
-  #define GLIKEY_BASE                              (0x4019FD00u)
-  /** Peripheral GLIKEY base pointer */
-  #define GLIKEY                                   ((GLIKEY_Type *)GLIKEY_BASE)
-  /** Array initializer of GLIKEY peripheral base addresses */
-  #define GLIKEY_BASE_ADDRS                        { GLIKEY_BASE }
-  /** Array initializer of GLIKEY peripheral base pointers */
-  #define GLIKEY_BASE_PTRS                         { GLIKEY }
-#endif
-
 /* GPIO - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
   /** Peripheral GPIO_A base address */
@@ -1100,6 +1059,9 @@ typedef enum IRQn {
   /** Array initializer of GPIO peripheral base pointers */
   #define GPIO_BASE_PTRS                           { GPIO_A, GPIO_B, GPIO_C, GPIO_D }
 #endif
+/** Interrupt vectors for the GPIO peripheral type */
+#define GPIO_IRQS                                { GPIOA_INT0_IRQn, GPIOB_INT0_IRQn, GPIOC_INT0_IRQn, GPIOD_INT0_IRQn }
+#define GPIO_S_IRQS                              { GPIOA_INT1_IRQn, GPIOB_INT1_IRQn, GPIOC_INT1_IRQn, GPIOD_INT1_IRQn }
 
 /* INTM - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -1462,6 +1424,16 @@ typedef enum IRQn {
   #define LTC_BASE_PTRS                            { LTC }
 #endif
 
+/* MCM - Peripheral instance base addresses */
+/** Peripheral PPB_MCM2_CM4 base address */
+#define PPB_MCM2_CM4_BASE                        (0xE0080000u)
+/** Peripheral PPB_MCM2_CM4 base pointer */
+#define PPB_MCM2_CM4                             ((MCM_Type *)PPB_MCM2_CM4_BASE)
+/** Array initializer of MCM peripheral base addresses */
+#define MCM_BASE_ADDRS                           { PPB_MCM2_CM4_BASE }
+/** Array initializer of MCM peripheral base pointers */
+#define MCM_BASE_PTRS                            { PPB_MCM2_CM4 }
+
 /* MRCC - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
   /** Peripheral MRCC_0 base address */
@@ -1518,35 +1490,6 @@ typedef enum IRQn {
   #define MSCM_BASE_ADDRS                          { MSCM_BASE }
   /** Array initializer of MSCM peripheral base pointers */
   #define MSCM_BASE_PTRS                           { MSCM }
-#endif
-
-/* MSF1_B_test - Peripheral instance base addresses */
-#if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
-  /** Peripheral TEST base address */
-  #define TEST_BASE                                (0x50032000u)
-  /** Peripheral TEST base address */
-  #define TEST_BASE_NS                             (0x40032000u)
-  /** Peripheral TEST base pointer */
-  #define TEST                                     ((MSF1_B_test_Type *)TEST_BASE)
-  /** Peripheral TEST base pointer */
-  #define TEST_NS                                  ((MSF1_B_test_Type *)TEST_BASE_NS)
-  /** Array initializer of MSF1_B_test peripheral base addresses */
-  #define MSF1_B_test_BASE_ADDRS                   { TEST_BASE }
-  /** Array initializer of MSF1_B_test peripheral base pointers */
-  #define MSF1_B_test_BASE_PTRS                    { TEST }
-  /** Array initializer of MSF1_B_test peripheral base addresses */
-  #define MSF1_B_test_BASE_ADDRS_NS                { TEST_BASE_NS }
-  /** Array initializer of MSF1_B_test peripheral base pointers */
-  #define MSF1_B_test_BASE_PTRS_NS                 { TEST_NS }
-#else
-  /** Peripheral TEST base address */
-  #define TEST_BASE                                (0x40032000u)
-  /** Peripheral TEST base pointer */
-  #define TEST                                     ((MSF1_B_test_Type *)TEST_BASE)
-  /** Array initializer of MSF1_B_test peripheral base addresses */
-  #define MSF1_B_test_BASE_ADDRS                   { TEST_BASE }
-  /** Array initializer of MSF1_B_test peripheral base pointers */
-  #define MSF1_B_test_BASE_PTRS                    { TEST }
 #endif
 
 /* MU - Peripheral instance base addresses */
@@ -1706,35 +1649,6 @@ typedef enum IRQn {
   #define PORT_BASE_ADDRS                          { PORT_A_BASE, PORT_B_BASE, PORT_C_BASE, PORT_D_BASE }
   /** Array initializer of PORT peripheral base pointers */
   #define PORT_BASE_PTRS                           { PORT_A, PORT_B, PORT_C, PORT_D }
-#endif
-
-/* PPB_MCM2_CM4 - Peripheral instance base addresses */
-#if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
-  /** Peripheral PPB_MCM2_CM4 base address */
-  #define PPB_MCM2_CM4_BASE                        (0xF0080000u)
-  /** Peripheral PPB_MCM2_CM4 base address */
-  #define PPB_MCM2_CM4_BASE_NS                     (0xE0080000u)
-  /** Peripheral PPB_MCM2_CM4 base pointer */
-  #define PPB_MCM2_CM4                             ((PPB_MCM2_CM4_Type *)PPB_MCM2_CM4_BASE)
-  /** Peripheral PPB_MCM2_CM4 base pointer */
-  #define PPB_MCM2_CM4_NS                          ((PPB_MCM2_CM4_Type *)PPB_MCM2_CM4_BASE_NS)
-  /** Array initializer of PPB_MCM2_CM4 peripheral base addresses */
-  #define PPB_MCM2_CM4_BASE_ADDRS                  { PPB_MCM2_CM4_BASE }
-  /** Array initializer of PPB_MCM2_CM4 peripheral base pointers */
-  #define PPB_MCM2_CM4_BASE_PTRS                   { PPB_MCM2_CM4 }
-  /** Array initializer of PPB_MCM2_CM4 peripheral base addresses */
-  #define PPB_MCM2_CM4_BASE_ADDRS_NS               { PPB_MCM2_CM4_BASE_NS }
-  /** Array initializer of PPB_MCM2_CM4 peripheral base pointers */
-  #define PPB_MCM2_CM4_BASE_PTRS_NS                { PPB_MCM2_CM4_NS }
-#else
-  /** Peripheral PPB_MCM2_CM4 base address */
-  #define PPB_MCM2_CM4_BASE                        (0xE0080000u)
-  /** Peripheral PPB_MCM2_CM4 base pointer */
-  #define PPB_MCM2_CM4                             ((PPB_MCM2_CM4_Type *)PPB_MCM2_CM4_BASE)
-  /** Array initializer of PPB_MCM2_CM4 peripheral base addresses */
-  #define PPB_MCM2_CM4_BASE_ADDRS                  { PPB_MCM2_CM4_BASE }
-  /** Array initializer of PPB_MCM2_CM4 peripheral base pointers */
-  #define PPB_MCM2_CM4_BASE_PTRS                   { PPB_MCM2_CM4 }
 #endif
 
 /* PWM - Peripheral instance base addresses */
@@ -1942,6 +1856,9 @@ typedef enum IRQn {
   /** Array initializer of RTC peripheral base pointers */
   #define RTC_BASE_PTRS                            { SRTC_0 }
 #endif
+/** Interrupt vectors for the RTC peripheral type */
+#define RTC_IRQS                                 { RTC_Alarm_IRQn }
+#define RTC_SECONDS_IRQS                         { RTC_Seconds_IRQn }
 
 /* RTU - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -2496,35 +2413,6 @@ typedef enum IRQn {
   #define TX_PACKET_RAM_BASE_PTRS                  { TX_PACKET_RAM }
 #endif
 
-/* UDF - Peripheral instance base addresses */
-#if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
-  /** Peripheral UDF_0 base address */
-  #define UDF_0_BASE                               (0x5003B000u)
-  /** Peripheral UDF_0 base address */
-  #define UDF_0_BASE_NS                            (0x4003B000u)
-  /** Peripheral UDF_0 base pointer */
-  #define UDF_0                                    ((UDF_Type *)UDF_0_BASE)
-  /** Peripheral UDF_0 base pointer */
-  #define UDF_0_NS                                 ((UDF_Type *)UDF_0_BASE_NS)
-  /** Array initializer of UDF peripheral base addresses */
-  #define UDF_BASE_ADDRS                           { UDF_0_BASE }
-  /** Array initializer of UDF peripheral base pointers */
-  #define UDF_BASE_PTRS                            { UDF_0 }
-  /** Array initializer of UDF peripheral base addresses */
-  #define UDF_BASE_ADDRS_NS                        { UDF_0_BASE_NS }
-  /** Array initializer of UDF peripheral base pointers */
-  #define UDF_BASE_PTRS_NS                         { UDF_0_NS }
-#else
-  /** Peripheral UDF_0 base address */
-  #define UDF_0_BASE                               (0x4003B000u)
-  /** Peripheral UDF_0 base pointer */
-  #define UDF_0                                    ((UDF_Type *)UDF_0_BASE)
-  /** Array initializer of UDF peripheral base addresses */
-  #define UDF_BASE_ADDRS                           { UDF_0_BASE }
-  /** Array initializer of UDF peripheral base pointers */
-  #define UDF_BASE_PTRS                            { UDF_0 }
-#endif
-
 /* WDOG - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
   /** Peripheral WDOG_0 base address */
@@ -2849,17 +2737,22 @@ typedef enum IRQn {
  * @addtogroup SDK_Compatibility_Symbols SDK Compatibility
  * @{
  */
+
 #define RTC  SRTC_0
 #define CDOG CDOG_0
 #define FMU0 FMU
+#define PKC0 PKC
 #define CAN0 CAN_0
+#define CRC0 CRC_0
 #define SCG0 SCG_0
 #define SFA0 SFA_0
 #define CMC0 CMC_0
 #define DSB0 DSB_0
+#define SGI0 SGI_0
 #define SPC0 SPC_0
 #define WUU0 WUU_0
 #define MRCC MRCC_0
+#define TRNG0 TRNG_0
 #define INTM0 INTM_0
 #define GPIOA GPIO_A
 #define GPIOB GPIO_B
@@ -2869,14 +2762,28 @@ typedef enum IRQn {
 #define PORTB PORT_B
 #define PORTC PORT_C
 #define PORTD PORT_D
-#define CCM32K ANAREG_0
+#define RF_SFA SFA_0
+#define LPSPI0 LPSPI_0
+#define LPSPI1 LPSPI_1
+#define LPSPI2 LPSPI_2
+#define LPCMP0 CMP_0
+#define FMU0_NS FMU_NS
 #define LPTMR0 LPTMR_0
-#define RF_SFA SFA_1
+#define CCM32K CCM32K_0
 #define MU0_MUA MU_0__MUA
 #define MU0_MUB MU_0__MUB
 #define MU1_MUA MU_1__MUA
 #define MU1_MUB MU_1__MUB
+#define MRCC_BASE MRCC_0_BASE
 #define PORTA_BASE PORT_A_BASE
+#define PORTB_BASE PORT_B_BASE
+#define PORTC_BASE PORT_C_BASE
+#define PORTD_BASE PORT_D_BASE
+#define LPUART0 LPUART_0
+#define LPUART1 LPUART_1
+#define MCM PPB_MCM2_CM4
+#define ADC0 HSADC_0
+#define TRDC TRDC_0_MGR
 
 #define NXP_RADIO_GEN (475)
 #define RADIO_IS_GEN_4P7 (1)

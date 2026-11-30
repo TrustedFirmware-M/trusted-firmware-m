@@ -34,8 +34,9 @@
 #define NS_STACK_SIZE           (0x0000800)
 #endif
 
-/* eFlash MPC granularity is 4 KB on Musca_B1. Alignment
- * of partitions is defined in accordance with this constraint.
+/* Flash access is controlled by the TRDC MBC in 32 KB blocks
+ * (FLASH_SUBREGION_SIZE). The S and NS partition sizes and offsets are
+ * aligned to this block size.
  */
 #ifdef BL2
 #ifndef LINK_TO_SECONDARY_PARTITION
@@ -70,10 +71,17 @@
 #ifdef BL2
 #define BL2_HEADER_SIZE      (0x400)       /* 1 KB */
 #define BL2_TRAILER_SIZE     (0x400)       /* 1 KB */
-#else
-/* No header if no bootloader, but keep IMAGE_CODE_SIZE the same */
+#else /* BL2 */
+/* No header if no bootloader, but keep IMAGE_CODE_SIZE the same.
+ * BL2_HEADER_SIZE and BL2_TRAILER_SIZE may already be passed in by the
+ * build system, so only define them here if they are missing.
+ */
+#ifndef BL2_HEADER_SIZE
 #define BL2_HEADER_SIZE      (0x0)
+#endif /* BL2_HEADER_SIZE */
+#ifndef BL2_TRAILER_SIZE
 #define BL2_TRAILER_SIZE     (0x0)
+#endif /* BL2_TRAILER_SIZE */
 #endif /* BL2 */
 
 #ifndef IMAGE_S_CODE_SIZE
@@ -130,10 +138,11 @@
 #define NS_DATA_SIZE                    (TOTAL_RAM_SIZE - S_DATA_SIZE - S_DATA_OFFSET)
 #define NS_DATA_LIMIT                   (NS_DATA_START + NS_DATA_SIZE - 1)
 
-/* Flash is divided into 32 kB sub-regions. Each sub-region can be assigned individual
-security tier by programming corresponding registers in secure AHB controller.*/
-#define FLASH_SUBREGION_SIZE             (0x8000)      /* 32 kB */
-#define FLASH_NBU_FW_SIZE                (0x48000)     /* 288 KB*/
+/* Flash is divided into 32 KB blocks. The TRDC MBC assigns a security
+ * level to each block.
+ */
+#define FLASH_SUBREGION_SIZE             (0x8000)      /* 32 KB */
+#define FLASH_NBU_FW_SIZE                (0x48000)     /* 288 KB */
 
 /* NS partition information is used for MPC and SAU configuration */
 #define NS_PARTITION_START \
@@ -165,5 +174,10 @@ security tier by programming corresponding registers in secure AHB controller.*/
 #define BOOT_TFM_SHARED_DATA_SIZE (0x400)
 #define BOOT_TFM_SHARED_DATA_LIMIT (BOOT_TFM_SHARED_DATA_BASE + \
                                     BOOT_TFM_SHARED_DATA_SIZE - 1)
+
+/* Shared boot measurement area, aliased to the shared data area */
+#define SHARED_BOOT_MEASUREMENT_BASE  BOOT_TFM_SHARED_DATA_BASE
+#define SHARED_BOOT_MEASUREMENT_SIZE  BOOT_TFM_SHARED_DATA_SIZE
+#define SHARED_BOOT_MEASUREMENT_LIMIT BOOT_TFM_SHARED_DATA_LIMIT
 
 #endif /* __REGION_DEFS_H__ */

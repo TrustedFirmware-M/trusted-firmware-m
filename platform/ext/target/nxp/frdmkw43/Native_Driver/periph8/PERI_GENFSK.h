@@ -10,7 +10,7 @@
 **                          KW43L43Z97MFT
 **
 **     Version:             rev. 1.0, 2020-05-12
-**     Build:               b260316
+**     Build:               b260805
 **
 **     Abstract:
 **         CMSIS Peripheral Access Layer for GENFSK
@@ -651,13 +651,11 @@ typedef struct {
 /*! @name NTW_ADR_CTRL - NETWORK ADDRESS CONTROL */
 /*! @{ */
 
-#define GENFSK_NTW_ADR_CTRL_NTW_ADR_EN_MASK      (0xFU)
+#define GENFSK_NTW_ADR_CTRL_NTW_ADR_EN_MASK      (0x3U)
 #define GENFSK_NTW_ADR_CTRL_NTW_ADR_EN_SHIFT     (0U)
 /*! NTW_ADR_EN - Network Address Enable
- *  0b0001..Enable Network Address 0 for correlation
- *  0b0010..Enable Network Address 1 for correlation
- *  0b0100..Enable Network Address 2 for correlation
- *  0b1000..Enable Network Address 3 for correlation
+ *  0b01..Enable Network Address 0 for correlation
+ *  0b10..Enable Network Address 1 for correlation
  */
 #define GENFSK_NTW_ADR_CTRL_NTW_ADR_EN(x)        (((uint32_t)(((uint32_t)(x)) << GENFSK_NTW_ADR_CTRL_NTW_ADR_EN_SHIFT)) & GENFSK_NTW_ADR_CTRL_NTW_ADR_EN_MASK)
 

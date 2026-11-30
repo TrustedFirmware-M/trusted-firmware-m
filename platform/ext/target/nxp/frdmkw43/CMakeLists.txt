@@ -26,6 +26,11 @@ target_include_directories(platform_region_defs
         partition
 )
 
+target_compile_definitions(platform_region_defs
+    INTERFACE
+        $<$<BOOL:${MCU_SDK_REGRESSION}>:MCU_SDK_REGRESSION>
+)
+
 #========================= Platform common defs ===============================#
 
 # Specify the location of platform specific build dependencies.
@@ -56,7 +61,6 @@ endif()
 if (USE_TFM_LPUART_FEATURE)
     set(TFM_LPUART_FEATURE_COMPILE_DEFINITION "TFM_LPUART_FEATURE")
 endif()
-
 
 if(MCU_SDK_REGRESSION)
     set(MCU_SDK_REGRESSION_COMPILE_DEFINITION "MCU_SDK_REGRESSION")
@@ -93,8 +97,8 @@ target_include_directories(platform_s
         ${PLATFORM_DIR}/ext/target/nxp/common/Device/Config
         ${PLATFORM_DIR}/ext/target/nxp/common/Device/Include
         ${NXP_HAL_FILE_PATH}/frdmkw43/Native_Driver
-        ${NXP_HAL_FILE_PATH}/frdmkw43/Native_Driver/MCXW70AC
-        ${NXP_HAL_FILE_PATH}/frdmkw43/Native_Driver/periph5
+        ${NXP_HAL_FILE_PATH}/frdmkw43/Native_Driver/KW43B43ZC7
+        ${NXP_HAL_FILE_PATH}/frdmkw43/Native_Driver/periph8
         ${NXP_HAL_FILE_PATH}/frdmkw43/Native_Driver/drivers
         ${NXP_HAL_FILE_PATH}/frdmkw43/Native_Driver/drivers/romapi
 
@@ -126,7 +130,7 @@ target_sources(platform_s
         project_template/s/board.c
         project_template/s/clock_config.c
         project_template/s/pin_mux.c
-        ${NXP_HAL_FILE_PATH}/frdmkw43/Native_Driver/MCXW70AC/system_MCXW70AC.c
+        ${NXP_HAL_FILE_PATH}/frdmkw43/Native_Driver/KW43B43ZC7/system_KW43B43ZC7.c
         ${NXP_HAL_FILE_PATH}/frdmkw43/Native_Driver/drivers/fsl_clock.c
 
         ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/common/fsl_common.c

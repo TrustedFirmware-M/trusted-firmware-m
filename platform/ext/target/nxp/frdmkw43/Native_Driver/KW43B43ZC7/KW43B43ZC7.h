@@ -6,9 +6,9 @@
 **                          Keil ARM C/C++ Compiler
 **                          MCUXpresso Compiler
 **
-**     Reference manual:    Rev. 1 Draft F, 2025-10-18
+**     Reference manual:    Rev. 1, 2026-07-08
 **     Version:             rev. 1.0, 2020-05-12
-**     Build:               b260316
+**     Build:               b260722
 **
 **     Abstract:
 **         CMSIS Peripheral Access Layer for KW43B43ZC7
@@ -65,7 +65,6 @@
 #include "PERI_GDET.h"
 #include "PERI_GEN4PHY.h"
 #include "PERI_GENFSK.h"
-#include "PERI_GLIKEY.h"
 #include "PERI_GPIO.h"
 #include "PERI_INTM.h"
 #include "PERI_ISP_AP.h"
@@ -77,13 +76,12 @@
 #include "PERI_LPTMR.h"
 #include "PERI_LPUART.h"
 #include "PERI_LTC.h"
+#include "PERI_MCM.h"
 #include "PERI_MRCC.h"
 #include "PERI_MSCM.h"
-#include "PERI_MSF1_B_TEST.h"
 #include "PERI_MU.h"
 #include "PERI_PKC.h"
 #include "PERI_PORT.h"
-#include "PERI_PPB_MCM2_CM4.h"
 #include "PERI_PWM.h"
 #include "PERI_RADIO_CTRL.h"
 #include "PERI_RBME.h"
@@ -107,7 +105,6 @@
 #include "PERI_TRNG.h"
 #include "PERI_TSTMR.h"
 #include "PERI_TX_PACKET_RAM.h"
-#include "PERI_UDF.h"
 #include "PERI_WDOG.h"
 #include "PERI_WOR.h"
 #include "PERI_WUU.h"

@@ -10,7 +10,7 @@
 **                          KW43L43Z97MFT
 **
 **     Version:             rev. 1.0, 2020-05-12
-**     Build:               b260316
+**     Build:               b260805
 **
 **     Abstract:
 **         CMSIS Peripheral Access Layer for MU

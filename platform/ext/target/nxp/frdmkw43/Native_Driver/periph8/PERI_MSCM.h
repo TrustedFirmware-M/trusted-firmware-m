@@ -10,7 +10,7 @@
 **                          KW43L43Z97MFT
 **
 **     Version:             rev. 1.0, 2020-05-12
-**     Build:               b260316
+**     Build:               b260805
 **
 **     Abstract:
 **         CMSIS Peripheral Access Layer for MSCM
@@ -610,14 +610,6 @@ typedef struct {
  */
 #define MSCM_SID_CMP(x)                          (((uint32_t)(((uint32_t)(x)) << MSCM_SID_CMP_SHIFT)) & MSCM_SID_CMP_MASK)
 
-#define MSCM_SID_FLXIO_MASK                      (0x100U)
-#define MSCM_SID_FLXIO_SHIFT                     (8U)
-/*! FLXIO - FlexIO Presence
- *  0b0..No FlexIO
- *  0b1..FlexIO present
- */
-#define MSCM_SID_FLXIO(x)                        (((uint32_t)(((uint32_t)(x)) << MSCM_SID_FLXIO_SHIFT)) & MSCM_SID_FLXIO_MASK)
-
 #define MSCM_SID_VREF_MASK                       (0x200U)
 #define MSCM_SID_VREF_SHIFT                      (9U)
 /*! VREF - VREF Presence
@@ -680,9 +672,9 @@ typedef struct {
 #define MSCM_SID_RADIOF_MASK                     (0xF000000U)
 #define MSCM_SID_RADIOF_SHIFT                    (24U)
 /*! RADIOF - Radio Feature
- *  0b0000..802.15.4
+ *  0b0000..Reserved
  *  0b0001..Bluetooth LE
- *  0b0010..Bluetooth LE + 802.15.4
+ *  0b0010..Reserved
  */
 #define MSCM_SID_RADIOF(x)                       (((uint32_t)(((uint32_t)(x)) << MSCM_SID_RADIOF_SHIFT)) & MSCM_SID_RADIOF_MASK)
 

@@ -10,7 +10,7 @@
 **                          KW43L43Z97MFT
 **
 **     Version:             rev. 1.0, 2020-05-12
-**     Build:               b260316
+**     Build:               b260805
 **
 **     Abstract:
 **         CMSIS Peripheral Access Layer for TRNG
@@ -470,6 +470,7 @@ typedef struct {
 
 #define TRNG_ENT_ENT_MASK                        (0xFFFFFFFFU)
 #define TRNG_ENT_ENT_SHIFT                       (0U)
+/*! ENT - Entropy Value */
 #define TRNG_ENT_ENT(x)                          (((uint32_t)(((uint32_t)(x)) << TRNG_ENT_ENT_SHIFT)) & TRNG_ENT_ENT_MASK)
 /*! @} */
 
@@ -565,7 +566,7 @@ typedef struct {
 
 #define TRNG_INT_STATUS_HW_ERR_MASK              (0x1U)
 #define TRNG_INT_STATUS_HW_ERR_SHIFT             (0U)
-/*! HW_ERR
+/*! HW_ERR - TRNG Error.
  *  0b0..No error.
  *  0b1..Error detected.
  */
@@ -573,7 +574,7 @@ typedef struct {
 
 #define TRNG_INT_STATUS_ENT_VAL_MASK             (0x2U)
 #define TRNG_INT_STATUS_ENT_VAL_SHIFT            (1U)
-/*! ENT_VAL
+/*! ENT_VAL - Entropy Valid.
  *  0b0..Busy generating entropy. Any value read from the Entropy registers is invalid.
  *  0b1..Values read from the Entropy registers are valid.
  */
@@ -581,7 +582,7 @@ typedef struct {
 
 #define TRNG_INT_STATUS_FRQ_CT_FAIL_MASK         (0x4U)
 #define TRNG_INT_STATUS_FRQ_CT_FAIL_SHIFT        (2U)
-/*! FRQ_CT_FAIL
+/*! FRQ_CT_FAIL - Frequency Count Fail.
  *  0b0..No hardware nor self test frequency errors.
  *  0b1..The frequency counter has detected a failure.
  */
@@ -589,7 +590,7 @@ typedef struct {
 
 #define TRNG_INT_STATUS_INTG_FLT_MASK            (0x8U)
 #define TRNG_INT_STATUS_INTG_FLT_SHIFT           (3U)
-/*! INTG_FLT
+/*! INTG_FLT - Integrity Fault.
  *  0b0..No internal fault has been detected.
  *  0b1..TRNG has detected internal fault.
  */
