@@ -18,6 +18,11 @@ target_compile_definitions(platform_ns
         ${HARDENING_COMPILE_DEFINITION}
 )
 
+target_compile_definitions(platform_region_defs
+    INTERFACE
+        $<$<BOOL:${MCU_SDK_REGRESSION}>:MCU_SDK_REGRESSION>
+)
+
 target_sources(platform_ns
     PUBLIC
         Device/Source/startup_frdmmcxw70.c

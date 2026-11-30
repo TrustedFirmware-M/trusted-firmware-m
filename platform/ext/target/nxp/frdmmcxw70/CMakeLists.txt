@@ -26,6 +26,11 @@ target_include_directories(platform_region_defs
         partition
 )
 
+target_compile_definitions(platform_region_defs
+    INTERFACE
+        $<$<BOOL:${MCU_SDK_REGRESSION}>:MCU_SDK_REGRESSION>
+)
+
 #========================= Platform common defs ===============================#
 
 # Specify the location of platform specific build dependencies.
@@ -56,7 +61,6 @@ endif()
 if (USE_TFM_LPUART_FEATURE)
     set(TFM_LPUART_FEATURE_COMPILE_DEFINITION "TFM_LPUART_FEATURE")
 endif()
-
 
 if(MCU_SDK_REGRESSION)
     set(MCU_SDK_REGRESSION_COMPILE_DEFINITION "MCU_SDK_REGRESSION")
