@@ -370,12 +370,65 @@ void sau_and_idau_cfg(void)
 #define FLAG_NSEC (1<<1)
 #define PAGE_SIZE FLASH_AREA_IMAGE_SECTOR_SIZE
 
-#define MPCBB_LOCK_SRAM2_SIZE 0xf
-#define MPCBB_LOCK_SRAM1_SIZE 0xfff
-#define MPCBB_LOCK_SRAM3_SIZE 0xffffffff
-#define MPCBB_LOCK_SRAM5_SIZE 0xffffffff
-#define MPCBB_LOCK_SRAM4_SIZE 0x1
-#define MPCBB_LOCK(A) MPCBB_LOCK_##A
+/*
+ * Derive MPCBB CFGLOCKR1/2 lock masks from a bank size.
+ *
+ * MPCBB_NSBLK is expanded multiple times inside each LOCK macro; this is
+ * intentional so the LOCK macros remain usable in _Static_assert, which
+ * requires integer constant expressions.
+ *
+ * MPCBB_LOCK2 evaluates to 0 when NSBLK <= 32: no super-blocks spill into
+ * the range that CFGLOCKR2 covers (super-blocks 32-63), so nothing to lock.
+ * Both macros saturate at 0xFFFFFFFF when all 32 bits are needed.
+ */
+#define MPCBB_NSBLK(size) ((size) / GTZC_MPCBB_SUPERBLOCK_SIZE)
+#define MPCBB_LOCK1(size) \
+    (MPCBB_NSBLK(size) >= 32u ? 0xFFFFFFFFu \
+                              : (1u << MPCBB_NSBLK(size)) - 1u)
+#define MPCBB_LOCK2(size) \
+    (MPCBB_NSBLK(size) <= 32u ? 0u \
+     : MPCBB_NSBLK(size) >= 64u ? 0xFFFFFFFFu \
+     : (1u << (MPCBB_NSBLK(size) - 32u)) - 1u)
+
+/* Boundary checks: exercise the known case points and guard against future
+ * regressions. */
+_Static_assert(MPCBB_LOCK1(12u * GTZC_MPCBB_SUPERBLOCK_SIZE) == 0xFFFu,
+               "MPCBB_LOCK1: 12-block case (U585 SRAM1 192 KB)");
+_Static_assert(MPCBB_LOCK1(32u * GTZC_MPCBB_SUPERBLOCK_SIZE) == 0xFFFFFFFFu,
+               "MPCBB_LOCK1: 32-block saturation");
+_Static_assert(MPCBB_LOCK2(32u * GTZC_MPCBB_SUPERBLOCK_SIZE) == 0u,
+               "MPCBB_LOCK2: 32 blocks fit in CFGLOCKR1 alone");
+_Static_assert(MPCBB_LOCK2(48u * GTZC_MPCBB_SUPERBLOCK_SIZE) == 0xFFFFu,
+               "MPCBB_LOCK2: 48-block case (U5A5/U5G9 SRAM1 768 KB)");
+_Static_assert(MPCBB_LOCK2(64u * GTZC_MPCBB_SUPERBLOCK_SIZE) == 0xFFFFFFFFu,
+               "MPCBB_LOCK2: 64-block saturation");
+
+/* Per-bank alignment and coverage guards. These fire at build time if a
+ * future HAL header introduces a size that is not an exact multiple of the
+ * super-block granularity (would silently truncate the mask) or that exceeds
+ * 64 super-blocks (CFGLOCKR1 + CFGLOCKR2 together cannot cover more). */
+_Static_assert(SRAM1_SIZE % GTZC_MPCBB_SUPERBLOCK_SIZE == 0,
+               "SRAM1_SIZE not a multiple of super-block size");
+_Static_assert(SRAM2_SIZE % GTZC_MPCBB_SUPERBLOCK_SIZE == 0,
+               "SRAM2_SIZE not a multiple of super-block size");
+_Static_assert(SRAM3_SIZE % GTZC_MPCBB_SUPERBLOCK_SIZE == 0,
+               "SRAM3_SIZE not a multiple of super-block size");
+_Static_assert(SRAM4_SIZE % GTZC_MPCBB_SUPERBLOCK_SIZE == 0,
+               "SRAM4_SIZE not a multiple of super-block size");
+_Static_assert(MPCBB_NSBLK(SRAM1_SIZE) <= 64u,
+               "SRAM1 exceeds 64 super-blocks; CFGLOCKR1+CFGLOCKR2 cannot cover it fully");
+_Static_assert(MPCBB_NSBLK(SRAM2_SIZE) <= 64u,
+               "SRAM2 exceeds 64 super-blocks; CFGLOCKR1+CFGLOCKR2 cannot cover it fully");
+_Static_assert(MPCBB_NSBLK(SRAM3_SIZE) <= 64u,
+               "SRAM3 exceeds 64 super-blocks; CFGLOCKR1+CFGLOCKR2 cannot cover it fully");
+_Static_assert(MPCBB_NSBLK(SRAM4_SIZE) <= 32u,
+               "SRAM4 exceeds 32 super-blocks; CFGLOCKR1 cannot cover it fully");
+#if defined(SRAM5_BASE)
+_Static_assert(SRAM5_SIZE % GTZC_MPCBB_SUPERBLOCK_SIZE == 0,
+               "SRAM5_SIZE not a multiple of super-block size");
+_Static_assert(MPCBB_NSBLK(SRAM5_SIZE) <= 64u,
+               "SRAM5 exceeds 64 super-blocks; CFGLOCKR1+CFGLOCKR2 cannot cover it fully");
+#endif /* SRAM5_BASE */
 
 static void gtzc_config_sram(uint32_t base, uint32_t max_size, uint32_t off_start, uint32_t off_end, uint32_t flag);
 static void gtzc_internal_flash_priv(uint32_t offset_start, uint32_t offset_end);
@@ -540,13 +593,22 @@ void gtzc_init_cfg(void)
 #endif /* SRAM5_BASE */
       gtzc_config_sram(SRAM4_BASE, SRAM4_SIZE, 0, SRAM4_SIZE -1, FLAG_NPRIV | FLAG_NSEC);
 
-      GTZC_MPCBB1_S->CFGLOCKR1=MPCBB_LOCK(SRAM1_SIZE);
-      GTZC_MPCBB2_S->CFGLOCKR1=MPCBB_LOCK(SRAM2_SIZE);
-      GTZC_MPCBB3_S->CFGLOCKR1=MPCBB_LOCK(SRAM3_SIZE);
+      GTZC_MPCBB1_S->CFGLOCKR1=MPCBB_LOCK1(SRAM1_SIZE);
+      GTZC_MPCBB2_S->CFGLOCKR1=MPCBB_LOCK1(SRAM2_SIZE);
+      GTZC_MPCBB3_S->CFGLOCKR1=MPCBB_LOCK1(SRAM3_SIZE);
 #if defined (SRAM5_BASE)
-      GTZC_MPCBB5_S->CFGLOCKR1=MPCBB_LOCK(SRAM5_SIZE);
+      GTZC_MPCBB5_S->CFGLOCKR1=MPCBB_LOCK1(SRAM5_SIZE);
 #endif /* SRAM5_BASE */
-      GTZC_MPCBB4_S->CFGLOCKR1=MPCBB_LOCK(SRAM4_SIZE);
+      GTZC_MPCBB4_S->CFGLOCKR1=MPCBB_LOCK1(SRAM4_SIZE);
+/* Capability guard: defined on parts whose MPCBB has CFGLOCKR2 (banks > 512 KB). */
+#if defined(GTZC_MPCBB_CFGLOCKR2_SPLCK32_Msk)
+      GTZC_MPCBB1_S->CFGLOCKR2=MPCBB_LOCK2(SRAM1_SIZE);
+      GTZC_MPCBB2_S->CFGLOCKR2=MPCBB_LOCK2(SRAM2_SIZE);
+      GTZC_MPCBB3_S->CFGLOCKR2=MPCBB_LOCK2(SRAM3_SIZE);
+#if defined (SRAM5_BASE)
+      GTZC_MPCBB5_S->CFGLOCKR2=MPCBB_LOCK2(SRAM5_SIZE);
+#endif /* SRAM5_BASE */
+#endif /* GTZC_MPCBB_CFGLOCKR2_SPLCK32_Msk */
       /* privileged secure internal flash */
       gtzc_internal_flash_priv(0x0, (uint32_t)(&REGION_NAME(Image$$, TFM_UNPRIV_CODE_START, $$RO$$Base)) - FLASH_BASE_S - 1);
 
@@ -668,13 +730,22 @@ void gtzc_init_cfg(void)
       gtzc_config_sram(SRAM5_BASE, SRAM5_SIZE, 0, SRAM5_SIZE -1, FLAG_NPRIV | FLAG_NSEC);
 #endif /* SRAM5_BASE */
       gtzc_config_sram(SRAM4_BASE, SRAM4_SIZE, 0, SRAM4_SIZE -1, FLAG_NPRIV | FLAG_NSEC);
-      if (GTZC_MPCBB1_S->CFGLOCKR1 != MPCBB_LOCK(SRAM1_SIZE)) Error_Handler();
-      if (GTZC_MPCBB2_S->CFGLOCKR1 != MPCBB_LOCK(SRAM2_SIZE)) Error_Handler();
-      if (GTZC_MPCBB3_S->CFGLOCKR1 != MPCBB_LOCK(SRAM3_SIZE)) Error_Handler();
+      if (GTZC_MPCBB1_S->CFGLOCKR1 != MPCBB_LOCK1(SRAM1_SIZE)) Error_Handler();
+      if (GTZC_MPCBB2_S->CFGLOCKR1 != MPCBB_LOCK1(SRAM2_SIZE)) Error_Handler();
+      if (GTZC_MPCBB3_S->CFGLOCKR1 != MPCBB_LOCK1(SRAM3_SIZE)) Error_Handler();
 #if defined (SRAM5_BASE)
-      if (GTZC_MPCBB5_S->CFGLOCKR1 != MPCBB_LOCK(SRAM5_SIZE)) Error_Handler();
+      if (GTZC_MPCBB5_S->CFGLOCKR1 != MPCBB_LOCK1(SRAM5_SIZE)) Error_Handler();
 #endif /* SRAM5_BASE */
-      if (GTZC_MPCBB4_S->CFGLOCKR1 != MPCBB_LOCK(SRAM4_SIZE)) Error_Handler();
+      if (GTZC_MPCBB4_S->CFGLOCKR1 != MPCBB_LOCK1(SRAM4_SIZE)) Error_Handler();
+/* Capability guard: defined on parts whose MPCBB has CFGLOCKR2 (banks > 512 KB). */
+#if defined(GTZC_MPCBB_CFGLOCKR2_SPLCK32_Msk)
+      if (GTZC_MPCBB1_S->CFGLOCKR2 != MPCBB_LOCK2(SRAM1_SIZE)) Error_Handler();
+      if (GTZC_MPCBB2_S->CFGLOCKR2 != MPCBB_LOCK2(SRAM2_SIZE)) Error_Handler();
+      if (GTZC_MPCBB3_S->CFGLOCKR2 != MPCBB_LOCK2(SRAM3_SIZE)) Error_Handler();
+#if defined (SRAM5_BASE)
+      if (GTZC_MPCBB5_S->CFGLOCKR2 != MPCBB_LOCK2(SRAM5_SIZE)) Error_Handler();
+#endif /* SRAM5_BASE */
+#endif /* GTZC_MPCBB_CFGLOCKR2_SPLCK32_Msk */
       gtzc_internal_flash_priv(0x0, (uint32_t)(&REGION_NAME(Image$$, TFM_UNPRIV_CODE_START, $$RO$$Base)) - FLASH_BASE_S - 1);
       HAL_GTZC_TZSC_GetConfigPeriphAttributes(GTZC_PERIPH_HASH, &gtzc_periph_att);
       if (gtzc_periph_att != (GTZC_TZSC_PERIPH_SEC | GTZC_TZSC_PERIPH_PRIV)) {
