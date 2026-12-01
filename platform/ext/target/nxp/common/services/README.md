@@ -14,7 +14,7 @@ applications to perform flash operations and ROM API calls through the TF-M Plat
 All operations are dispatched via `tfm_platform_ioctl()` and execute entirely in the Secure (S)
 world, ensuring that NS code never has direct write access to flash.
 
-Currently supported targets: **FRDM-MCXA577**.
+Currently supported targets: **FRDM-MCXL255**, **FRDM-MCXA577**.
 
 ---
 
@@ -76,6 +76,7 @@ correct target-specific NS proxy header:
 
 | Macro                     | Target family            | Proxy header                       |
 | ------------------------- | ------------------------ | ---------------------------------- |
+| `ROMAPI_PROXY_HAL_MCXL` | MCXL (e.g. FRDM-MCXL255) | `fsl_*_ns_proxy_mcxl_mcxa.h` |
 | `ROMAPI_PROXY_HAL_MCXA` | MCXA (e.g. FRDM-MCXA577) | `fsl_*_ns_proxy_mcxl_mcxa.h` |
 
 `*` is a placeholder for the specific module name (e.g., `flash`, `romapi`)
