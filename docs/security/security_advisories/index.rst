@@ -66,6 +66,8 @@ Security Advisories
 +------------+-----------------------------------------------------------------+
 |  |TFMV-15| | Out-of-bounds read in crypto AEAD service                       |
 +------------+-----------------------------------------------------------------+
+|  |TFMV-16| | Configure DMA master security attributes                        |
++------------+-----------------------------------------------------------------+
 
 .. |TFMV-1| replace:: :doc:`TFMV-1 <0001_stack_seal_vulnerability>`
 .. |TFMV-2| replace:: :doc:`TFMV-2 <0002_svc_caller_sp_fetching_vulnerability>`
@@ -82,6 +84,7 @@ Security Advisories
 .. |TFMV-13| replace:: :doc:`TFMV-13 <0013_rse_sfcp_plaintext_packets>`
 .. |TFMV-14| replace:: :doc:`TFMV-14 <0014_cs1k_oob_flash_write_secure_enclave>`
 .. |TFMV-15| replace:: :doc:`TFMV-15 <0015_aead_oob_read>`
+.. |TFMV-16| replace:: :doc:`TFMV-16 <0016_configure_DMA_master_security_attributes>`
 
 --------------
 
