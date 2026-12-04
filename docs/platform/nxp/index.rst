@@ -15,6 +15,7 @@ This document contains SOC and boards supported by NXP.
     FRDM-MCXA577 <frdmmcxa577/README.rst>
     FRDM-KW43 <frdmkw43/README.rst>
     FRDM-MCXW70 <frdmmcxw70/README.rst>
+    FRDM-MCXW23 <frdmmcxw23/README.rst>
 
 --------------
 
