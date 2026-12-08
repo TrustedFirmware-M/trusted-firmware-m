@@ -18,6 +18,8 @@
 extern const struct memory_region_limits memory_regions;
 void icache_init(void);
 
+static void SystemClock_Config(void);
+
 #ifdef TFM_OTP_DEFAULT_PROVIONNING
 
 extern  struct flash_otp_nv_counters_region_t otp_stm_provision;
@@ -63,6 +65,8 @@ FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_platform_init(void)
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         FIH_RET(fih_int_encode(TFM_HAL_ERROR_GENERIC));
     }
+
+    SystemClock_Config();
 
     __enable_irq();
     stdio_init();
@@ -122,4 +126,64 @@ void icache_init(void)
     {
         Error_Handler();
     }
+}
+
+static void SystemClock_Config(void)
+{
+  RCC_OscInitTypeDef RCC_OscInitStruct = {0};
+  RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+
+  /* enable PWR_CLK, required to call HAL_PWREx_XXX functions */
+  __HAL_RCC_PWR_CLK_ENABLE();
+
+    /** Enable Epod Booster
+    */
+  if (HAL_RCCEx_EpodBoosterClkConfig(RCC_EPODBOOSTER_SOURCE_MSIS, RCC_EPODBOOSTER_DIV1) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  if (HAL_PWREx_EnableEpodBooster() != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+    /** Configure the main internal regulator output voltage
+    */
+  if (HAL_PWREx_ControlVoltageScaling(PWR_REGULATOR_VOLTAGE_SCALE1) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+    /** Set Flash latency before increasing MSIS
+    */
+  __HAL_FLASH_SET_LATENCY(FLASH_LATENCY_2);
+
+    /** Initializes the CPU, AHB and APB buses clocks
+    */
+  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_MSIS;
+  RCC_OscInitStruct.MSISState = RCC_MSI_ON;
+  RCC_OscInitStruct.MSISSource = RCC_MSI_RC0;
+  RCC_OscInitStruct.MSISDiv = RCC_MSI_DIV1;
+  if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+    /** Initializes the CPU, AHB and APB buses clocks
+    */
+  RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
+                              |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2
+                              |RCC_CLOCKTYPE_PCLK3;
+  RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_MSIS;
+  RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
+  RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV1;
+  RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
+  RCC_ClkInitStruct.APB3CLKDivider = RCC_HCLK_DIV1;
+
+  if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_2) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+  HAL_RCC_ConfigAttributes(RCC_SYSCLK, RCC_SEC_NPRIV);
 }

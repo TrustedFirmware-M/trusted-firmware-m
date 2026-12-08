@@ -83,13 +83,7 @@
 /** @addtogroup STM32U3xx_System_Private_TypesDefinitions
   * @{
   */
-#if defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
-#if defined ( __ICCARM__ )
-#  define CMSE_NS_ENTRY __cmse_nonsecure_entry
-#else
-#  define CMSE_NS_ENTRY __attribute((cmse_nonsecure_entry))
-#endif
-#endif /* defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
+
 /**
   * @}
   */
@@ -173,7 +167,6 @@ const uint8_t APBPrescTable[8] = {0U, 0U, 0U, 0U, 1U, 2U, 3U, 4U};
   * @{
   */
 #if defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
-static void SystemClock_Config(void);
 static void Error_Handler(void);
 #endif /* defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
 
@@ -204,9 +197,6 @@ void SystemInit(void)
   SCB->VTOR = VECT_TAB_BASE_ADDRESS | VECT_TAB_OFFSET; /* Vector Table Relocation */
 #endif /* USER_VECT_TAB_ADDRESS */
 
-#if defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
-  SystemClock_Config();
-#endif /* defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
 }
 
 /**
@@ -251,7 +241,7 @@ void SystemInit(void)
   */
 void SystemCoreClockUpdate(void)
 {
-#if defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
+
   uint32_t tmp, msirange;
 
   /* Get SYSCLK source -------------------------------------------------------*/
@@ -310,114 +300,7 @@ void SystemCoreClockUpdate(void)
   /* HCLK clock frequency */
   SystemCoreClock >>= tmp;
 
-#else
-  /* Get the SystemCoreClock value from the secure domain */
-  SystemCoreClock = SECURE_SystemCoreClockUpdate();
-
-#endif /* defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
 }
 
-#if defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
-/**
-  * @brief  Secure Non-Secure-Callable function to return the current
-  *         SystemCoreClock value after SystemCoreClock update.
-  *         The SystemCoreClock variable contains the core clock (HCLK), it can
-  *         be used by the user application to setup the SysTick timer or configure
-  *         other parameters.
-  * @retval SystemCoreClock value (HCLK)
-  */
-CMSE_NS_ENTRY uint32_t SECURE_SystemCoreClockUpdate(void)
-{
-  SystemCoreClockUpdate();
 
-  return SystemCoreClock;
-}
-#endif /* defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
 
-/**
-  * @}
-  */
-
-/**
-  * @}
-  */
-
-/**
-  * @}
-  */
-
-#if defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
-/**
-  * @brief System Clock Configuration
-  * @retval None
-  */
-static void SystemClock_Config(void)
-{
-  RCC_OscInitTypeDef RCC_OscInitStruct = {0};
-  RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
-
-  /* enable PWR_CLK, required to call HAL_PWREx_XXX functions */
-  __HAL_RCC_PWR_CLK_ENABLE();
-
-    /** Enable Epod Booster
-    */
-  if (HAL_RCCEx_EpodBoosterClkConfig(RCC_EPODBOOSTER_SOURCE_MSIS, RCC_EPODBOOSTER_DIV1) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  if (HAL_PWREx_EnableEpodBooster() != HAL_OK)
-  {
-    Error_Handler();
-  }
-
-    /** Configure the main internal regulator output voltage
-    */
-  if (HAL_PWREx_ControlVoltageScaling(PWR_REGULATOR_VOLTAGE_SCALE1) != HAL_OK)
-  {
-    Error_Handler();
-  }
-
-    /** Set Flash latency before increasing MSIS
-    */
-  __HAL_FLASH_SET_LATENCY(FLASH_LATENCY_2);
-
-    /** Initializes the CPU, AHB and APB buses clocks
-    */
-  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_MSIS;
-  RCC_OscInitStruct.MSISState = RCC_MSI_ON;
-  RCC_OscInitStruct.MSISSource = RCC_MSI_RC0;
-  RCC_OscInitStruct.MSISDiv = RCC_MSI_DIV1;
-  if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
-  {
-    Error_Handler();
-  }
-
-    /** Initializes the CPU, AHB and APB buses clocks
-    */
-  RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
-                              |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2
-                              |RCC_CLOCKTYPE_PCLK3;
-  RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_MSIS;
-  RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
-  RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV1;
-  RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
-  RCC_ClkInitStruct.APB3CLKDivider = RCC_HCLK_DIV1;
-
-  if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_2) != HAL_OK)
-  {
-    Error_Handler();
-  }
-
-  HAL_RCC_ConfigAttributes(RCC_SYSCLK, RCC_SEC_NPRIV);
-}
-
-/**
-  * @brief System Clock Configuration
-  * @retval None
-  */
-static void Error_Handler(void)
-{
-  /* Initialization Error */
-  while(1);
-}
-#endif /* defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */

@@ -88,41 +88,41 @@ const struct sau_cfg_t sau_init_cfg[] = {
         TFM_NS_REGION_CODE,
         NON_SECURE_BASE,
         NON_SECURE_LIMIT,
-        TFM_FALSE,
+        OEMIROT_FALSE,
     },
     {
         TFM_NS_REGION_DATA_1,
         NS_DATA_START,
         NS_DATA_LIMIT,
-        TFM_FALSE,
+        OEMIROT_FALSE,
     },
     /* Configures veneers region to be non-secure callable */
     {
         TFM_NS_REGION_VENEER,
         VENEER_BASE,
         VENEER_LIMIT,
-        TFM_TRUE,
+        OEMIROT_TRUE,
     },
     /* Configure the peripherals space */
     {
         TFM_NS_REGION_PERIPH_1,
         PERIPHERALS_BASE_NS_START,
         PERIPHERALS_BASE_NS_END,
-        TFM_FALSE,
+        OEMIROT_FALSE,
     },
     /* Configure the peripherals space 2 to access package information */
     {
         TFM_NS_REGION_PERIPH_2,
         PACKAGE_BASE,
         (PACKAGE_BASE + 0xfff),
-        TFM_FALSE,
+        OEMIROT_FALSE,
     },
     /* Configure the OTP space to access package information */
     {
         TFM_NS_REGION_OTP,
         FLASH_OTP_BASE,
         (FLASH_OTP_BASE + FLASH_OTP_SIZE - 1),
-        TFM_FALSE,
+        OEMIROT_FALSE,
     },
 };
 #ifdef TFM_DEV_MODE

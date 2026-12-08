@@ -29,7 +29,7 @@ regressionsh=$projectdir/regression.sh
 updatesh=$projectdir/TFM_UPDATE.sh
 bin2hexsh=$projectdir/TFM_BIN2HEX.sh
 basedir=$projectdir
-echo preprocess file    ----- TF-M on U3 Without bl2 -----
+echo preprocess file    ----- TF-M on U3 With bl2 -----
 preprocess $projectdir $bl2_file_to_preprocess $preprocess_bl2_file $compiler_full_path
 stm_tool=$basedir"/scripts/stm_tool.py"
 #determine/check python version command
@@ -53,7 +53,7 @@ fi
 
 flash_sector_size=4096
 
-command=$cmd" "$stm_tool" flash --layout "$preprocess_bl2_file" -b secbootadd0 -m  RE_BOOT_ADDRESS  -d 0x80  -s 0 "$regressionsh
+command=$cmd" "$stm_tool" flash --layout "$preprocess_bl2_file" -b secbootadd0 -m  RE_BL2_BOOT_ADDRESS  -d 0x80  -s 0 "$regressionsh
 $command  >> $projectdir"/output.txt"
 ret=$?
 if [ $ret != 0 ]; then
@@ -63,6 +63,24 @@ exit 1
 fi
 
 command=$cmd" "$stm_tool" flash --layout "$preprocess_bl2_file" -b sec_pend_offset -m  RE_IMAGE_FLASH_SECURE_LAST_OFFSET  -d $flash_sector_size  -s 0 "$regressionsh
+$command  >> $projectdir"/output.txt"
+ret=$?
+if [ $ret != 0 ]; then
+echo "postbuild.sh failed"
+echo $command
+exit 1
+fi
+
+command=$cmd" "$stm_tool" flash --layout "$preprocess_bl2_file" -b BL2_hdp_end -m  RE_BL2_HDP_END  -d $flash_sector_size  -s 0 "$regressionsh
+$command  >> $projectdir"/output.txt"
+ret=$?
+if [ $ret != 0 ]; then
+echo "postbuild.sh failed"
+echo $command
+exit 1
+fi
+
+command=$cmd" "$stm_tool" flash --layout "$preprocess_bl2_file" -b boot -m  RE_BL2_BIN_ADDRESS -s 0 "$updatesh
 $command  >> $projectdir"/output.txt"
 ret=$?
 if [ $ret != 0 ]; then
@@ -111,7 +129,35 @@ exit 1
 fi
 
 echo $updatebat" updated"
+command=$cmd" "$stm_tool" flash --layout "$preprocess_bl2_file" -b scratch -m  RE_IMAGE_FLASH_SCRATCH -s 0 "$updatesh
+$command  >> $projectdir"/output.txt"
+ret=$?
+if [ $ret != 0 ]; then
+echo "postbuild.sh failed"
+echo $command
+exit 1
+fi
+
+echo $updatebat" updated"
 command=$cmd" "$stm_tool" flash --layout "$preprocess_bl2_file" -b nvcounter -m  RE_IMAGE_FLASH_NV_COUNTERS -s 0 "$updatesh
+$command  >> $projectdir"/output.txt"
+ret=$?
+if [ $ret != 0 ]; then
+echo "postbuild.sh failed"
+echo $command
+exit 1
+fi
+
+command=$cmd" "$stm_tool" flash --layout "$preprocess_bl2_file" -b nvmcnt -m  RE_BL2_NVMCNT_ADDRESS -s 0 "$updatesh
+$command  >> $projectdir"/output.txt"
+ret=$?
+if [ $ret != 0 ]; then
+echo "postbuild.sh failed"
+echo $command
+exit 1
+fi
+
+command=$cmd" "$stm_tool" flash --layout "$preprocess_bl2_file" -b prov -m  RE_BL2_PROVISION_ADDRESS -s 0 "$updatesh
 $command  >> $projectdir"/output.txt"
 ret=$?
 if [ $ret != 0 ]; then
@@ -131,6 +177,53 @@ exit 1
 fi
 echo $updatebat" updated"
 command=$cmd" "$stm_tool" flash --layout "$preprocess_bl2_file" -b its -m  RE_IMAGE_FLASH_NV_ITS -s 0 "$updatesh
+$command  >> $projectdir"/output.txt"
+ret=$?
+if [ $ret != 0 ]; then
+echo "postbuild.sh failed"
+echo $command
+exit 1
+fi
+echo $updatebat" updated"
+command=$cmd" "$stm_tool" flash --layout "$preprocess_bl2_file" -b unused -m  RE_IMAGE_FLASH_UNUSED -s 0 "$updatesh
+$command  >> $projectdir"/output.txt"
+ret=$?
+if [ $ret != 0 ]; then
+echo "postbuild.sh failed"
+echo $command
+exit 1
+fi
+echo $updatebat" updated"
+command=$cmd" "$stm_tool" flash --layout "$preprocess_bl2_file" -b encrypted -m  RE_IMAGE_ENCRYPTED -s 0 "$updatesh
+$command  >> $projectdir"/output.txt"
+ret=$?
+if [ $ret != 0 ]; then
+echo "postbuild.sh failed"
+echo $command
+exit 1
+fi
+
+command=$cmd" "$stm_tool" flash --layout "$preprocess_bl2_file" -b boot -m  RE_BL2_BIN_ADDRESS -s 0 "$bin2hexsh
+$command  >> $projectdir"/output.txt"
+ret=$?
+if [ $ret != 0 ]; then
+echo "postbuild.sh failed"
+echo $command
+exit 1
+fi
+
+
+command=$cmd" "$stm_tool" flash --layout "$preprocess_bl2_file" -b slot0 -m  RE_IMAGE_FLASH_ADDRESS_SECURE -s 0 "$bin2hexsh
+$command  >> $projectdir"/output.txt"
+ret=$?
+if [ $ret != 0 ]; then
+echo "postbuild.sh failed"
+echo $command
+exit 1
+fi
+
+echo $updatebat" updated"
+command=$cmd" "$stm_tool" flash --layout "$preprocess_bl2_file" -b slot1 -m  RE_IMAGE_FLASH_ADDRESS_NON_SECURE -s 0 "$bin2hexsh
 $command  >> $projectdir"/output.txt"
 ret=$?
 if [ $ret != 0 ]; then

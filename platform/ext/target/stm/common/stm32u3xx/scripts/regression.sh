@@ -28,7 +28,11 @@ stm32programmercli="STM32_Programmer_CLI"
  # Secure boot address
 secbootadd0=
 # SECWM1_PEND value (end of secure zone for bank1)
-sec_pend_offset=
+sec_pend_offset= 
+# RE_BL2_HDP_END value
+BL2_hdp_end=
+
+
 
 # Connection
 connect="-c port=SWD ${sn_option} mode=UR"
@@ -37,34 +41,34 @@ connect_hardware_reset="-c port=SWD ${sn_option} mode=powerdown -hardRst"
 
 # OB / Actions
 rdp_0="-ob RDP=0xAA TZEN=1 UNLOCK_1A=1 UNLOCK_1B=1 UNLOCK_2A=1 UNLOCK_2B=1"
-remove_bank1_protect="-ob SECWM1_PSTRT=0x7f SECWM1_PEND=0x0 WRP1A_PSTRT=0x7f WRP1A_PEND=0x0 WRP1B_PSTRT=0x7f WRP1B_PEND=0x0"
-remove_bank2_protect="-ob SECWM2_PSTRT=0x7f SECWM2_PEND=0x0 WRP2A_PSTRT=0x7f WRP2A_PEND=0x0 WRP2B_PSTRT=0x7f WRP2B_PEND=0x0"
+remove_bank1_protect="-ob SECWM1_PSTRT=0x7f SECWM1_PEND=0x0 WRP1A_PSTRT=0x7f WRP1A_PEND=0x0 WRP1B_PSTRT=0x7f WRP1B_PEND=0x0 HDP1_PEND=0 HDP1EN=0xB4"
+remove_bank2_protect="-ob SECWM2_PSTRT=0x7f SECWM2_PEND=0x0 WRP2A_PSTRT=0x7f WRP2A_PEND=0x0 WRP2B_PSTRT=0x7f WRP2B_PEND=0x0 HDP2_PEND=0 HDP2EN=0xB4"
 erase_all="-e all"
 
-default_ob1="-ob SRAM2_RST=1 NSBOOTADD0=0x100000 NSBOOTADD1=0x17F1E0 SECBOOTADD0=${secbootadd0} DBANK=1 SWAP_BANK=0 SECWM1_PSTRT=0x0 SECWM1_PEND=${sec_pend_offset}"
+default_ob1="-ob SRAM2_RST=1 NSBOOTADD0=0x100000 NSBOOTADD1=0x17F1E0 SECBOOTADD0=${secbootadd0} DBANK=1 SWAP_BANK=0 SECWM1_PSTRT=0x0 SECWM1_PEND=${sec_pend_offset} HDP1_PEND=${BL2_hdp_end} HDP1EN=1"
 default_ob2="-ob SECWM2_PSTRT=0x7f SECWM2_PEND=0x0"
 
 # -------------------------------------------------------------------------
 # Sequence
 # -------------------------------------------------------------------------
 
-echo "Regression to RDP 0, enable TZ"
+echo "-----------> Regression to RDP 0, enable TZ"
 $stm32programmercli $connect $rdp_0
 
-echo "Remove bank1 protection"
+echo "-----------> Remove bank1 protection"
 $stm32programmercli $connect_no_reset $remove_bank1_protect
 
-echo "Remove bank2 protection and erase all"
-$stm32programmercli $connect_no_reset $remove_bank2_protect $erase_all
+echo "-----------> Remove bank2 protection"
+$stm32programmercli $connect_no_reset $remove_bank2_protect
 
-echo "-----------erasing-----------"
+echo "-----------> erasing"
 $stm32programmercli $connect $erase_all
 
-echo "Set default OB 1 (dual bank, no swap, sram2 reset, secure entry point, bank 1: Secure + Non Secure)"
+echo "-----------> Set default OB 1 (see regression.sh content for details)"
 $stm32programmercli $connect_no_reset $default_ob1
 
-echo "Set default OB 2 (bank 2: full Non Secure)"
+echo "-----------> Set default OB 2 (see regression.sh content for details)"
 $stm32programmercli $connect $default_ob2
 
-echo "Hardware reset"
+echo "-----------> Hardware reset"
 $stm32programmercli $connect_hardware_reset

@@ -20,8 +20,8 @@ fi
 # Absolute path to this script
 SCRIPT=$(readlink -f $0)
 SCRIPTPATH=`dirname $SCRIPT`
-# copy tfm_ns.bin
-cp $SCRIPTPATH/../../build_ns/bin/tfm_ns.bin  $SCRIPTPATH/../../build_s/api_ns/bin
+#copy tfm_ns_signed to the true path
+cp $SCRIPTPATH/../../build_ns/bin/tfm_ns_signed.bin image_signing/scripts
 
 # Absolute path this script
 BINPATH_SPE="$SCRIPTPATH/bin"
@@ -37,26 +37,48 @@ slot2=
 slot3=
 its=
 sst=
+scratch=
 nvcounter=
-
+boot=
+nvmcnt=
+prov=
+unused=
+encrypted=
+#select external flash according to slot2 value
+u5=0x70000000
+l5=0x90000000
+slot_s=$slot0
+slot_ns=$slot1
 cubedir="`which STM32_Programmer_CLI`"
 cubedir="$(dirname "${cubedir}")"
-
-# bl2_header_size=0x400
-header_size=0x400
-slot_ns=$slot1
-slot_ns=$((slot_ns + header_size))
-
-connect="-c port=SWD "$sn_option" mode=UR"
-connect_no_reset="-c port=SWD "$sn_option" mode=HotPlug"
+#when image are encrypted, image are not installed in place (mcuboot installs the image from download slot)
+if [ "$encrypted" == "0x1" ]; then
+slot_s=$slot2
+slot_ns=$slot3
+fi
+if [ "$slot2" == $u5 ]; then
+external_loader="-el $cubedir/ExternalLoader/MX25LM51245G_STM32U585I-IOT02A.stldr"
+fi
+if [ "$slot2" == $l5 ]; then
+external_loader="-el $cubedir/ExternalLoader/MX25LM51245G_STM32L562E-DK.stldr"
+fi
+connect_no_reset="-c port=SWD "$sn_option" mode=UR $external_loader"
+connect="-c port=SWD "$sn_option" mode=UR $external_loader"
 connect_hardware_reset="-c port=SWD ${sn_option} mode=powerdown -hardRst"
 
-echo "Write TFM Secure"
-# part to be updated according to flash_layout.h
-$stm32programmercli $connect_no_reset -d $BINPATH_SPE/tfm_s.bin $nvcounter -v
-echo "TFM Secure Written"
-echo "Write TFM NonSecure"
-$stm32programmercli $connect_no_reset -d $BINPATH_SPE/tfm_ns.bin $slot_ns -v
-echo "TFM NonSecure Written"
+echo "Write TFM_Appli Secure"
+$stm32programmercli $connect -d $BINPATH_SPE/tfm_s_signed.bin $slot_s -v
+echo "TFM_Appli Secure Written"
+
+echo "Write TFM_Appli NonSecure"
+$stm32programmercli $connect -d $BINPATH_NSPE/tfm_ns_signed.bin $slot_ns -v
+echo "TFM_Appli NonSecure Written"
+
+echo "Write TFM_SBSFU_Boot"
+$stm32programmercli $connect -d $BINPATH_BL2/bl2.bin $boot -v
+echo "TFM_SBSFU_Boot Written"
+
+echo "TFM_UPDATE Done"
+
 echo "Hardware reset"
 $stm32programmercli $connect_hardware_reset

@@ -79,13 +79,7 @@ extern void SystemInit(void);
 extern void SystemCoreClockUpdate(void);
 
 
-/**
-  * @brief Update SystemCoreClock variable from secure application and return its value
-  *        when security is implemented in the system (Non-secure callable function).
-  *
-  * Returns the SystemCoreClock value with current core Clock retrieved from cpu registers.
-  */
-extern uint32_t SECURE_SystemCoreClockUpdate(void);
+
 
 /**
   * @}

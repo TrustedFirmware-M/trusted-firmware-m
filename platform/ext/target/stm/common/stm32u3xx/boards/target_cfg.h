@@ -57,23 +57,25 @@
 */
 #define FPU_FPCCR_CLRONRET_VAL      1
 
-typedef enum
-{
-  TFM_FALSE = 0U,
-  TFM_TRUE = !TFM_FALSE
-} TFM_BoolTypeDef;
+#define ARRAY_SIZE(array) (sizeof(array) / sizeof((array)[0]))
 
 typedef enum
 {
-  TFM_DISABLE = 0U,
-  TFM_ENABLE = !TFM_DISABLE
-} TFM_FunctionalState;
+  OEMIROT_FALSE = 0U,
+  OEMIROT_TRUE = !OEMIROT_FALSE
+} OEMIROT_BoolTypeDef;
+
+typedef enum
+{
+  OEMIROT_DISABLE = 0U,
+  OEMIROT_ENABLE = !OEMIROT_DISABLE
+} OEMIROT_FunctionalState;
 
 struct sau_cfg_t {
     uint32_t RNR;
     uint32_t RBAR;
     uint32_t RLAR;
-    TFM_BoolTypeDef nsc;
+    OEMIROT_BoolTypeDef nsc;
 #ifdef FLOW_CONTROL
     uint32_t flow_step_enable;
     uint32_t flow_ctrl_enable;

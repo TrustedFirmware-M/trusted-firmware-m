@@ -36,10 +36,10 @@ STM32CubeProgrammer is required.(see https://www.st.com/en/development-tools/stm
 Limitations to Consider When Using the Platform
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-TF-M Supported without BL1/BL2.
+TF-M Supported without BL1 and with disconnectable BL2.
 
-By default, TFM_OTP_DEFAULT_PROVISIONING and DEFAULT_SHARED_DATA switches are enabled in TF-M,
-to use dummy data in OTP and SRAM shared_data areas as BL2 not supported.
+By default, TFM_OTP_DEFAULT_PROVISIONING and DEFAULT_SHARED_DATA switches are not enabled in TF-M,
+TFM_OTP_DEFAULT_PROVISIONING and DEFAULT_SHARED_DATA switches are enabled in TFM when BL2 is OFF to use dummy data in OTP and SRAM shared_data areas as BL2 not supported.
 
 
 NUCLEO-U3C5ZI-Q
@@ -51,7 +51,7 @@ https://www.st.com/en/evaluation-tools/nucleo-u3c5zi-q.html
 Configuration and Build
 """""""""""""""""""""""
 
-GNUARM/ARMCLANG/IARARM compilation is available for this target.
+GNUARM/ARMCLANG compilation is available for this target.
 and build the selected configuration as follow.
 
 The build configuration for TF-M is provided to the build system using command
@@ -63,9 +63,9 @@ in Isolation Level 1.
 .. code-block:: bash
 
 
-    cd <TF-M base folder>
-    cd <trusted-firmware-m folder>
-
+    cd <base folder>
+	git clone https://review.trustedfirmware.org/TF-M/trusted-firmware-m
+	
     git clone https://git.trustedfirmware.org/TF-M/tf-m-tests.git
     git checkout <recommended tf-m-tests commit>
 
@@ -92,8 +92,8 @@ the attestation service in Isolation Level 1 on Linux.
 .. code-block:: bash
 
 
-    cd <TF-M base folder>
-    cd <trusted-firmware-m folder>
+    cd <base folder>
+	git clone https://review.trustedfirmware.org/TF-M/trusted-firmware-m
 
     git clone https://git.trustedfirmware.org/TF-M/tf-m-tests.git
     git checkout <recommended tf-m-tests commit>
@@ -135,7 +135,7 @@ The virtual com port from STLINK is used for TFM Applications log and serial por
   - Stop         = 1 bit
   - Flow control = none
 
-In case of target power-off, the TFM_UPDATE.sh script must be run to program bl2_shared_data RAM area again.
+In case of target power-off, when BL2 is disconnected the TFM_UPDATE.sh script must be run to program bl2_shared_data RAM area again.
 
 -------------
 
