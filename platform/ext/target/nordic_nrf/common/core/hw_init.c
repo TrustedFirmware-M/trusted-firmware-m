@@ -13,6 +13,7 @@
 #include <hal/nrf_rtc.h>
 #endif
 #include <hal/nrf_uarte.h>
+#include <hal/nrf_spim.h>
 #include <hal/nrf_clock.h>
 #include <hal/nrf_dppi.h>
 
@@ -49,6 +50,28 @@ static void nrf_cleanup_uarte(NRF_UARTE_Type * uarte_reg)
     memset((uint8_t *)uarte_reg + NRF_UARTE_SUBSCRIBE_CONF_OFFS, 0, NRF_UARTE_SUBSCRIBE_CONF_SIZE);
     /* Clear all PUBLISH configurations. */
     memset((uint8_t *)uarte_reg + NRF_UARTE_PUBLISH_CONF_OFFS, 0, NRF_UARTE_PUBLISH_CONF_SIZE);
+#endif
+}
+
+static void nrf_cleanup_spim(NRF_SPIM_Type * spim_reg)
+{
+/* All subscribe + reserved, i.e from SUBSCRIBE_START to EVENTS_STOPPED */
+#define NRF_SPIM_SUBSCRIBE_CONF_OFFS offsetof(NRF_SPIM_Type, SUBSCRIBE_START)
+#define NRF_SPIM_SUBSCRIBE_CONF_SIZE (offsetof(NRF_SPIM_Type, EVENTS_STOPPED) -\
+                                      NRF_SPIM_SUBSCRIBE_CONF_OFFS)
+
+/* All publish + reserved, i.e from PUBLISH_STOPPED to SHORTS */
+#define NRF_SPIM_PUBLISH_CONF_OFFS offsetof(NRF_SPIM_Type, PUBLISH_STOPPED)
+#define NRF_SPIM_PUBLISH_CONF_SIZE (offsetof(NRF_SPIM_Type, SHORTS) -\
+                                    NRF_SPIM_PUBLISH_CONF_OFFS)
+
+    nrf_spim_disable(spim_reg);
+    nrf_spim_int_disable(spim_reg, 0xFFFFFFFF);
+#if defined(NRF_DPPIC)
+    /* Clear all SUBSCRIBE configurations. */
+    memset((uint8_t *)spim_reg + NRF_SPIM_SUBSCRIBE_CONF_OFFS, 0, NRF_SPIM_SUBSCRIBE_CONF_SIZE);
+    /* Clear all PUBLISH configurations. */
+    memset((uint8_t *)spim_reg + NRF_SPIM_PUBLISH_CONF_OFFS, 0, NRF_SPIM_PUBLISH_CONF_SIZE);
 #endif
 }
 
@@ -102,6 +125,46 @@ static void hw_init_nrf_peripherals(void)
 #endif
 #if defined(NRF_UARTE30)
     nrf_cleanup_uarte(NRF_UARTE30);
+#endif
+
+#if defined(NRF_SPIM0)
+    nrf_cleanup_spim(NRF_SPIM0);
+#endif
+#if defined(NRF_SPIM00)
+    nrf_cleanup_spim(NRF_SPIM00);
+#endif
+#if defined(NRF_SPIM01)
+    nrf_cleanup_spim(NRF_SPIM01);
+#endif
+#if defined(NRF_SPIM1)
+    nrf_cleanup_spim(NRF_SPIM1);
+#endif
+#if defined(NRF_SPIM2)
+    nrf_cleanup_spim(NRF_SPIM2);
+#endif
+#if defined(NRF_SPIM20)
+    nrf_cleanup_spim(NRF_SPIM20);
+#endif
+#if defined(NRF_SPIM21)
+    nrf_cleanup_spim(NRF_SPIM21);
+#endif
+#if defined(NRF_SPIM22)
+    nrf_cleanup_spim(NRF_SPIM22);
+#endif
+#if defined(NRF_SPIM23)
+    nrf_cleanup_spim(NRF_SPIM23);
+#endif
+#if defined(NRF_SPIM24)
+    nrf_cleanup_spim(NRF_SPIM24);
+#endif
+#if defined(NRF_SPIM3)
+    nrf_cleanup_spim(NRF_SPIM3);
+#endif
+#if defined(NRF_SPIM30)
+    nrf_cleanup_spim(NRF_SPIM30);
+#endif
+#if defined(NRF_SPIM4)
+    nrf_cleanup_spim(NRF_SPIM4);
 #endif
 
     nrf_cleanup_peripheral_interconnect();
