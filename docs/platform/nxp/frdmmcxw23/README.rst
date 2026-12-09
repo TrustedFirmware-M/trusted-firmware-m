@@ -21,11 +21,30 @@ Prepare the tf-m-tests repository inside the TF-M base folder.
     cd <TF-M base folder>
     git clone https://git.trustedfirmware.org/TF-M/tf-m-tests.git
 
-This board does not support the secondary bootloader (BL2) yet, so TF-M is built with ``-DBL2=OFF``.
+There are two options for the TF-M build: with or without the secondary
+bootloader (BL2). With BL2, MCUboot is used in overwrite only mode and boots
+the signed secure and non-secure image.
 
-1.1 Building TF-M demo
-======================
-To build S and NS application image, run the following commands:
+1.1 Building TF-M demo with BL2
+===============================
+
+To build S and NS application image with BL2, run the following commands:
+
+.. code:: bash
+
+    cd <TF-M base folder>/tf-m-tests/tests_reg
+    cmake -S spe -B build_spe -DTFM_PLATFORM=nxp/frdmmcxw23 \
+          -DCONFIG_TFM_SOURCE_PATH=<TF-M base folder>/trusted-firmware-m \
+          -G "Unix Makefiles" -DBL2=ON -DTFM_BL2_LOG_LEVEL=LOG_LEVEL_INFO
+    cmake --build build_spe -- install
+    cmake -S . -B build_test -G"Unix Makefiles" \
+          -DCONFIG_SPE_PATH=<TF-M base folder>/tf-m-tests/tests_reg/build_spe/api_ns
+    cmake --build build_test
+
+1.2 Building TF-M demo without BL2
+==================================
+
+To build S and NS application image without BL2, run the following commands:
 
 .. code:: bash
 
@@ -38,10 +57,31 @@ To build S and NS application image, run the following commands:
           -DCONFIG_SPE_PATH=<TF-M base folder>/tf-m-tests/tests_reg/build_spe/api_ns
     cmake --build build_test
 
-1.2 Building TF-M regression tests
-==================================
+1.3 Building TF-M regression tests with BL2
+===========================================
 
-To build the S and NS regression tests, run the following commands:
+To build the S and NS regression tests with BL2, run the following commands:
+
+* Profile Medium:
+
+.. code:: bash
+
+    cd <TF-M base folder>/tf-m-tests/tests_reg
+    cmake -S spe -B build_spe -DTFM_PLATFORM=nxp/frdmmcxw23 \
+          -DCONFIG_TFM_SOURCE_PATH=<TF-M base folder>/trusted-firmware-m \
+          -G "Unix Makefiles" -DTFM_PROFILE=profile_medium \
+          -DTEST_S=ON -DTEST_NS=ON -DBL2=ON \
+          -DTFM_BL2_LOG_LEVEL=LOG_LEVEL_INFO
+    cmake --build build_spe -- install
+    cmake -S . -B build_test -G"Unix Makefiles" \
+          -DCONFIG_SPE_PATH=<TF-M base folder>/tf-m-tests/tests_reg/build_spe/api_ns
+    cmake --build build_test
+
+1.4 Building TF-M regression tests without BL2
+==============================================
+
+To build the S and NS regression tests without BL2, run the following
+commands:
 
 * Profile Medium:
 
@@ -65,30 +105,79 @@ Prerequisites:
 
 #. Install the `J-Link Software and documentation pack`_.
 #. Connect the board to the host through the on-board debug USB port.
-#. Have the TF-M images available: ``tfm_s.bin`` from ``build_spe/bin/`` and
-   ``tfm_ns.bin`` from ``build_test/bin/``.
+#. Have the TF-M images available:
 
-Load addresses on this board:
+   * With BL2: ``bl2.bin`` from ``build_spe/bin/`` and
+     ``tfm_s_ns_signed.bin`` from ``build_test/bin/``.
+   * Without BL2: ``tfm_s.bin`` from ``build_spe/bin/`` and ``tfm_ns.bin``
+     from ``build_test/bin/``.
+
+Flash layout with BL2:
 
 .. list-table::
     :header-rows: 1
 
-    * - Image
+    * - Area
       - Address
-    * - Secure image (``tfm_s.bin``)
-      - ``0x0``
-    * - Non-secure image (``tfm_ns.bin``)
+      - Size
+    * - BL2 (MCUboot)
+      - ``0x00000``
+      - 64 KB
+    * - Secure image primary slot
+      - ``0x10000``
+      - 192 KB
+    * - Non-secure image primary slot
+      - ``0x40000``
+      - 192 KB
+    * - Secure image secondary slot
+      - ``0x70000``
+      - 192 KB
+    * - Non-secure image secondary slot
+      - ``0xA0000``
+      - 192 KB
+    * - PS, ITS and NV counters
+      - ``0xD0000``
+      - 48 KB
+
+Flash layout without BL2:
+
+.. list-table::
+    :header-rows: 1
+
+    * - Area
+      - Address
+      - Size
+    * - Secure image
+      - ``0x00000``
+      - 192 KB
+    * - Non-secure image
       - ``0x30000``
+      - 192 KB
+    * - PS, ITS and NV counters
+      - ``0x60000``
+      - 48 KB
 
 Flash Erase
 ===========
 
 .. warning::
 
-    Erase only the TF-M area (secure and non-secure images, PS, ITS and NV
-    counters). The end of the flash holds the CFPA scratch and the protected
-    flash regions, so do not erase the whole flash. Run the erase step only
-    when a full reflash is needed.
+    Erase only the TF-M area (images, PS, ITS and NV counters). The end of
+    the flash holds the CFPA scratch and the protected flash regions, so do
+    not erase the whole flash. Run the erase step only when a full reflash is
+    needed.
+
+With BL2:
+
+.. code-block:: console
+
+    JLinkExe -device MCXW236 -if SWD -speed 4000 -autoconnect 1
+    J-Link>r
+    J-Link>h
+    J-Link>erase 0x0 0xDC000
+    J-Link>r
+
+Without BL2:
 
 .. code-block:: console
 
@@ -101,7 +190,19 @@ Flash Erase
 Flash Write
 ===========
 
-Flash the secure and non-secure TF-M images:
+With BL2, flash the bootloader and the signed secure and non-secure image:
+
+.. code-block:: console
+
+    JLinkExe -device MCXW236 -if SWD -speed 4000 -autoconnect 1
+    J-Link>r
+    J-Link>h
+    J-Link>loadbin <TF-M base folder>/tf-m-tests/tests_reg/build_spe/bin/bl2.bin,0x0
+    J-Link>h
+    J-Link>loadbin <TF-M base folder>/tf-m-tests/tests_reg/build_test/bin/tfm_s_ns_signed.bin,0x10000
+    J-Link>r
+
+Without BL2, flash the secure and non-secure images:
 
 .. code-block:: console
 
