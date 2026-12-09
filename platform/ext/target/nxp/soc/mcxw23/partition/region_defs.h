@@ -10,6 +10,10 @@
 
 #include "flash_layout.h"
 
+#ifdef BL2
+#define BL2_HEAP_SIZE           (0x0001000)
+#define BL2_MSP_STACK_SIZE      (0x0001800)
+#endif /* BL2 */
 
 #ifdef ENABLE_HEAP
     #define S_HEAP_SIZE         (0x0000400)
@@ -58,8 +62,6 @@
  * by the bootloader.
  */
 #ifdef BL2
-#define BL2_HEADER_SIZE      (0x400)       /* 1 KB */
-#define BL2_TRAILER_SIZE     (0x400)       /* 1 KB */
 #if (MCUBOOT_IMAGE_NUMBER == 1) && \
     (NS_IMAGE_PRIMARY_PARTITION_OFFSET > S_IMAGE_PRIMARY_PARTITION_OFFSET)
 /* If secure image and nonsecure image are concatenated, and nonsecure image
@@ -70,16 +72,13 @@
             (FLASH_S_PARTITION_SIZE - BL2_HEADER_SIZE)
 #endif
 #else /* BL2 */
-/* No header if no bootloader, but keep IMAGE_CODE_SIZE the same.
- * BL2_HEADER_SIZE and BL2_TRAILER_SIZE may already be passed in by the
- * build system, so only define them here if they are missing.
- */
-#ifndef BL2_HEADER_SIZE
+#ifndef BL2_HEADER_SIZE /* if BL2_HEADER_SIZE is not defined by config.cmake, then define it*/
+/* No header if no bootloader, but keep IMAGE_CODE_SIZE the same */
 #define BL2_HEADER_SIZE      (0x0)
-#endif /* BL2_HEADER_SIZE */
+#endif /* !def BL2_HEADER_SIZE*/
 #ifndef BL2_TRAILER_SIZE
 #define BL2_TRAILER_SIZE     (0x0)
-#endif /* BL2_TRAILER_SIZE */
+#endif /* !def BL2_TRAILER_SIZE*/
 #endif /* BL2 */
 
 #ifndef IMAGE_S_CODE_SIZE
