@@ -216,13 +216,13 @@ static psa_status_t cmac_update(cc3xx_cipher_operation_t *cmac_ctx,
  *         corresponding MAC
  */
 static psa_status_t cmac_finish(cc3xx_cipher_operation_t *cmac_ctx,
-                                unsigned char *output)
+                                unsigned char *output, size_t output_length)
 {
     drvError_t ret = CC_FAIL;
     CCBuffInfo_t inBuffInfo;
     CCBuffInfo_t outBuffInfo;
 
-    if (cmac_ctx == NULL || output == NULL) {
+    if (cmac_ctx == NULL || output == NULL || output_length > AES_IV_SIZE) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -242,7 +242,7 @@ static psa_status_t cmac_finish(cc3xx_cipher_operation_t *cmac_ctx,
         return PSA_ERROR_GENERIC_ERROR;
     }
 
-    CC_PalMemCopy(output, cmac_ctx->ctx.aes.ivBuf, AES_IV_SIZE);
+    CC_PalMemCopy(output, cmac_ctx->ctx.aes.ivBuf, output_length);
 
     CC_PalMemSetZero(cmac_ctx, sizeof(cc3xx_cipher_operation_t));
 
@@ -483,14 +483,27 @@ psa_status_t cc3xx_mac_sign_finish(cc3xx_mac_operation_t *operation,
                                    size_t *mac_length)
 {
     psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
+    /* CMAC uses AES; the key type is ignored by PSA_MAC_LENGTH for HMAC. */
+    size_t tag_length = PSA_MAC_LENGTH(PSA_KEY_TYPE_AES, 0, operation->alg);
+    size_t full_length = PSA_MAC_LENGTH(PSA_KEY_TYPE_AES, 0,
+                                        PSA_ALG_FULL_LENGTH_MAC(operation->alg));
+
+    *mac_length = 0;
+    if (tag_length < 4 || tag_length > full_length) {
+        return PSA_ERROR_INVALID_ARGUMENT;
+    }
+    if (mac_size < tag_length) {
+        return PSA_ERROR_BUFFER_TOO_SMALL;
+    }
+
 #if defined(PSA_WANT_ALG_CMAC)
     if (PSA_ALG_FULL_LENGTH_MAC(operation->alg) == PSA_ALG_CMAC) {
-        status = cmac_finish(&(operation->cmac), mac);
+        status = cmac_finish(&(operation->cmac), mac, tag_length);
     } else
 #endif /* PSA_WANT_ALG_CMAC */
 #if defined(PSA_WANT_ALG_HMAC)
     if (PSA_ALG_IS_HMAC(operation->alg)) {
-        status = hmac_finish(operation, mac, mac_size);
+        status = hmac_finish(operation, mac, tag_length);
     } else
 #endif /* PSA_WANT_ALG_HMAC */
     {
@@ -498,10 +511,10 @@ psa_status_t cc3xx_mac_sign_finish(cc3xx_mac_operation_t *operation,
     }
 
     if (status != PSA_SUCCESS) {
-        CC_PalMemSetZero(mac, *mac_length);
+        CC_PalMemSetZero(mac, tag_length);
         return status;
     } else {
-        *mac_length = mac_size;
+        *mac_length = tag_length;
     }
     return PSA_SUCCESS;
 }
@@ -511,14 +524,20 @@ psa_status_t cc3xx_mac_verify_finish(cc3xx_mac_operation_t *operation,
 {
     psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
     uint8_t actual_mac[PSA_MAC_MAX_SIZE];
+    size_t expected_mac_length = PSA_MAC_LENGTH(PSA_KEY_TYPE_AES, 0,
+                                                operation->alg);
 
-    if (mac_length > sizeof(actual_mac)) {
+    if (expected_mac_length < 4 || expected_mac_length > sizeof(actual_mac)) {
         return PSA_ERROR_INVALID_ARGUMENT;
+    }
+    if (mac_length != expected_mac_length) {
+        return PSA_ERROR_INVALID_SIGNATURE;
     }
 
 #if defined(PSA_WANT_ALG_CMAC)
     if (PSA_ALG_FULL_LENGTH_MAC(operation->alg) == PSA_ALG_CMAC) {
-        status = cmac_finish(&(operation->cmac), actual_mac);
+        status = cmac_finish(&(operation->cmac), actual_mac,
+                             expected_mac_length);
     } else
 #endif /* PSA_WANT_ALG_CMAC */
 #if defined(PSA_WANT_ALG_HMAC)
@@ -562,6 +581,8 @@ psa_status_t cc3xx_mac_compute(const psa_key_attributes_t *attributes,
 {
     psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
     cc3xx_mac_operation_t operation = {0};
+
+    *mac_length = 0;
 
     status = cc3xx_mac_sign_setup(&operation, attributes, key_buffer,
                                   key_buffer_size, alg);
