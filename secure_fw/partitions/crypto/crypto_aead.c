@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2026, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -206,6 +206,10 @@ psa_status_t tfm_crypto_aead_interface(psa_invec in_vec[],
     {
         const uint8_t *nonce = in_vec[1].base;
         size_t nonce_size = in_vec[1].len;
+
+        if (nonce_size > TFM_CRYPTO_MAX_NONCE_LENGTH) {
+            return PSA_ERROR_INVALID_ARGUMENT;
+        }
 
         return psa_aead_set_nonce(operation, nonce, nonce_size);
     }
