@@ -32,8 +32,13 @@
 #define S_MSP_STACK_SIZE        (0x0001200)
 #define S_PSP_STACK_SIZE        (0x0000800)
 
+#ifdef MCXN94X_FLASH_1MB_SRAM_352KB
+#define NS_HEAP_SIZE            (0x0001000)
+#define NS_STACK_SIZE           (0x0000F00)
+#else
 #define NS_HEAP_SIZE            (0x0004000)
 #define NS_STACK_SIZE           (0x0002000)
+#endif /* MCXN94X_FLASH_1MB_SRAM_352KB */
 
 /* Boot Image is exoected at offset 0 */
 #ifdef BL2

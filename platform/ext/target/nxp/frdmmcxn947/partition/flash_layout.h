@@ -18,7 +18,7 @@
 #ifndef __FLASH_LAYOUT_H__
 #define __FLASH_LAYOUT_H__
 
-/* Flash layout on MCXN10 with BL2 (MCUBoot), multiple-image, overwrite-only
+/* Flash layout on MCXN94x with BL2 (MCUBoot), multiple-image, overwrite-only
  *
  * Total internal flash: 2 MB (0x0020_0000)
  * Partition alignment:  32 KB (0x0000_8000)
@@ -32,13 +32,28 @@
  * 0x0012_4000 Internal Trusted Storage (ITS)(0x004000)   16 KB
  * 0x0012_8000 OTP / NV counters             (0x002000)    8 KB
  * 0x0012_A000 Unused                        (rest)
+ *
+ * On the 1 MB flash devices, BL2 is used with smaller image slots, so that
+ * all areas end below the EL2GO import area (0x000C_4000):
+ *
+ * 0x0000_0000 BL2 - MCUBoot                 (0x010000)   64 KB
+ * 0x0001_0000 Secure image primary slot     (0x030000)  192 KB
+ * 0x0004_0000 Non-secure image primary slot (0x020000)  128 KB
+ * 0x0006_0000 Secure image secondary slot   (0x030000)  192 KB
+ * 0x0009_0000 Non-secure image secondary    (0x020000)  128 KB
+ * 0x000B_0000 Protected Storage (PS)        (0x004000)   16 KB
+ * 0x000B_4000 Internal Trusted Storage (ITS)(0x004000)   16 KB
+ * 0x000B_8000 OTP / NV counters             (0x004000)   16 KB
+ * 0x000B_C000 Unused                        (up to 0x000C_4000)
  */
 
- /* Flash layout on MCXN10 without BL2:
+ /* Flash layout on MCXN94x without BL2:
  *
  * 0x0000_0000 Primary image area(1 MB):
  *    0x0000_0000 Secure     image primary (512 kB)
  *    0x0008_0000 Non-secure image primary (512 kB)
+ * On the 1 MB flash devices the primary image area is 640 kB
+ * (320 kB Secure + 320 kB Non-secure).
  * Reserved area:
  * 0xXXXX_XXXX Secure Binary tail Area (8 KB), if SB is used.
  * 0xXXXX_XXXX Protected Storage Area (128 KB)
@@ -54,10 +69,24 @@
  * marked with comment.
  */
 
+/* MCXN94x devices with 1 MB flash and 352 KB SRAM */
+#if defined(MCXN526_cm33_core0_SERIES)  || defined(MCXN526T_cm33_core0_SERIES)  || \
+    defined(MCXN536_cm33_core0_SERIES)  || defined(MCXN536T_cm33_core0_SERIES)  || \
+    defined(MCXN546_cm33_core0_SERIES)  || defined(MCXN546T_cm33_core0_SERIES)  || \
+    defined(MCXN556S_cm33_core0_SERIES) || defined(MCXN556T_cm33_core0_SERIES)  || \
+    defined(MCXN946_cm33_core0_SERIES)  || defined(MCXN946T_cm33_core0_SERIES)
+#define MCXN94X_FLASH_1MB_SRAM_352KB
+#endif
+
 #ifdef BL2
 
+#ifdef MCXN94X_FLASH_1MB_SRAM_352KB
+#define FLASH_S_PARTITION_SIZE         (0x30000)           /* S partition: 192 KB */
+#define FLASH_NS_PARTITION_SIZE        (0x20000)           /* NS partition: 128 KB */
+#else
 #define FLASH_S_PARTITION_SIZE         (0x48000)           /* S partition: 288 KB */
 #define FLASH_NS_PARTITION_SIZE        (0x40000)           /* NS partition: 256 KB */
+#endif /* MCXN94X_FLASH_1MB_SRAM_352KB */
 
 #if (FLASH_S_PARTITION_SIZE > FLASH_NS_PARTITION_SIZE)
 #define FLASH_MAX_PARTITION_SIZE FLASH_S_PARTITION_SIZE
@@ -66,8 +95,13 @@
 #endif
 #else /* NO BL2 */
 /* Size of a Secure and of a Non-secure image */
+#ifdef MCXN94X_FLASH_1MB_SRAM_352KB
+#define FLASH_S_PARTITION_SIZE         (0x50000)           /* S partition: 320 kB*/
+#define FLASH_NS_PARTITION_SIZE        (0x50000)           /* NS partition: 320 kB*/
+#else
 #define FLASH_S_PARTITION_SIZE         (0x80000)           /* S partition: 512 kB*/
 #define FLASH_NS_PARTITION_SIZE        (0x80000)           /* NS partition: 512 kB*/
+#endif /* MCXN94X_FLASH_1MB_SRAM_352KB */
 #endif /* BL2 */
 
 /* Sector size of the embedded flash hardware (erase/program) */
@@ -75,7 +109,11 @@
 #define FLASH_AREA_PROGRAM_SIZE        (0x2000)            /* Minimum size of program operation */
 
 /* FLASH size */
+#ifdef MCXN94X_FLASH_1MB_SRAM_352KB
+#define FLASH_TOTAL_SIZE               (1 * 1024 * 1024)   /* 1 MB */
+#else
 #define FLASH_TOTAL_SIZE               (2 * 1024 * 1024)   /* 2 MB */
+#endif /* MCXN94X_FLASH_1MB_SRAM_352KB */
 
 /* Flash layout info for BL2 bootloader */
 #define FLASH_BASE_ADDRESS             (0x00000000)
@@ -258,9 +296,22 @@
 #define TFM_OTP_NV_COUNTERS_BACKUP_AREA_ADDR (TFM_OTP_NV_COUNTERS_AREA_ADDR + \
                                               TFM_OTP_NV_COUNTERS_AREA_SIZE)
 
+#if ((TFM_OTP_NV_COUNTERS_AREA_ADDR + FLASH_OTP_NV_COUNTERS_AREA_SIZE) > FLASH_TOTAL_SIZE)
+#error "Flash layout does not fit in the flash of the selected device"
+#endif
+
+#ifdef MCXN94X_FLASH_1MB_SRAM_352KB
+#if ((TFM_OTP_NV_COUNTERS_AREA_ADDR + FLASH_OTP_NV_COUNTERS_AREA_SIZE) > 0x000C4000)
+#error "Flash layout overlaps the EL2GO import area"
+#endif
+/* Flash Area to keep the EL2GO blobs initially - hardcoding last 224K for this*/
+#define TFM_EL2GO_NV_DATA_IMPORT_ADDR  (0x000C4000)
+#define TFM_EL2GO_NV_DATA_IMPORT_SIZE  (0x00038000)
+#else
 /* Flash Area to keep the EL2GO blobs initially - hardcoding last 256K for this*/
 #define TFM_EL2GO_NV_DATA_IMPORT_ADDR  (0x001C0000)
 #define TFM_EL2GO_NV_DATA_IMPORT_SIZE  (0x00040000)
+#endif /* MCXN94X_FLASH_1MB_SRAM_352KB */
 
 /* CMPA area, from where EL2GO apps can read the UUID*/
 #define TFM_EL2GO_NV_CMPA_ADDR  (0x01100000)
@@ -277,6 +328,10 @@
 #define RESERVED_RAM_SIZE   (0x00004000)  /* Reserved SRAM0(16KB): 8KB Retention RAM. 8KB For PKC */
 
 #define TOTAL_ROM_SIZE      FLASH_TOTAL_SIZE
+#ifdef MCXN94X_FLASH_1MB_SRAM_352KB
+#define TOTAL_RAM_SIZE      (0x00048000)     /* RAM 0-6. 288 KB RAM for data*/
+#else
 #define TOTAL_RAM_SIZE      (0x00068000)     /* RAM 0-6. 416 KB RAM for data*/
+#endif /* MCXN94X_FLASH_1MB_SRAM_352KB */
 
 #endif /* __FLASH_LAYOUT_H__ */
