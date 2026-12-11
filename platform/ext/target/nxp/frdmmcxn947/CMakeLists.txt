@@ -84,6 +84,7 @@ target_include_directories(platform_s
     PUBLIC
         .
         Device/Include
+        project_template
         project_template/s
         partition
         ../../arm/drivers/mpu/armv8m
@@ -117,9 +118,9 @@ target_sources(platform_s
     ${NXP_COMMON_DIR}/CMSIS_Driver/Driver_Flash_iap_n4a.c
     ${NXP_COMMON_DIR}/CMSIS_Driver/Driver_LPUART.c
         ../../arm/drivers/mpu/armv8m/mpu_armv8m_drv.c
-        project_template/s/board.c
-        project_template/s/clock_config.c
-        project_template/s/pin_mux.c
+        project_template/board.c
+        project_template/clock_config.c
+        project_template/pin_mux.c
         ${NXP_HAL_FILE_PATH}/frdmmcxn947/Native_Driver/system_MCXN947_cm33_core0.c
         ${NXP_HAL_FILE_PATH}/frdmmcxn947/Native_Driver/drivers/romapi/flash/src/fsl_flash.c
         ${NXP_HAL_FILE_PATH}/frdmmcxn947/Native_Driver/drivers/fsl_clock.c
@@ -189,8 +190,8 @@ if(BL2)
         PUBLIC
             partition
             Device/Include
+            project_template
             project_template/bl2
-            project_template/s
             ${PLATFORM_DIR}/ext/target/nxp/common
             ${PLATFORM_DIR}/ext/target/nxp/common/CMSIS_Driver
             ${PLATFORM_DIR}/ext/target/nxp/common/Device/Config
@@ -225,9 +226,9 @@ if(BL2)
     )
     target_sources(platform_bl2
         PRIVATE
-            project_template/s/board.c
-            project_template/s/clock_config.c
-            project_template/s/pin_mux.c
+            project_template/board.c
+            project_template/clock_config.c
+            project_template/pin_mux.c
             ${NXP_COMMON_DIR}/CMSIS_Driver/Driver_Flash_iap_n4a.c
             ${NXP_COMMON_DIR}/CMSIS_Driver/Driver_LPUART.c
             ${NXP_HAL_FILE_PATH}/frdmmcxn947/Native_Driver/system_MCXN947_cm33_core0.c
@@ -336,10 +337,10 @@ endif()
 
 #========================= Files for building NS side platform ================#
 
-install(FILES       ${TARGET_PLATFORM_PATH}/project_template/ns/board.c
+install(FILES       ${TARGET_PLATFORM_PATH}/project_template/board.c
                     ${TARGET_PLATFORM_PATH}/project_template/ns/hardware_init.c
-                    ${TARGET_PLATFORM_PATH}/project_template/ns/clock_config.c
-                    ${TARGET_PLATFORM_PATH}/project_template/ns/pin_mux.c
+                    ${TARGET_PLATFORM_PATH}/project_template/clock_config.c
+                    ${TARGET_PLATFORM_PATH}/project_template/pin_mux.c
                     ${NXP_COMMON_DIR}/CMSIS_Driver/Driver_LPUART.c
                     ${NXP_COMMON_DIR}/CMSIS_Driver/Driver_Flash_iap_n4a.c
                     $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${PLATFORM_DIR}/ext/target/nxp/common/plat_test.c>
@@ -357,10 +358,10 @@ install(DIRECTORY   ${NXP_HAL_FILE_PATH}/common/Native_Driver
 install(DIRECTORY   ${NXP_HAL_FILE_PATH}/frdmmcxn947/Native_Driver
         DESTINATION ${INSTALL_PLATFORM_NS_DIR})
 
-install(FILES       ${TARGET_PLATFORM_PATH}/project_template/ns/app.h
-                    ${TARGET_PLATFORM_PATH}/project_template/ns/board.h
-                    ${TARGET_PLATFORM_PATH}/project_template/ns/clock_config.h
-                    ${TARGET_PLATFORM_PATH}/project_template/ns/pin_mux.h
+install(FILES       ${TARGET_PLATFORM_PATH}/project_template/app.h
+                    ${TARGET_PLATFORM_PATH}/project_template/board.h
+                    ${TARGET_PLATFORM_PATH}/project_template/clock_config.h
+                    ${TARGET_PLATFORM_PATH}/project_template/pin_mux.h
                     ${TARGET_PLATFORM_PATH}/config_tfm_target.h
                     ${TARGET_PLATFORM_PATH}/target_cfg.h
                     ${TARGET_PLATFORM_PATH}/tfm_peripherals_def.h

@@ -1,6 +1,6 @@
 /*
- * Copyright (c) 2022, Arm Limited. All rights reserved.
- * Copyright 2022, 2025 NXP
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
+ * Copyright 2022, 2025-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -14,6 +14,23 @@
 #define CRYPTO_NV_SEED       0
 #define CRYPTO_EXT_RNG       1
 #endif
+
+#define PLATFORM_SP_STACK_SIZE                 0x800
+
+/* Enable PSA Crypto Cipher module */
+#define CRYPTO_CIPHER_MODULE_ENABLED           1
+
+/* Heap size for the crypto backend */
+#undef CRYPTO_ENGINE_BUF_SIZE
+#define CRYPTO_ENGINE_BUF_SIZE                 0x8000
+
+/* Default size of the internal scratch buffer used for PSA FF IOVec allocations */
+#undef CRYPTO_IOVEC_BUFFER_SIZE
+#define CRYPTO_IOVEC_BUFFER_SIZE               0x9000
+
+/* The stack size of the Protected Storage Secure Partition */
+#undef PS_STACK_SIZE
+#define PS_STACK_SIZE                          0x780
 
 /* The maximum asset size to be stored in the Internal Trusted Storage, the large size is due to el2go use case */
 #undef ITS_MAX_ASSET_SIZE
