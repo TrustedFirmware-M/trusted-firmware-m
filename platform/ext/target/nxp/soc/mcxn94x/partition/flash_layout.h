@@ -1,18 +1,8 @@
 /*
- * Copyright (c) 2018-2022 Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  * Copyright 2019-2023, 2025-2026 NXP
  *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
+ * SPDX-License-Identifier: Apache-2.0
  */
 
 #ifndef __FLASH_LAYOUT_H__
@@ -141,7 +131,7 @@
 #define FLASH_AREA_2_SIZE          (FLASH_S_PARTITION_SIZE + \
                                     FLASH_NS_PARTITION_SIZE)
 /* Not used (scratch area), the 'Swap' firmware upgrade operation is not
- * supported on FRDM-MCXN947.
+ * supported on MCXN94x.
  */
 #define FLASH_AREA_SCRATCH_ID      (FLASH_AREA_2_ID + 1)
 #define FLASH_AREA_SCRATCH_OFFSET  (FLASH_AREA_2_OFFSET + FLASH_AREA_2_SIZE)
@@ -168,7 +158,7 @@
 #define FLASH_AREA_3_OFFSET        (FLASH_AREA_2_OFFSET + FLASH_AREA_2_SIZE)
 #define FLASH_AREA_3_SIZE          (FLASH_NS_PARTITION_SIZE)
 /* Not used (scratch area), the 'Swap' firmware upgrade operation is not
- * supported on FRDM-MCXN947.
+ * supported on MCXN94x.
  */
 #define FLASH_AREA_SCRATCH_ID      (FLASH_AREA_3_ID + 1)
 #define FLASH_AREA_SCRATCH_OFFSET  (FLASH_AREA_3_OFFSET + FLASH_AREA_3_SIZE)
@@ -180,7 +170,7 @@
 #error "Only MCUBOOT_IMAGE_NUMBER 1 and 2 are supported!"
 #endif /* MCUBOOT_IMAGE_NUMBER */
 
-/* Not used, the 'Swap' firmware upgrade operation is not supported on FRDM-MCXN947.
+/* Not used, the 'Swap' firmware upgrade operation is not supported on MCXN94x.
  * The maximum number of status entries supported by the bootloader.
  */
 #define MCUBOOT_STATUS_MAX_ENTRIES (0)

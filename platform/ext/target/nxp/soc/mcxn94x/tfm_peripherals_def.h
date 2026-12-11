@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  * Copyright 2019-2020, 2022, 2025 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause

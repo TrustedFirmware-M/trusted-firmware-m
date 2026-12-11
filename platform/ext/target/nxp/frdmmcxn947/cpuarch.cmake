@@ -1,23 +1,13 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020, Arm Limited. All rights reserved.
-# Copyright 2025 NXP
+# SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
+# Copyright 2025-2026 NXP
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
 #-------------------------------------------------------------------------------
 
-# cpuarch.cmake is used to set things that related to the platform that are both
-# immutable and global, which is to say they should apply to any kind of project
-# that uses this platform. In practise this is normally compiler definitions and
-# variables related to hardware.
+# Default device fitted on the board. Select another supported device
+# with -DNXP_DEVICE=<device>.
+set(NXP_DEVICE MCXN947 CACHE STRING "NXP device used on the board")
 
-# Set architecture and CPU
-set(TFM_SYSTEM_PROCESSOR cortex-m33)
-set(TFM_SYSTEM_ARCHITECTURE armv8-m.main)
-
-
-# Set processor type for NXP MCUx SDK
-add_definitions(-DCPU_MCXN947VDF_cm33_core0)
-
-# Define serial port ID
-add_definitions(-DSERIAL_PORT_TYPE_UART=1)
+include(${CMAKE_CURRENT_LIST_DIR}/../soc/mcxn94x/cpuarch.cmake)

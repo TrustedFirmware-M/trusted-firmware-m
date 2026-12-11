@@ -56,7 +56,20 @@ void tfm_plat_test_secure_timer_start(void)
     CLOCK_SetClkDiv(kCLOCK_DivCtimer2Clk, 1u, true);
 #endif
 
-#if defined(CPU_MCXN947VDF_cm33_core0) || defined(CPU_MCXN547VDF_cm33_core0) || defined(CPU_MCXN236VDF)
+/* MCXN94x devices and MCXN236 */
+#if defined(MCXN246_SERIES)             || defined(MCXN246T_SERIES)             || \
+    defined(MCXN247_SERIES)             || defined(MCXN247T_SERIES)             || \
+    defined(MCXN526_cm33_core0_SERIES)  || defined(MCXN526T_cm33_core0_SERIES)  || \
+    defined(MCXN527_cm33_core0_SERIES)  || defined(MCXN527T_cm33_core0_SERIES)  || \
+    defined(MCXN536_cm33_core0_SERIES)  || defined(MCXN536T_cm33_core0_SERIES)  || \
+    defined(MCXN537_cm33_core0_SERIES)  || defined(MCXN537T_cm33_core0_SERIES)  || \
+    defined(MCXN546_cm33_core0_SERIES)  || defined(MCXN546T_cm33_core0_SERIES)  || \
+    defined(MCXN547_cm33_core0_SERIES)  || defined(MCXN547T_cm33_core0_SERIES)  || \
+    defined(MCXN556S_cm33_core0_SERIES) || defined(MCXN556T_cm33_core0_SERIES)  || \
+    defined(MCXN557S_cm33_core0_SERIES) || defined(MCXN557T_cm33_core0_SERIES)  || \
+    defined(MCXN946_cm33_core0_SERIES)  || defined(MCXN946T_cm33_core0_SERIES)  || \
+    defined(MCXN947_cm33_core0_SERIES)  || defined(MCXN947T_cm33_core0_SERIES)  || \
+    defined(CPU_MCXN236VDF)
     CLOCK_SetClkDiv(CTIMER_CLK_DIVIDE, 1u);
 #endif
 
@@ -109,7 +122,19 @@ void tfm_plat_test_non_secure_timer_start(void)
     ctimer_match_config_t matchConfig;
     ctimer_config_t config;
 
-#if defined(CPU_MCXN947VDF_cm33_core0)
+/* MCXN94x devices */
+#if defined(MCXN246_SERIES)             || defined(MCXN246T_SERIES)             || \
+    defined(MCXN247_SERIES)             || defined(MCXN247T_SERIES)             || \
+    defined(MCXN526_cm33_core0_SERIES)  || defined(MCXN526T_cm33_core0_SERIES)  || \
+    defined(MCXN527_cm33_core0_SERIES)  || defined(MCXN527T_cm33_core0_SERIES)  || \
+    defined(MCXN536_cm33_core0_SERIES)  || defined(MCXN536T_cm33_core0_SERIES)  || \
+    defined(MCXN537_cm33_core0_SERIES)  || defined(MCXN537T_cm33_core0_SERIES)  || \
+    defined(MCXN546_cm33_core0_SERIES)  || defined(MCXN546T_cm33_core0_SERIES)  || \
+    defined(MCXN547_cm33_core0_SERIES)  || defined(MCXN547T_cm33_core0_SERIES)  || \
+    defined(MCXN556S_cm33_core0_SERIES) || defined(MCXN556T_cm33_core0_SERIES)  || \
+    defined(MCXN557S_cm33_core0_SERIES) || defined(MCXN557T_cm33_core0_SERIES)  || \
+    defined(MCXN946_cm33_core0_SERIES)  || defined(MCXN946T_cm33_core0_SERIES)  || \
+    defined(MCXN947_cm33_core0_SERIES)  || defined(MCXN947T_cm33_core0_SERIES)
     CLOCK_SetClkDiv(CTIMER_NS_CLK_DIVIDE, 1u);
 #endif
 

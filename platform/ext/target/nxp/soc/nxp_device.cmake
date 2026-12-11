@@ -11,6 +11,9 @@
 # variable and includes the SoC cpuarch.cmake. The SoC cpuarch.cmake sets:
 #   NXP_SOC_SUPPORTED_DEVICES - devices supported by the SoC platform
 #   NXP_DEFAULT_PART_<device> - default part number of each device
+#   NXP_DEVICE_CORE_SUFFIX    - optional CPU core suffix of the MCUX SDK
+#                               device macros of multicore devices,
+#                               e.g. _cm33_core0
 # and calls nxp_device_setup().
 #
 # Build options:
@@ -35,8 +38,8 @@ macro(nxp_device_setup)
         set(NXP_DEVICE_PART ${NXP_DEFAULT_PART_${NXP_DEVICE}})
     endif()
 
-    add_definitions(-DCPU_${NXP_DEVICE_PART})
-    add_definitions(-D${NXP_DEVICE}_SERIES)
+    add_definitions(-DCPU_${NXP_DEVICE_PART}${NXP_DEVICE_CORE_SUFFIX})
+    add_definitions(-D${NXP_DEVICE}${NXP_DEVICE_CORE_SUFFIX}_SERIES)
 endmacro()
 
 # Generate and install the NS cpuarch.cmake. The device selected for the
