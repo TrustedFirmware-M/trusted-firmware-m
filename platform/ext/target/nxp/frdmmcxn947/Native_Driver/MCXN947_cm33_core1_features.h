@@ -1,7 +1,7 @@
 /*
 ** ###################################################################
 **     Version:             rev. 1.1, 2025-11-17
-**     Build:               b260804
+**     Build:               b260911
 **
 **     Abstract:
 **         Chip specific module features.
@@ -234,6 +234,8 @@
 #define FSL_FEATURE_LPADC_HAS_CTRL_CALHS (0)
 /* @brief Has Justified Left Enable (bitfield CFG2[JLEFT]). */
 #define FSL_FEATURE_LPADC_HAS_CFG2_JLEFT (0)
+/* @brief Has reference select (bitfield CFG[REFSEL]). */
+#define FSL_FEATURE_LPADC_HAS_CFG_REFSEL (1)
 /* @brief Trigger Control Count. */
 #define FSL_FEATURE_LPADC_TCTRL_COUNT (4)
 /* @brief Temperature sensor parameter A (slope). */
@@ -574,6 +576,8 @@
 #define FSL_FEATURE_FLEXIO_HAS_PIN_REGISTER (1)
 /* @brief Has DOZEN bit(CTRL[DOZEN]) */
 #define FSL_FEATURE_FLEXIO_HAS_DOZE_MODE_SUPPORT (1)
+/* @brief Has register TIMERSDEN */
+#define FSL_FEATURE_FLEXIO_HAS_TIMER_STATUS_DMA (1)
 
 /* FLEXSPI module features */
 
@@ -904,7 +908,7 @@
 /* PINT module features */
 
 /* @brief Number of connected outputs */
-#define FSL_FEATURE_PINT_NUMBER_OF_CONNECTED_OUTPUTS (8)
+#define FSL_FEATURE_PINT_NUMBER_OF_CONNECTED_OUTPUTSn(x) (8)
 /* @brief PINT Interrupt Combine */
 #define FSL_FEATURE_PINT_INTERRUPT_COMBINE (1)
 
@@ -1129,6 +1133,8 @@
 #define FSL_FEATURE_SINC_CACFR_HAS_ADMASEL (1)
 /* @brief SINC CACFR register has no bitfield PTMUX. */
 #define FSL_FEATURE_SINC_CACFR_HAS_NO_PTMUX (1)
+/* @brief SINC MCR register has bitfield DOZEN. */
+#define FSL_FEATURE_SINC_MCR_HAS_DOZEN (1)
 
 /* SPC module features */
 
@@ -1199,6 +1205,15 @@
 #define FSL_FEATURE_SYSCON_HAS_LPCAC_CTRL_PARITY_MISS_EN_BIT (1)
 /* @brief Has parity error report (bitfield LPCAC_CTRL[PARITY_FAULT_EN]). */
 #define FSL_FEATURE_SYSCON_HAS_LPCAC_CTRL_PARITY_FAULT_EN_BIT (1)
+
+/* TDET module features */
+
+/* @brief Has active tamper (LR[ATL0] bitfield). */
+#define FSL_FEATURE_TDET_HAS_ACTIVE_TAMPER (1)
+/* @brief Number of tamper pins. */
+#define FSL_FEATURE_TDET_TAMPER_PIN_COUNT (8)
+/* @brief Number of on-chip tamper inputs. */
+#define FSL_FEATURE_TDET_TAMPER_INPUT_COUNT (10)
 
 /* TRDC module features */
 
