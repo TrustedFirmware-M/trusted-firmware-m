@@ -496,6 +496,8 @@ This section identifies threats on ``DF2`` defined in `Data Flow Diagram`_.
   | String        |                                                            |
   +---------------+------------------------------------------------------------+
 
+.. _TFM-GENERIC-REQUEST-SERVICE-T-1:
+
 .. table:: TFM-GENERIC-REQUEST-SERVICE-T-1
   :widths: 10 50
 
@@ -516,8 +518,8 @@ This section identifies threats on ``DF2`` defined in `Data Flow Diagram`_.
   | Mitigation    | **Controlled**: With or without MM-IOVEC, the SPM          |
   |               | copies input/output vector descriptors into SPE and        |
   |               | uses the copies to validate and access memory ranges.      |
-  |               | This protects the descriptors. It does not snapshot        |
-  |               | the payload; see the access modes below.                   |
+  |               | This does not snapshot the payload; see                    |
+  |               | :ref:`TFM-GENERIC-SECURE-SERVICE-RW-T-1`.                  |
   +---------------+------------------------------------------------------------+
   | CVSS Score    | 7.8 (High)                                                 |
   +---------------+------------------------------------------------------------+
@@ -525,22 +527,16 @@ This section identifies threats on ``DF2`` defined in `Data Flow Diagram`_.
   | String        |                                                            |
   +---------------+------------------------------------------------------------+
 
-Payload access depends on the API used:
+The descriptor fields are stored in NS memory. An attacker could overwrite
+a buffer address after it has been checked; storing an address does not require
+access to the memory it points to. This becomes a TOCTOU problem if the SPM
+rereads the caller's descriptor for the subsequent access. TF-M instead
+validates and uses its secure copy.
 
-* With ``PSA_FRAMEWORK_HAS_MM_IOVEC=OFF``, ``psa_read()`` copies the requested
-  bytes into the service's buffer and advances the input cursor.
-  ``psa_write()`` copies output to the client's buffer. This cannot change an
-  earlier private input copy, but can overwrite overlapping input bytes that
-  have not yet been read.
-* With ``PSA_FRAMEWORK_HAS_MM_IOVEC=ON``, ``psa_map_invec()`` and
-  ``psa_map_outvec()`` provide direct access to client buffers. A later read
-  through a mapped input can observe a write through an overlapping output.
-  Services that use ``psa_read()`` and ``psa_write()`` instead of mapping
-  retain the copy-based behaviour described above.
-
-Neither mode snapshots all payloads at ``psa_call()`` entry. Services must
-retain a private copy of input whose validated value is needed later; see
-:ref:`mm_iovec_buffer_contents`.
+Such a race requires a writer that can still access the descriptor during the
+call, for example another core or a DMA engine where permitted by the
+platform. A thread blocked in ``psa_call()`` cannot perform that concurrent
+write itself.
 
 .. table:: TFM-GENERIC-REQUEST-SERVICE-T-2
   :widths: 10 50
@@ -770,26 +766,42 @@ send response data back to NS memory.
   +---------------+------------------------------------------------------------+
   | Category      | Tampering                                                  |
   +---------------+------------------------------------------------------------+
-  | Mitigation    | **Controlled**: If RoT services request SPM to read and    |
-  |               | write NS data, SPM follows [FF-M]_ to copy the NS input    |
-  |               | data into SPE memory region owned by the RoT service,      |
-  |               | before the RoT service processes the data. Therefore, the  |
-  |               | NS input data is protected during the RoT service          |
-  |               | execution from being tampered.                             |
+  | Mitigation    | **Controlled**: ``psa_read()`` copies requested bytes      |
+  |               | into the service's buffer. A private copy is unaffected    |
+  |               | by later writes to NS memory. Input not yet read is        |
+  |               | not protected by this copy.                                |
   |               |                                                            |
-  |               | **Transferred**: If RoT services can directly access NS    |
-  |               | memory and read NS input data multiple times during data   |
-  |               | processing, then the RoT service implementer must review   |
-  |               | and confirm the implementation of the RoT service copies   |
-  |               | NS input data into SPE memory area before it processes the |
-  |               | data. TF-M-provided RoT services implement this            |
-  |               | mitigation.                                                |
+  |               | **Transferred**: Services reading NS buffers directly      |
+  |               | must account for changes to the shared contents.           |
+  |               | Input whose validated value is needed later must be        |
+  |               | copied into service-owned memory before validation.        |
+  |               | The service must use that copy for subsequent processing.  |
   +---------------+------------------------------------------------------------+
   | CVSS Score    | 3.2 (Low)                                                  |
   +---------------+------------------------------------------------------------+
   | CVSS Vector   | CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:C/C:N/I:L/A:N               |
   | String        |                                                            |
   +---------------+------------------------------------------------------------+
+
+Descriptor validation is covered by
+:ref:`TFM-GENERIC-REQUEST-SERVICE-T-1`.
+
+Payload access depends on the API used:
+
+* With ``PSA_FRAMEWORK_HAS_MM_IOVEC=OFF``, ``psa_read()`` copies the requested
+  bytes into the service's buffer and advances the input cursor.
+  ``psa_write()`` copies output to the client's buffer. This cannot change an
+  earlier private input copy, but can overwrite overlapping input bytes that
+  have not yet been read.
+* With ``PSA_FRAMEWORK_HAS_MM_IOVEC=ON``, ``psa_map_invec()`` and
+  ``psa_map_outvec()`` provide direct access to client buffers. A later read
+  through a mapped input can observe a write through an overlapping output.
+  Services that use ``psa_read()`` and ``psa_write()`` instead of mapping
+  retain the copy-based behaviour described above.
+
+Neither mode snapshots all payloads at ``psa_call()`` entry. Services must
+retain a private copy of input whose validated value is needed later; see
+:ref:`mm_iovec_buffer_contents`.
 
 .. _TFM-GENERIC-SECURE-SERVICE-RW-T-2:
 
