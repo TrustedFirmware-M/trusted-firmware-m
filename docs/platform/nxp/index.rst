@@ -11,6 +11,7 @@ This document contains SOC and boards supported by NXP.
 
     LPCXpresso55S69 <lpcxpresso55s69/README.rst>
     MCXN94x <mcxn94x/README.rst>
+    MCXN23x <mcxn23x/README.rst>
     MCIMX93-EVK <mcimx93evk/README.rst>
     FRDM-MCXA577 <frdmmcxa577/README.rst>
     FRDM-KW43 <frdmkw43/README.rst>
