@@ -502,30 +502,45 @@ This section identifies threats on ``DF2`` defined in `Data Flow Diagram`_.
   +---------------+------------------------------------------------------------+
   | Index         | **TFM-GENERIC-REQUEST-SERVICE-T-1**                        |
   +---------------+------------------------------------------------------------+
-  | Description   | An attacker in NSPE may tamper the service request input   |
-  |               | or output vectors between check and use                    |
-  |               | (Time-Of-Check-to-Time-Of-Use (TOCTOU)).                   |
+  | Description   | An attacker in NSPE may tamper with service request        |
+  |               | vector descriptors (buffer addresses and lengths) between  |
+  |               | check and use (Time-Of-Check-to-Time-Of-Use (TOCTOU)).     |
   +---------------+------------------------------------------------------------+
-  | Justification | If SPE validates the content in input/output vectors       |
-  |               | locally in NSPE memory, an attacker in NSPE can have a     |
-  |               | chance to tamper the content after the validation          |
-  |               | successfully passes. Then SPE will provide RoT service     |
-  |               | according to the corrupted parameters and it may cause     |
-  |               | further security issues.                                   |
+  | Justification | If SPE checks a descriptor in NSPE memory and later        |
+  |               | rereads it, NSPE can change its address or length after    |
+  |               | validation. The subsequent access could then use an        |
+  |               | unchecked memory range.                                    |
   +---------------+------------------------------------------------------------+
   | Category      | Tampering                                                  |
   +---------------+------------------------------------------------------------+
-  | Mitigation    | **Controlled**: In TF-M implementation, the validation of  |
-  |               | NS input/output vectors are only executed after those      |
-  |               | vectors are copied from NSPE into SPE. It prevents an      |
-  |               | attack from NSPE to tamper those parameters after          |
-  |               | validation in TF-M.                                        |
+  | Mitigation    | **Controlled**: With or without MM-IOVEC, the SPM          |
+  |               | copies input/output vector descriptors into SPE and        |
+  |               | uses the copies to validate and access memory ranges.      |
+  |               | This protects the descriptors. It does not snapshot        |
+  |               | the payload; see the access modes below.                   |
   +---------------+------------------------------------------------------------+
   | CVSS Score    | 7.8 (High)                                                 |
   +---------------+------------------------------------------------------------+
   | CVSS Vector   | CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:N               |
   | String        |                                                            |
   +---------------+------------------------------------------------------------+
+
+Payload access depends on the API used:
+
+* With ``PSA_FRAMEWORK_HAS_MM_IOVEC=OFF``, ``psa_read()`` copies the requested
+  bytes into the service's buffer and advances the input cursor.
+  ``psa_write()`` copies output to the client's buffer. This cannot change an
+  earlier private input copy, but can overwrite overlapping input bytes that
+  have not yet been read.
+* With ``PSA_FRAMEWORK_HAS_MM_IOVEC=ON``, ``psa_map_invec()`` and
+  ``psa_map_outvec()`` provide direct access to client buffers. A later read
+  through a mapped input can observe a write through an overlapping output.
+  Services that use ``psa_read()`` and ``psa_write()`` instead of mapping
+  retain the copy-based behaviour described above.
+
+Neither mode snapshots all payloads at ``psa_call()`` entry. Services must
+retain a private copy of input whose validated value is needed later; see
+:ref:`mm_iovec_buffer_contents`.
 
 .. table:: TFM-GENERIC-REQUEST-SERVICE-T-2
   :widths: 10 50

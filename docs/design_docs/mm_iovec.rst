@@ -29,6 +29,31 @@ level 1.
 The build system displays a warning banner when MM-IOVEC is enabled.
 
 
+.. _mm_iovec_buffer_contents:
+
+Buffer contents and overlap
+===========================
+
+The SPM copies the input and output vector descriptors (``base`` and ``len``)
+into its own memory. It validates and accesses the referenced ranges using
+those copies, so later changes to the caller's descriptors do not change the
+addresses or lengths used by the SPM. This does not copy the buffer contents.
+
+When MM-IOVEC is enabled, ``psa_map_invec()`` and ``psa_map_outvec()`` provide
+direct access to client buffers. A mapped input is not immutable: an
+overlapping output or another permitted writer can change the same memory.
+A ``const`` input pointer does not prevent writes through another pointer.
+
+FF-M permits input/output overlap (section 3.3.2, Table 8 in [FF-M]_). TF-M
+rejects overlapping input buffers, but permits input/output overlap. Writing
+through a mapped output is visible when rereading the overlapping mapped input.
+
+Services must follow their API's overlap requirements. If a service relies on
+validated input remaining unchanged, it must copy that input into its own
+memory before validation and use the copy throughout processing. When overlap
+is supported, consume or copy the affected input before writing the output.
+
+
 Problem statement
 =================
 
