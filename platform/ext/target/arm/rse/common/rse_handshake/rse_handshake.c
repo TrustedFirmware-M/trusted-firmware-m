@@ -278,6 +278,10 @@ static enum tfm_plat_err_t exchange_vhuk_seeds_server(uint32_t *vhuk_seeds_buf)
             return (enum tfm_plat_err_t)sfcp_err;
         }
 
+        if ((msg_metadata.sender >= RSE_AMOUNT) || (msg_metadata.sender == RSE_SERVER_ID)) {
+            return TFM_PLAT_ERR_RSE_HANDSHAKE_INVALID_MESSAGE;
+        }
+
         if (payload_len < sizeof(*rse_handshake_msg)) {
             plat_err = TFM_PLAT_ERR_RSE_HANDSHAKE_INVALID_MESSAGE;
             goto reply_with_error;
