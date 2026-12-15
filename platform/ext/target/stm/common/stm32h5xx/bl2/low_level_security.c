@@ -33,7 +33,9 @@
 #include "bootutil/bootutil_log.h"
 #include "low_level_rng.h"
 #include "target_cfg.h"
-//#include "bootutil_priv.h"
+#if (TFM_TAMPER_ENABLE != NO_TAMPER)
+#include "bootutil_priv.h"
+#endif
 #if defined(FLOW_CONTROL)
 #include "boot_hal_flowcontrol.h"
 #else
@@ -1860,17 +1862,15 @@ RTC_HandleTypeDef RTCHandle;
 
 static void active_tamper(void)
 {
-#if 0
-    FIH_DECLARE(fih_rc, FIH_FAILURE);
-#endif
 #if (TFM_TAMPER_ENABLE == ALL_TAMPER)
     RTC_ActiveTampersTypeDef sAllTamper;
     /*  use random generator to feed  */
     uint32_t Seed[4]={0,0,0,0};
-    uint32_t len=0;
+    size_t len = 0;
     uint32_t j;
 #endif /* (TFM_TAMPER_ENABLE == ALL_TAMPER) */
 #if (TFM_TAMPER_ENABLE != NO_TAMPER)
+    FIH_DECLARE(fih_rc, FIH_FAILURE);
     RTC_SecureStateTypeDef TamperSecureConfGet;
     RTC_PrivilegeStateTypeDef TamperPrivConfGet;
 #endif /* TFM_TAMPER_ENABLE != NO_TAMPER) */
@@ -1907,12 +1907,11 @@ static void active_tamper(void)
         }
 #if (TFM_TAMPER_ENABLE == ALL_TAMPER)
         /* generate random seed */
-        mbedtls_hardware_poll(NULL, (unsigned char *)Seed, sizeof(Seed),(size_t *)&len);
-        if (len == 0)
+        RNG_GetBytes((uint8_t *)Seed, sizeof(Seed), &len);
+        if (len != sizeof(Seed))
         {
             Error_Handler();
         }
-        BOOT_LOG_INF("TAMPER SEED [0x%lx,0x%lx,0x%lx,0x%lx]", Seed[0], Seed[1], Seed[2], Seed[3]);
         /* Configure active tamper common parameters  */
         sAllTamper.ActiveFilter = RTC_ATAMP_FILTER_ENABLE;
         sAllTamper.ActiveAsyncPrescaler = RTC_ATAMP_ASYNCPRES_RTCCLK_32;

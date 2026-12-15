@@ -117,6 +117,8 @@ if(BL2)
             ${CMAKE_SOURCE_DIR}/bl2/ext/mcuboot/include
             ${CMAKE_CURRENT_SOURCE_DIR}/bl2
             ${CMAKE_SOURCE_DIR}/interface/include
+        PRIVATE
+            ${MCUBOOT_PATH}/boot/bootutil/src
     )
 
     target_sources(platform_bl2
