@@ -25,7 +25,7 @@ psa_status_t spm_associate_call_params(struct connection_t *p_connection,
 {
     psa_invec  ivecs_local[PSA_MAX_IOVEC];
     psa_outvec ovecs_local[PSA_MAX_IOVEC];
-    int        i, j;
+    size_t     i, j;
     FIH_DECLARE(fih_rc, FIH_FAILURE);
     uint32_t   ns_access   = 0;
     size_t     ivec_num    = PARAM_UNPACK_IN_LEN(ctrl_param);
@@ -39,6 +39,20 @@ psa_status_t spm_associate_call_params(struct connection_t *p_connection,
     }
 
     p_connection->msg.type = type;
+
+    /* Unused vectors must have empty state, including on reused connections. */
+    for (i = 0; i < PSA_MAX_IOVEC; i++) {
+        p_connection->msg.in_size[i] = 0;
+        p_connection->msg.out_size[i] = 0;
+        p_connection->invec_base[i] = NULL;
+        p_connection->invec_accessed[i] = 0;
+        p_connection->outvec_base[i] = NULL;
+        p_connection->outvec_written[i] = 0;
+    }
+    p_connection->caller_outvec = NULL;
+#if PSA_FRAMEWORK_HAS_MM_IOVEC
+    p_connection->iovec_status = 0;
+#endif
 
     if (!PARAM_HAS_IOVEC(ctrl_param)) {
         return PSA_SUCCESS;
@@ -114,10 +128,6 @@ psa_status_t spm_associate_call_params(struct connection_t *p_connection,
         ns_access = TFM_HAL_ACCESS_NS;
     }
 
-    /* Make sure in_size and out_size arrays in the msg structure are cleared first */
-    spm_memset(p_connection->msg.in_size, 0, sizeof(p_connection->msg.in_size));
-    spm_memset(p_connection->msg.out_size, 0, sizeof(p_connection->msg.out_size));
-
     /*
      * For client input vector, it is a PROGRAMMER ERROR if the provided payload
      * memory reference was invalid or not readable.
@@ -133,7 +143,6 @@ psa_status_t spm_associate_call_params(struct connection_t *p_connection,
 
         p_connection->msg.in_size[i]    = ivecs_local[i].len;
         p_connection->invec_base[i]     = ivecs_local[i].base;
-        p_connection->invec_accessed[i] = 0;
     }
 
     if ((ns_access == TFM_HAL_ACCESS_NS) &&
@@ -157,7 +166,6 @@ psa_status_t spm_associate_call_params(struct connection_t *p_connection,
 
         p_connection->msg.out_size[i]   = ovecs_local[i].len;
         p_connection->outvec_base[i]    = ovecs_local[i].base;
-        p_connection->outvec_written[i] = 0;
     }
 
     p_connection->caller_outvec = outptr;
