@@ -229,6 +229,11 @@ psa_status_t tfm_spm_partition_psa_write(psa_handle_t msg_handle, uint32_t outve
         tfm_core_panic();
     }
 
+    /* An empty or absent vector has no destination to access. */
+    if (num_bytes == 0) {
+        return PSA_SUCCESS;
+    }
+
     spm_memcpy((char *)handle->outvec_base[outvec_idx] +
                handle->outvec_written[outvec_idx], buffer, num_bytes);
 
