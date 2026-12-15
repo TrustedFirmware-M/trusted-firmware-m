@@ -355,6 +355,10 @@ enum tfm_plat_err_t rse_handshake(uint32_t *vhuk_seeds_buf)
         return plat_err;
     }
 
+    if (rse_id >= RSE_AMOUNT) {
+        return TFM_PLAT_ERR_RSE_HANDSHAKE_INVALID_MESSAGE;
+    }
+
     sfcp_err = sfcp_init();
     if (sfcp_err != SFCP_ERROR_SUCCESS) {
         return (enum tfm_plat_err_t)sfcp_err;
