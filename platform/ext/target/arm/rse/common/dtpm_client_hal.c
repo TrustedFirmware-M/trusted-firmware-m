@@ -77,7 +77,7 @@ static enum tfm_plat_err_t get_tcg_insecure_lifecycle(struct security_config_dat
     security_config->name_length = sizeof(tcg_insecure_lifecycle_name);
     memcpy(&security_config->name, tcg_insecure_lifecycle_name, security_config->name_length);
 
-    security_config->data_length = sizeof(bool);
+    security_config->config_data_length = sizeof(bool);
     security_config->config_data[0] = (uint8_t)tcg_insecure_lifecycle;
 
     return TFM_PLAT_ERR_SUCCESS;
@@ -111,7 +111,7 @@ static enum tfm_plat_err_t get_tcg_debug(struct security_config_data *security_c
     security_config->name_length = sizeof(tcg_debug_name);
     memcpy(&security_config->name, tcg_debug_name, security_config->name_length);
 
-    security_config->data_length = sizeof(bool);
+    security_config->config_data_length = sizeof(bool);
     security_config->config_data[0] = (uint8_t)tcg_debug;
 
     return TFM_PLAT_ERR_SUCCESS;
