@@ -20,6 +20,7 @@ This document contains SOC and boards supported by NXP.
     MCXW23-EVK <mcxw23evk/README.rst>
     FRDM-MCXL255 <frdmmcxl255/README.rst>
     KW45/MCXW71 <kw45_mcxw71/README.rst>
+    KW47/MCXW72 <kw47_mcxw72/README.rst>
 
 --------------
 
