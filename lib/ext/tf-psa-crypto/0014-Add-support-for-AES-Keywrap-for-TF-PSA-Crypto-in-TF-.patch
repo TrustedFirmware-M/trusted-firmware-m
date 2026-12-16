@@ -1,23 +1,24 @@
-From c3d7198d9a4eaa5bd5908a128e10d4d3dd734018 Mon Sep 17 00:00:00 2001
-From: David Vincze <david.vincze@arm.com>
-Date: Thu, 2 Apr 2026 13:33:21 +0000
-Subject: [PATCH 14/18] Re-add support for AES Keywrap for TF-M
+From e7cbfe9760c429f0715f480802c189bad963b895 Mon Sep 17 00:00:00 2001
+From: Waleed Elmelegy <waleed.elmelegy@arm.com>
+Date: Thu, 14 Aug 2025 18:45:25 +0000
+Subject: [PATCH 14/18] Add support for AES Keywrap for TF-PSA-Crypto in TF-M
 
-AES keywrap support was previously added for TF-M (commit dc5843f252)
-but was unintentionally removed when the PSA interface headers were
-aligned to TF-PSA-Crypto 1.0.0 (commit 9f2d6c6) since these changes
-were not included in any .patch files.
+Update headers to get new updates for mbedtls keywrap APIs which are
+now using PSAkey IDs instead of normal key buffers.
 
-Change-Id: I09dd45f93b3e42f8afa51c87014e6e73c3532499
+Source change ID in TF-M: If4b54edfa81f27a9fb2b5e49e97ba814e7e32992
+
+Change-Id: I4ae369fcea79b7076bee4f72f1ce3a2dbb4812f2
 Signed-off-by: Waleed Elmelegy <waleed.elmelegy@arm.com>
 Signed-off-by: David Vincze <david.vincze@arm.com>
+(cherry picked from commit 33f6b8bcdf0be5b29450f75df7d29c24e92f744a)
 ---
  include/psa/crypto.h        | 126 ++++++++++++++++++++++++++++++++++++
  include/psa/crypto_values.h |  65 +++++++++++++++++++
  2 files changed, 191 insertions(+)
 
 diff --git a/include/psa/crypto.h b/include/psa/crypto.h
-index 561a4c7dd..bb2c0df38 100644
+index 561a4c7dd..35fb8b6db 100644
 --- a/include/psa/crypto.h
 +++ b/include/psa/crypto.h
 @@ -3142,6 +3142,132 @@ psa_status_t psa_verify_message(mbedtls_svc_key_id_t key,
@@ -133,13 +134,13 @@ index 561a4c7dd..bb2c0df38 100644
 + *           - Creating a key with the specified attributes is not allowed by
 + *             implementation policy.
 + *
-+ * \retval #PSA_ERROR_INSUFFICIENT_MEMORY \emptydescription
-+ * \retval #PSA_ERROR_INSUFFICIENT_STORAGE \emptydescription
-+ * \retval #PSA_ERROR_COMMUNICATION_FAILURE \emptydescription
-+ * \retval #PSA_ERROR_STORAGE_FAILURE \emptydescription
-+ * \retval #PSA_ERROR_DATA_CORRUPT \emptydescription
-+ * \retval #PSA_ERROR_DATA_INVALID \emptydescription
-+ * \retval #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
++ * \retval #PSA_ERROR_INSUFFICIENT_MEMORY
++ * \retval #PSA_ERROR_INSUFFICIENT_STORAGE
++ * \retval #PSA_ERROR_COMMUNICATION_FAILURE
++ * \retval #PSA_ERROR_STORAGE_FAILURE
++ * \retval #PSA_ERROR_DATA_CORRUPT
++ * \retval #PSA_ERROR_DATA_INVALID
++ * \retval #PSA_ERROR_CORRUPTION_DETECTED
 + * \retval #PSA_ERROR_BAD_STATE
 + *         The library requires initializing by a call to `psa_crypto_init()`.
 + */
@@ -154,17 +155,17 @@ index 561a4c7dd..bb2c0df38 100644
   * \brief Sign a hash or short message with a private key.
   *
 diff --git a/include/psa/crypto_values.h b/include/psa/crypto_values.h
-index 8d851f889..f6b0e8d7f 100644
+index 9b656f1ba..d3928d0be 100644
 --- a/include/psa/crypto_values.h
 +++ b/include/psa/crypto_values.h
-@@ -779,6 +779,7 @@
+@@ -778,6 +778,7 @@
+ #define PSA_ALG_CATEGORY_ASYMMETRIC_ENCRYPTION  ((psa_algorithm_t) 0x07000000)
  #define PSA_ALG_CATEGORY_KEY_DERIVATION         ((psa_algorithm_t) 0x08000000)
  #define PSA_ALG_CATEGORY_KEY_AGREEMENT          ((psa_algorithm_t) 0x09000000)
- #define PSA_ALG_CATEGORY_XOF                    ((psa_algorithm_t) 0x0d000000)
 +#define PSA_ALG_CATEGORY_KEY_WRAP               ((psa_algorithm_t) 0x0B000000)
+ #define PSA_ALG_CATEGORY_XOF                    ((psa_algorithm_t) 0x0d000000)
  
  /** Whether an algorithm is vendor-defined.
-  *
 @@ -2321,6 +2322,48 @@
  #define PSA_ALG_GET_HASH(alg) \
      (((alg) & 0x000000ff) == 0 ? ((psa_algorithm_t) 0) : 0x02000000 | ((alg) & 0x000000ff))

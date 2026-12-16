@@ -1,6 +1,6 @@
-From 6bc0c02cd88100e0799fb8fcf1a207249f930440 Mon Sep 17 00:00:00 2001
+From 70fc7995602438a4559e4290330806d0931dacb4 Mon Sep 17 00:00:00 2001
 From: David Vincze <david.vincze@arm.com>
-Date: Mon, 13 Jul 2026 13:51:14 +0000
+Date: Thu, 2 Apr 2026 09:36:31 +0000
 Subject: [PATCH 01/18] Add generated files to the source tree
 
 Generated files are now automatically created when invoking CMake.
@@ -12,15 +12,19 @@ As the TF-PSA-Crypto documentation states, the content of these files
 depends only on the TF-PSA-Crypto source, not on the platform or on the
 library configuration.
 
-Change-Id: Ie1d3647b51330bf28ff0f7b233ca20232f49f7f4
+Regenerate the files with the TF-PSA-Crypto 1.3.0 generators and its
+pinned framework revision.
+
+Change-Id: I54a759a1480c4d088525cc00a208694c5fde9daf
 Signed-off-by: David Vincze <david.vincze@arm.com>
+(cherry picked from commit 13cda3b28c34164f83dc5144c5fa2f679d198ed5)
 ---
- core/psa_crypto_driver_wrappers.h           | 3395 +++++++++++++++++++
+ core/psa_crypto_driver_wrappers.h           | 3426 +++++++++++++++++++
  core/psa_crypto_driver_wrappers_no_static.c |  247 ++
  core/tf_psa_crypto_config_check_before.h    |   12 +
  core/tf_psa_crypto_config_check_final.h     |   12 +
  core/tf_psa_crypto_config_check_user.h      | 1220 +++++++
- 5 files changed, 4886 insertions(+)
+ 5 files changed, 4917 insertions(+)
  create mode 100644 core/psa_crypto_driver_wrappers.h
  create mode 100644 core/psa_crypto_driver_wrappers_no_static.c
  create mode 100644 core/tf_psa_crypto_config_check_before.h
@@ -29,10 +33,10 @@ Signed-off-by: David Vincze <david.vincze@arm.com>
 
 diff --git a/core/psa_crypto_driver_wrappers.h b/core/psa_crypto_driver_wrappers.h
 new file mode 100644
-index 000000000..2728b0aa3
+index 000000000..b1844fcda
 --- /dev/null
 +++ b/core/psa_crypto_driver_wrappers.h
-@@ -0,0 +1,3395 @@
+@@ -0,0 +1,3426 @@
 +/*
 + *  Functions to delegate cryptographic operations to an available
 + *  and appropriate accelerator.
@@ -1236,6 +1240,15 @@ index 000000000..2728b0aa3
 +            }
 +#endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
 +
++#if defined(TF_PSA_CRYPTO_PQCP_MLDSA_ENABLED)
++            if (psa_get_key_type(attributes) == PSA_KEY_TYPE_ML_DSA_KEY_PAIR) {
++                status = tf_psa_crypto_mldsa_generate_key_custom(
++                    attributes, custom, custom_data, custom_data_length,
++                    key_buffer, key_buffer_size, key_buffer_length);
++                return status;
++            }
++#endif
++
 +            /* Software fallback */
 +            status = psa_generate_key_internal(
 +                attributes, custom, custom_data, custom_data_length,
@@ -1391,6 +1404,28 @@ index 000000000..2728b0aa3
 +
 +}
 +
++/** Deprecated same-driver copy_key entry point.
++ *
++ * \param attributes                    Attributes of the key that is being
++ *                                      created.
++ * \param[in] source_key                Source key representation, in the
++ *                                      driver's representation.
++ * \param source_key_length             Length of \p source_key in bytes.
++ * \param[out] target_key_buffer        On success, the representation of the
++ *                                      newly created key.
++ * \param target_key_buffer_size        Size of \p target_key_buffer in bytes.
++ * \param[out] target_key_buffer_length On success, the length of the key
++ *                                      representation written to
++ *                                      \p target_key_buffer, in bytes.
++ *
++ * \return A PSA status code.
++ *
++ * \deprecated
++ * This dispatch entry point will be removed in a future minor version
++ * of TF-PSA-Crypto, and replaced by an dispatch function that is more
++ * suited for cross-driver copies.
++ * https://github.com/Mbed-TLS/TF-PSA-Crypto/issues/953
++ */
 +static inline psa_status_t psa_driver_wrapper_copy_key(
 +    psa_key_attributes_t *attributes,
 +    const uint8_t *source_key, size_t source_key_length,

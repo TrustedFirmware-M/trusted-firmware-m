@@ -72,6 +72,7 @@ target_include_directories(bl1_1_psa_crypto_interface
         ${TF_PSA_CRYPTO_PATH}/dispatch
         ${TF_PSA_CRYPTO_PATH}/drivers/builtin/src
         ${TF_PSA_CRYPTO_PATH}/drivers/builtin/include
+        ${TF_PSA_CRYPTO_PATH}/drivers/pqcp/include
 )
 
 target_compile_definitions(bl1_1_psa_crypto_interface

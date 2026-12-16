@@ -1,4 +1,4 @@
-From 7f56177519f9919ea2ce5e328b90fa4d4cb50fdd Mon Sep 17 00:00:00 2001
+From 33ce1195744f2bb0b1b7f307203337f69d62f52a Mon Sep 17 00:00:00 2001
 From: David Vincze <david.vincze@arm.com>
 Date: Thu, 12 Mar 2026 13:41:43 +0000
 Subject: [PATCH 09/18] Define base attributes and structure for SP800-108 CMAC
@@ -11,6 +11,7 @@ using the construction recommended by NIST Special Publication 800-108r1
 
 Change-Id: Ica1d48ebc62c5d2c98507b6908fe73b4194c95a1
 Signed-off-by: Amjad Ouled-Ameur <amjad.ouled-ameur@arm.com>
+(cherry picked from commit 5073462ccc83df674139ff502d1e5a00762ffbef)
 ---
  .../crypto_adjust_config_enable_builtins.h    |  4 +
  .../private/crypto_builtin_key_derivation.h   | 82 +++++++++++++++++++
@@ -138,7 +139,7 @@ index 4f76c0473..5c5088d51 100644
  
  #endif /* PSA_CRYPTO_DRIVER_CONTEXTS_KEY_DERIVATION_H */
 diff --git a/include/psa/crypto_values.h b/include/psa/crypto_values.h
-index d30b8d2f4..8d851f889 100644
+index a2f4da446..9b656f1ba 100644
 --- a/include/psa/crypto_values.h
 +++ b/include/psa/crypto_values.h
 @@ -1822,6 +1822,19 @@

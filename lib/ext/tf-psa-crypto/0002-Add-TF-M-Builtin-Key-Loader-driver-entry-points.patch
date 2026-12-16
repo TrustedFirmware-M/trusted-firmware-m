@@ -1,4 +1,4 @@
-From 202d24a9ee6c6c1668d427ae4af086265021a18d Mon Sep 17 00:00:00 2001
+From 296c1ffcd22345365d3bc24d92321fa39aa66ed1 Mon Sep 17 00:00:00 2001
 From: Antonio de Angelis <Antonio.deAngelis@arm.com>
 Date: Thu, 12 Mar 2026 13:41:43 +0000
 Subject: [PATCH 02/18] Add TF-M Builtin Key Loader driver entry points
@@ -11,6 +11,7 @@ of modifying the autogen scripts, for the time being.
 
 Signed-off-by: Raef Coles <raef.coles@arm.com>
 Co-authored-by: Antonio de Angelis <antonio.deangelis@arm.com>
+(cherry picked from commit 3e68bbf64ded71d8b2ce9b9cbd672248cba38da9)
 ---
  core/psa_crypto.c                           |  10 +-
  core/psa_crypto_driver_wrappers.h           | 104 +++++++++++++++++++-
@@ -18,7 +19,7 @@ Co-authored-by: Antonio de Angelis <antonio.deangelis@arm.com>
  3 files changed, 145 insertions(+), 11 deletions(-)
 
 diff --git a/core/psa_crypto.c b/core/psa_crypto.c
-index c6f165d29..8b8cb8c17 100644
+index cedba758b..b16d167f4 100644
 --- a/core/psa_crypto.c
 +++ b/core/psa_crypto.c
 @@ -72,6 +72,10 @@
@@ -46,7 +47,7 @@ index c6f165d29..8b8cb8c17 100644
          *p_slot = NULL;
          return PSA_ERROR_NOT_SUPPORTED;
 diff --git a/core/psa_crypto_driver_wrappers.h b/core/psa_crypto_driver_wrappers.h
-index 2728b0aa3..51bc5453e 100644
+index b1844fcda..2d36a4fb9 100644
 --- a/core/psa_crypto_driver_wrappers.h
 +++ b/core/psa_crypto_driver_wrappers.h
 @@ -52,17 +52,33 @@
@@ -171,7 +172,7 @@ index 2728b0aa3..51bc5453e 100644
  #if defined(PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT)
              /* Transparent drivers are limited to generating asymmetric keys. */
              /* We don't support passing custom production parameters
-@@ -1243,6 +1286,9 @@ static inline psa_status_t psa_driver_wrapper_import_key(
+@@ -1252,6 +1295,9 @@ static inline psa_status_t psa_driver_wrapper_import_key(
      switch( location )
      {
          case PSA_KEY_LOCATION_LOCAL_STORAGE:
@@ -181,7 +182,7 @@ index 2728b0aa3..51bc5453e 100644
              /* Key is stored in the slot in export representation, so
               * cycle through all known transparent accelerators */
  #if defined(PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT)
-@@ -1325,6 +1371,9 @@ static inline psa_status_t psa_driver_wrapper_export_key(
+@@ -1334,6 +1380,9 @@ static inline psa_status_t psa_driver_wrapper_export_key(
      switch( location )
      {
          case PSA_KEY_LOCATION_LOCAL_STORAGE:
@@ -191,7 +192,7 @@ index 2728b0aa3..51bc5453e 100644
              return( psa_export_key_internal( attributes,
                                               key_buffer,
                                               key_buffer_size,
-@@ -1420,6 +1469,9 @@ static inline psa_status_t psa_driver_wrapper_cipher_encrypt(
+@@ -1451,6 +1500,9 @@ static inline psa_status_t psa_driver_wrapper_cipher_encrypt(
      switch( location )
      {
          case PSA_KEY_LOCATION_LOCAL_STORAGE:
@@ -201,7 +202,7 @@ index 2728b0aa3..51bc5453e 100644
              /* Key is stored in the slot in export representation, so
               * cycle through all known transparent accelerators */
  #if defined(PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT)
-@@ -1510,6 +1562,9 @@ static inline psa_status_t psa_driver_wrapper_cipher_decrypt(
+@@ -1541,6 +1593,9 @@ static inline psa_status_t psa_driver_wrapper_cipher_decrypt(
      switch( location )
      {
          case PSA_KEY_LOCATION_LOCAL_STORAGE:
@@ -211,7 +212,7 @@ index 2728b0aa3..51bc5453e 100644
              /* Key is stored in the slot in export representation, so
               * cycle through all known transparent accelerators */
  #if defined(PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT)
-@@ -1587,6 +1642,9 @@ static inline psa_status_t psa_driver_wrapper_cipher_encrypt_setup(
+@@ -1618,6 +1673,9 @@ static inline psa_status_t psa_driver_wrapper_cipher_encrypt_setup(
      switch( location )
      {
          case PSA_KEY_LOCATION_LOCAL_STORAGE:
@@ -221,7 +222,7 @@ index 2728b0aa3..51bc5453e 100644
              /* Key is stored in the slot in export representation, so
               * cycle through all known transparent accelerators */
  #if defined(PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT)
-@@ -1660,6 +1718,9 @@ static inline psa_status_t psa_driver_wrapper_cipher_decrypt_setup(
+@@ -1691,6 +1749,9 @@ static inline psa_status_t psa_driver_wrapper_cipher_decrypt_setup(
      switch( location )
      {
          case PSA_KEY_LOCATION_LOCAL_STORAGE:
@@ -231,7 +232,7 @@ index 2728b0aa3..51bc5453e 100644
              /* Key is stored in the slot in export representation, so
               * cycle through all known transparent accelerators */
  #if defined(PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT)
-@@ -2193,6 +2254,9 @@ static inline psa_status_t psa_driver_wrapper_aead_encrypt(
+@@ -2224,6 +2285,9 @@ static inline psa_status_t psa_driver_wrapper_aead_encrypt(
      switch( location )
      {
          case PSA_KEY_LOCATION_LOCAL_STORAGE:
@@ -241,7 +242,7 @@ index 2728b0aa3..51bc5453e 100644
              /* Key is stored in the slot in export representation, so
               * cycle through all known transparent accelerators */
  
-@@ -2255,6 +2319,9 @@ static inline psa_status_t psa_driver_wrapper_aead_decrypt(
+@@ -2286,6 +2350,9 @@ static inline psa_status_t psa_driver_wrapper_aead_decrypt(
      switch( location )
      {
          case PSA_KEY_LOCATION_LOCAL_STORAGE:
@@ -251,7 +252,7 @@ index 2728b0aa3..51bc5453e 100644
              /* Key is stored in the slot in export representation, so
               * cycle through all known transparent accelerators */
  
-@@ -2314,6 +2381,9 @@ static inline psa_status_t psa_driver_wrapper_aead_encrypt_setup(
+@@ -2345,6 +2412,9 @@ static inline psa_status_t psa_driver_wrapper_aead_encrypt_setup(
      switch( location )
      {
          case PSA_KEY_LOCATION_LOCAL_STORAGE:
@@ -261,7 +262,7 @@ index 2728b0aa3..51bc5453e 100644
              /* Key is stored in the slot in export representation, so
               * cycle through all known transparent accelerators */
  
-@@ -2368,6 +2438,9 @@ static inline psa_status_t psa_driver_wrapper_aead_decrypt_setup(
+@@ -2399,6 +2469,9 @@ static inline psa_status_t psa_driver_wrapper_aead_decrypt_setup(
      switch( location )
      {
          case PSA_KEY_LOCATION_LOCAL_STORAGE:
@@ -271,7 +272,7 @@ index 2728b0aa3..51bc5453e 100644
              /* Key is stored in the slot in export representation, so
               * cycle through all known transparent accelerators */
  
-@@ -2709,6 +2782,9 @@ static inline psa_status_t psa_driver_wrapper_mac_compute(
+@@ -2740,6 +2813,9 @@ static inline psa_status_t psa_driver_wrapper_mac_compute(
      switch( location )
      {
          case PSA_KEY_LOCATION_LOCAL_STORAGE:
@@ -281,7 +282,7 @@ index 2728b0aa3..51bc5453e 100644
              /* Key is stored in the slot in export representation, so
               * cycle through all known transparent accelerators */
  #if defined(PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT)
-@@ -2773,6 +2849,9 @@ static inline psa_status_t psa_driver_wrapper_mac_sign_setup(
+@@ -2804,6 +2880,9 @@ static inline psa_status_t psa_driver_wrapper_mac_sign_setup(
      switch( location )
      {
          case PSA_KEY_LOCATION_LOCAL_STORAGE:
@@ -291,7 +292,7 @@ index 2728b0aa3..51bc5453e 100644
              /* Key is stored in the slot in export representation, so
               * cycle through all known transparent accelerators */
  #if defined(PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT)
-@@ -2845,6 +2924,9 @@ static inline psa_status_t psa_driver_wrapper_mac_verify_setup(
+@@ -2876,6 +2955,9 @@ static inline psa_status_t psa_driver_wrapper_mac_verify_setup(
      switch( location )
      {
          case PSA_KEY_LOCATION_LOCAL_STORAGE:
@@ -301,7 +302,7 @@ index 2728b0aa3..51bc5453e 100644
              /* Key is stored in the slot in export representation, so
               * cycle through all known transparent accelerators */
  #if defined(PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT)
-@@ -3045,6 +3127,9 @@ static inline psa_status_t psa_driver_wrapper_asymmetric_encrypt(
+@@ -3076,6 +3158,9 @@ static inline psa_status_t psa_driver_wrapper_asymmetric_encrypt(
      switch( location )
      {
          case PSA_KEY_LOCATION_LOCAL_STORAGE:
@@ -311,7 +312,7 @@ index 2728b0aa3..51bc5453e 100644
              /* Key is stored in the slot in export representation, so
               * cycle through all known transparent accelerators */
  #if defined(PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT)
-@@ -3103,6 +3188,9 @@ static inline psa_status_t psa_driver_wrapper_asymmetric_decrypt(
+@@ -3134,6 +3219,9 @@ static inline psa_status_t psa_driver_wrapper_asymmetric_decrypt(
      switch( location )
      {
          case PSA_KEY_LOCATION_LOCAL_STORAGE:
@@ -321,7 +322,7 @@ index 2728b0aa3..51bc5453e 100644
              /* Key is stored in the slot in export representation, so
               * cycle through all known transparent accelerators */
  #if defined(PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT)
-@@ -3167,6 +3255,9 @@ static inline psa_status_t psa_driver_wrapper_key_agreement(
+@@ -3198,6 +3286,9 @@ static inline psa_status_t psa_driver_wrapper_key_agreement(
      switch( location )
      {
          case PSA_KEY_LOCATION_LOCAL_STORAGE:
@@ -331,7 +332,7 @@ index 2728b0aa3..51bc5453e 100644
              /* Key is stored in the slot in export representation, so
               * cycle through all known transparent accelerators */
  #if defined(PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT)
-@@ -3247,6 +3338,9 @@ static inline psa_status_t psa_driver_wrapper_pake_setup(
+@@ -3278,6 +3369,9 @@ static inline psa_status_t psa_driver_wrapper_pake_setup(
      switch( location )
      {
          case PSA_KEY_LOCATION_LOCAL_STORAGE:

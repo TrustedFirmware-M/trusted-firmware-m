@@ -1,4 +1,4 @@
-From c6a09bbed67a5f208b0bbeb9f897d1f6c1af3c36 Mon Sep 17 00:00:00 2001
+From 84310f8d0b4c61927f855543324741fdc2822ac4 Mon Sep 17 00:00:00 2001
 From: Antonio de Angelis <Antonio.deAngelis@arm.com>
 Date: Thu, 12 Mar 2026 13:41:43 +0000
 Subject: [PATCH 05/18] Hardcode CC3XX entry points
@@ -10,15 +10,16 @@ framework is available for automatic integration.
 
 Signed-off-by: Antonio de Angelis <antonio.deangelis@arm.com>
 Co-authored-by: Amjad Ouled-Ameur <amjad-ouled-ameur@arm.com>
+(cherry picked from commit 3263aaac713a89423aa0310de4f62768ddd805c1)
 ---
- core/psa_crypto_driver_wrappers.h             | 430 ++++++++++++++++--
- core/psa_crypto_driver_wrappers_no_static.c   |  25 +-
+ core/psa_crypto_driver_wrappers.h             | 429 ++++++++++++++++--
+ core/psa_crypto_driver_wrappers_no_static.c   |  24 +
  .../psa/crypto_driver_contexts_composites.h   |  10 +
  .../psa/crypto_driver_contexts_primitives.h   |  10 +
- 4 files changed, 445 insertions(+), 30 deletions(-)
+ 4 files changed, 445 insertions(+), 28 deletions(-)
 
 diff --git a/core/psa_crypto_driver_wrappers.h b/core/psa_crypto_driver_wrappers.h
-index 51bc5453e..49bf449de 100644
+index 2d36a4fb9..b256a9291 100644
 --- a/core/psa_crypto_driver_wrappers.h
 +++ b/core/psa_crypto_driver_wrappers.h
 @@ -63,6 +63,16 @@
@@ -72,7 +73,7 @@ index 51bc5453e..49bf449de 100644
  }
  
  /* Start delegation functions */
-@@ -158,8 +181,20 @@ static inline psa_status_t psa_driver_wrapper_sign_message(
+@@ -158,6 +181,19 @@ static inline psa_status_t psa_driver_wrapper_sign_message(
              if( status != PSA_ERROR_NOT_SUPPORTED )
                  return( status );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -90,11 +91,9 @@ index 51bc5453e..49bf449de 100644
 +            return( status );
 +#endif /* PSA_CRYPTO_DRIVER_CC3XX */
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
--
+ 
  #if defined(TF_PSA_CRYPTO_PQCP_MLDSA_ENABLED)
-             if (PSA_ALG_IS_ML_DSA(alg)) {
-                 status = tf_psa_crypto_mldsa_sign_message(
-@@ -171,6 +206,15 @@ static inline psa_status_t psa_driver_wrapper_sign_message(
+@@ -171,6 +207,15 @@ static inline psa_status_t psa_driver_wrapper_sign_message(
                  return status;
              }
  #endif
@@ -110,7 +109,7 @@ index 51bc5453e..49bf449de 100644
              break;
  
          /* Add cases for opaque driver here */
-@@ -195,18 +239,8 @@ static inline psa_status_t psa_driver_wrapper_sign_message(
+@@ -195,18 +240,8 @@ static inline psa_status_t psa_driver_wrapper_sign_message(
          default:
              /* Key is declared with a lifetime not known to us */
              (void)status;
@@ -130,7 +129,7 @@ index 51bc5453e..49bf449de 100644
  }
  
  static inline psa_status_t psa_driver_wrapper_sign_setup(
-@@ -469,6 +503,18 @@ static inline psa_status_t psa_driver_wrapper_verify_message(
+@@ -469,6 +504,18 @@ static inline psa_status_t psa_driver_wrapper_verify_message(
              if( status != PSA_ERROR_NOT_SUPPORTED )
                  return( status );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -149,7 +148,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
  
  #if defined(TF_PSA_CRYPTO_PQCP_MLDSA_ENABLED)
-@@ -482,7 +528,14 @@ static inline psa_status_t psa_driver_wrapper_verify_message(
+@@ -482,7 +529,14 @@ static inline psa_status_t psa_driver_wrapper_verify_message(
                  return status;
              }
  #endif
@@ -165,7 +164,7 @@ index 51bc5453e..49bf449de 100644
  
          /* Add cases for opaque driver here */
  #if defined(PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT)
-@@ -505,17 +558,8 @@ static inline psa_status_t psa_driver_wrapper_verify_message(
+@@ -505,17 +559,8 @@ static inline psa_status_t psa_driver_wrapper_verify_message(
          default:
              /* Key is declared with a lifetime not known to us */
              (void)status;
@@ -184,7 +183,7 @@ index 51bc5453e..49bf449de 100644
  }
  
  static inline psa_status_t psa_driver_wrapper_verify_setup(
-@@ -770,6 +814,18 @@ static inline psa_status_t psa_driver_wrapper_sign_hash(
+@@ -770,6 +815,18 @@ static inline psa_status_t psa_driver_wrapper_sign_hash(
              if( status != PSA_ERROR_NOT_SUPPORTED )
                  return( status );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -203,7 +202,7 @@ index 51bc5453e..49bf449de 100644
  #if defined (MBEDTLS_PSA_P256M_DRIVER_ENABLED)
              if( PSA_KEY_TYPE_IS_ECC( psa_get_key_type(attributes) ) &&
                  PSA_ALG_IS_RANDOMIZED_ECDSA(alg) &&
-@@ -856,6 +912,17 @@ static inline psa_status_t psa_driver_wrapper_verify_hash(
+@@ -856,6 +913,17 @@ static inline psa_status_t psa_driver_wrapper_verify_hash(
              if( status != PSA_ERROR_NOT_SUPPORTED )
                  return( status );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -221,7 +220,7 @@ index 51bc5453e..49bf449de 100644
  #if defined (MBEDTLS_PSA_P256M_DRIVER_ENABLED)
              if( PSA_KEY_TYPE_IS_ECC( psa_get_key_type(attributes) ) &&
                  PSA_ALG_IS_ECDSA(alg) &&
-@@ -1227,6 +1294,12 @@ static inline psa_status_t psa_driver_wrapper_generate_key(
+@@ -1227,6 +1295,12 @@ static inline psa_status_t psa_driver_wrapper_generate_key(
                  if( status != PSA_ERROR_NOT_SUPPORTED )
                      break;
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -234,7 +233,7 @@ index 51bc5453e..49bf449de 100644
  #if defined(MBEDTLS_PSA_P256M_DRIVER_ENABLED)
                  if( PSA_KEY_TYPE_IS_ECC( psa_get_key_type(attributes) ) &&
                      psa_get_key_type(attributes) == PSA_KEY_TYPE_ECC_KEY_PAIR(PSA_ECC_FAMILY_SECP_R1) &&
-@@ -1491,6 +1564,20 @@ static inline psa_status_t psa_driver_wrapper_cipher_encrypt(
+@@ -1522,6 +1596,20 @@ static inline psa_status_t psa_driver_wrapper_cipher_encrypt(
              if( status != PSA_ERROR_NOT_SUPPORTED )
                  return( status );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -255,7 +254,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
  
  #if defined(MBEDTLS_PSA_BUILTIN_CIPHER)
-@@ -1582,6 +1669,18 @@ static inline psa_status_t psa_driver_wrapper_cipher_decrypt(
+@@ -1613,6 +1701,18 @@ static inline psa_status_t psa_driver_wrapper_cipher_decrypt(
              if( status != PSA_ERROR_NOT_SUPPORTED )
                  return( status );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -274,7 +273,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
  
  #if defined(MBEDTLS_PSA_BUILTIN_CIPHER)
-@@ -1662,6 +1761,16 @@ static inline psa_status_t psa_driver_wrapper_cipher_encrypt_setup(
+@@ -1693,6 +1793,16 @@ static inline psa_status_t psa_driver_wrapper_cipher_encrypt_setup(
              if( status != PSA_ERROR_NOT_SUPPORTED )
                  return( status );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -291,7 +290,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
  #if defined(MBEDTLS_PSA_BUILTIN_CIPHER)
              /* Fell through, meaning no accelerator supports this operation */
-@@ -1738,6 +1847,16 @@ static inline psa_status_t psa_driver_wrapper_cipher_decrypt_setup(
+@@ -1769,6 +1879,16 @@ static inline psa_status_t psa_driver_wrapper_cipher_decrypt_setup(
              if( status != PSA_ERROR_NOT_SUPPORTED )
                  return( status );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -308,7 +307,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
  #if defined(MBEDTLS_PSA_BUILTIN_CIPHER)
              /* Fell through, meaning no accelerator supports this operation */
-@@ -1807,6 +1926,12 @@ static inline psa_status_t psa_driver_wrapper_cipher_set_iv(
+@@ -1838,6 +1958,12 @@ static inline psa_status_t psa_driver_wrapper_cipher_set_iv(
                          &operation->ctx.opaque_test_driver_ctx,
                          iv, iv_length ) );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -321,7 +320,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
      }
  
-@@ -1850,6 +1975,13 @@ static inline psa_status_t psa_driver_wrapper_cipher_update(
+@@ -1881,6 +2007,13 @@ static inline psa_status_t psa_driver_wrapper_cipher_update(
                          input, input_length,
                          output, output_size, output_length ) );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -335,7 +334,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
      }
  
-@@ -1890,6 +2022,12 @@ static inline psa_status_t psa_driver_wrapper_cipher_finish(
+@@ -1921,6 +2054,12 @@ static inline psa_status_t psa_driver_wrapper_cipher_finish(
                          &operation->ctx.opaque_test_driver_ctx,
                          output, output_size, output_length ) );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -348,7 +347,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
      }
  
-@@ -1930,6 +2068,15 @@ static inline psa_status_t psa_driver_wrapper_cipher_abort(
+@@ -1961,6 +2100,15 @@ static inline psa_status_t psa_driver_wrapper_cipher_abort(
                  sizeof( operation->ctx.opaque_test_driver_ctx ) );
              return( status );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -364,7 +363,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
      }
  
-@@ -1951,12 +2098,24 @@ static inline psa_status_t psa_driver_wrapper_hash_compute(
+@@ -1982,12 +2130,24 @@ static inline psa_status_t psa_driver_wrapper_hash_compute(
      psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
  
      /* Try accelerators first */
@@ -390,7 +389,7 @@ index 51bc5453e..49bf449de 100644
  
      /* If software fallback is compiled in, try fallback */
  #if defined(MBEDTLS_PSA_BUILTIN_HASH)
-@@ -1983,6 +2142,7 @@ static inline psa_status_t psa_driver_wrapper_hash_setup(
+@@ -2014,6 +2174,7 @@ static inline psa_status_t psa_driver_wrapper_hash_setup(
      psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
  
      /* Try setup on accelerators first */
@@ -398,7 +397,7 @@ index 51bc5453e..49bf449de 100644
  #if defined(PSA_CRYPTO_DRIVER_TEST)
      status = mbedtls_test_transparent_hash_setup(
                  &operation->ctx.test_driver_ctx, alg );
-@@ -1991,7 +2151,18 @@ static inline psa_status_t psa_driver_wrapper_hash_setup(
+@@ -2022,7 +2183,18 @@ static inline psa_status_t psa_driver_wrapper_hash_setup(
  
      if( status != PSA_ERROR_NOT_SUPPORTED )
          return( status );
@@ -418,7 +417,7 @@ index 51bc5453e..49bf449de 100644
  
      /* If software fallback is compiled in, try fallback */
  #if defined(MBEDTLS_PSA_BUILTIN_HASH)
-@@ -2021,13 +2192,23 @@ static inline psa_status_t psa_driver_wrapper_hash_clone(
+@@ -2052,13 +2224,23 @@ static inline psa_status_t psa_driver_wrapper_hash_clone(
              return( mbedtls_psa_hash_clone( &source_operation->ctx.mbedtls_ctx,
                                              &target_operation->ctx.mbedtls_ctx ) );
  #endif
@@ -443,7 +442,7 @@ index 51bc5453e..49bf449de 100644
          default:
              (void) target_operation;
              return( PSA_ERROR_BAD_STATE );
-@@ -2046,12 +2227,20 @@ static inline psa_status_t psa_driver_wrapper_hash_update(
+@@ -2077,12 +2259,20 @@ static inline psa_status_t psa_driver_wrapper_hash_update(
              return( mbedtls_psa_hash_update( &operation->ctx.mbedtls_ctx,
                                               input, input_length ) );
  #endif
@@ -465,7 +464,7 @@ index 51bc5453e..49bf449de 100644
          default:
              (void) input;
              (void) input_length;
-@@ -2072,12 +2261,20 @@ static inline psa_status_t psa_driver_wrapper_hash_finish(
+@@ -2103,12 +2293,20 @@ static inline psa_status_t psa_driver_wrapper_hash_finish(
              return( mbedtls_psa_hash_finish( &operation->ctx.mbedtls_ctx,
                                               hash, hash_size, hash_length ) );
  #endif
@@ -487,7 +486,7 @@ index 51bc5453e..49bf449de 100644
          default:
              (void) hash;
              (void) hash_size;
-@@ -2095,11 +2292,18 @@ static inline psa_status_t psa_driver_wrapper_hash_abort(
+@@ -2126,11 +2324,18 @@ static inline psa_status_t psa_driver_wrapper_hash_abort(
          case PSA_CRYPTO_MBED_TLS_DRIVER_ID:
              return( mbedtls_psa_hash_abort( &operation->ctx.mbedtls_ctx ) );
  #endif
@@ -507,7 +506,7 @@ index 51bc5453e..49bf449de 100644
          default:
              return( PSA_ERROR_BAD_STATE );
      }
-@@ -2273,6 +2477,17 @@ static inline psa_status_t psa_driver_wrapper_aead_encrypt(
+@@ -2304,6 +2509,17 @@ static inline psa_status_t psa_driver_wrapper_aead_encrypt(
              if( status != PSA_ERROR_NOT_SUPPORTED )
                  return( status );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -525,7 +524,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
  
              /* Fell through, meaning no accelerator supports this operation */
-@@ -2338,6 +2553,17 @@ static inline psa_status_t psa_driver_wrapper_aead_decrypt(
+@@ -2369,6 +2585,17 @@ static inline psa_status_t psa_driver_wrapper_aead_decrypt(
              if( status != PSA_ERROR_NOT_SUPPORTED )
                  return( status );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -543,7 +542,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
  
              /* Fell through, meaning no accelerator supports this operation */
-@@ -2399,6 +2625,15 @@ static inline psa_status_t psa_driver_wrapper_aead_encrypt_setup(
+@@ -2430,6 +2657,15 @@ static inline psa_status_t psa_driver_wrapper_aead_encrypt_setup(
              if( status != PSA_ERROR_NOT_SUPPORTED )
                  return( status );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -559,7 +558,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
  
              /* Fell through, meaning no accelerator supports this operation */
-@@ -2457,6 +2692,16 @@ static inline psa_status_t psa_driver_wrapper_aead_decrypt_setup(
+@@ -2488,6 +2724,16 @@ static inline psa_status_t psa_driver_wrapper_aead_decrypt_setup(
              if( status != PSA_ERROR_NOT_SUPPORTED )
                  return( status );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -576,7 +575,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
  
              /* Fell through, meaning no accelerator supports this operation */
-@@ -2508,6 +2753,12 @@ static inline psa_status_t psa_driver_wrapper_aead_set_nonce(
+@@ -2539,6 +2785,12 @@ static inline psa_status_t psa_driver_wrapper_aead_set_nonce(
          /* Add cases for opaque driver here */
  
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -589,7 +588,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
      }
  
-@@ -2542,6 +2793,12 @@ static inline psa_status_t psa_driver_wrapper_aead_set_lengths(
+@@ -2573,6 +2825,12 @@ static inline psa_status_t psa_driver_wrapper_aead_set_lengths(
          /* Add cases for opaque driver here */
  
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -602,7 +601,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
      }
  
-@@ -2576,6 +2833,12 @@ static inline psa_status_t psa_driver_wrapper_aead_update_ad(
+@@ -2607,6 +2865,12 @@ static inline psa_status_t psa_driver_wrapper_aead_update_ad(
          /* Add cases for opaque driver here */
  
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -615,7 +614,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
      }
  
-@@ -2615,6 +2878,13 @@ static inline psa_status_t psa_driver_wrapper_aead_update(
+@@ -2646,6 +2910,13 @@ static inline psa_status_t psa_driver_wrapper_aead_update(
          /* Add cases for opaque driver here */
  
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -629,7 +628,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
      }
  
-@@ -2659,6 +2929,13 @@ static inline psa_status_t psa_driver_wrapper_aead_finish(
+@@ -2690,6 +2961,13 @@ static inline psa_status_t psa_driver_wrapper_aead_finish(
          /* Add cases for opaque driver here */
  
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -643,7 +642,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
      }
  
-@@ -2723,6 +3000,13 @@ static inline psa_status_t psa_driver_wrapper_aead_verify(
+@@ -2754,6 +3032,13 @@ static inline psa_status_t psa_driver_wrapper_aead_verify(
          /* Add cases for opaque driver here */
  
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -657,7 +656,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
      }
  
-@@ -2755,6 +3039,11 @@ static inline psa_status_t psa_driver_wrapper_aead_abort(
+@@ -2786,6 +3071,11 @@ static inline psa_status_t psa_driver_wrapper_aead_abort(
          /* Add cases for opaque driver here */
  
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -669,7 +668,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
      }
  
-@@ -2797,6 +3086,12 @@ static inline psa_status_t psa_driver_wrapper_mac_compute(
+@@ -2828,6 +3118,12 @@ static inline psa_status_t psa_driver_wrapper_mac_compute(
              if( status != PSA_ERROR_NOT_SUPPORTED )
                  return( status );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -682,7 +681,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
  #if defined(MBEDTLS_PSA_BUILTIN_MAC)
              /* Fell through, meaning no accelerator supports this operation */
-@@ -2868,6 +3163,15 @@ static inline psa_status_t psa_driver_wrapper_mac_sign_setup(
+@@ -2899,6 +3195,15 @@ static inline psa_status_t psa_driver_wrapper_mac_sign_setup(
              if( status != PSA_ERROR_NOT_SUPPORTED )
                  return( status );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -698,7 +697,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
  #if defined(MBEDTLS_PSA_BUILTIN_MAC)
              /* Fell through, meaning no accelerator supports this operation */
-@@ -2943,6 +3247,15 @@ static inline psa_status_t psa_driver_wrapper_mac_verify_setup(
+@@ -2974,6 +3279,15 @@ static inline psa_status_t psa_driver_wrapper_mac_verify_setup(
              if( status != PSA_ERROR_NOT_SUPPORTED )
                  return( status );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -714,7 +713,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
  #if defined(MBEDTLS_PSA_BUILTIN_MAC)
              /* Fell through, meaning no accelerator supports this operation */
-@@ -3010,6 +3323,10 @@ static inline psa_status_t psa_driver_wrapper_mac_update(
+@@ -3041,6 +3355,10 @@ static inline psa_status_t psa_driver_wrapper_mac_update(
                          &operation->ctx.opaque_test_driver_ctx,
                          input, input_length ) );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -725,7 +724,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
          default:
              (void) input;
-@@ -3044,6 +3361,11 @@ static inline psa_status_t psa_driver_wrapper_mac_sign_finish(
+@@ -3075,6 +3393,11 @@ static inline psa_status_t psa_driver_wrapper_mac_sign_finish(
                          &operation->ctx.opaque_test_driver_ctx,
                          mac, mac_size, mac_length ) );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -737,7 +736,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
          default:
              (void) mac;
-@@ -3078,6 +3400,12 @@ static inline psa_status_t psa_driver_wrapper_mac_verify_finish(
+@@ -3109,6 +3432,12 @@ static inline psa_status_t psa_driver_wrapper_mac_verify_finish(
                          &operation->ctx.opaque_test_driver_ctx,
                          mac, mac_length ) );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -750,7 +749,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
          default:
              (void) mac;
-@@ -3105,6 +3433,10 @@ static inline psa_status_t psa_driver_wrapper_mac_abort(
+@@ -3136,6 +3465,10 @@ static inline psa_status_t psa_driver_wrapper_mac_abort(
              return( mbedtls_test_opaque_mac_abort(
                          &operation->ctx.opaque_test_driver_ctx ) );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -761,7 +760,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
          default:
              return( PSA_ERROR_INVALID_ARGUMENT );
-@@ -3142,6 +3474,20 @@ static inline psa_status_t psa_driver_wrapper_asymmetric_encrypt(
+@@ -3173,6 +3506,20 @@ static inline psa_status_t psa_driver_wrapper_asymmetric_encrypt(
              if( status != PSA_ERROR_NOT_SUPPORTED )
                  return( status );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -782,7 +781,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
              return( mbedtls_psa_asymmetric_encrypt( attributes,
                          key_buffer, key_buffer_size, alg, input, input_length,
-@@ -3203,6 +3549,20 @@ static inline psa_status_t psa_driver_wrapper_asymmetric_decrypt(
+@@ -3234,6 +3581,20 @@ static inline psa_status_t psa_driver_wrapper_asymmetric_decrypt(
              if( status != PSA_ERROR_NOT_SUPPORTED )
                  return( status );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -803,7 +802,7 @@ index 51bc5453e..49bf449de 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
              return( mbedtls_psa_asymmetric_decrypt( attributes,
                          key_buffer, key_buffer_size, alg,input, input_length,
-@@ -3270,6 +3630,18 @@ static inline psa_status_t psa_driver_wrapper_key_agreement(
+@@ -3301,6 +3662,18 @@ static inline psa_status_t psa_driver_wrapper_key_agreement(
              if( status != PSA_ERROR_NOT_SUPPORTED )
                  return( status );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
@@ -823,7 +822,7 @@ index 51bc5453e..49bf449de 100644
              if( PSA_KEY_TYPE_IS_ECC( psa_get_key_type(attributes) ) &&
                  PSA_ALG_IS_ECDH(alg) &&
 diff --git a/core/psa_crypto_driver_wrappers_no_static.c b/core/psa_crypto_driver_wrappers_no_static.c
-index 14d695d2a..0b179217a 100644
+index 14d695d2a..1681ec6db 100644
 --- a/core/psa_crypto_driver_wrappers_no_static.c
 +++ b/core/psa_crypto_driver_wrappers_no_static.c
 @@ -61,6 +61,16 @@
@@ -870,14 +869,6 @@ index 14d695d2a..0b179217a 100644
 +
  #if (defined(MBEDTLS_PSA_P256M_DRIVER_ENABLED) )
              status = p256_transparent_export_public_key
-                 (attributes,
-@@ -176,7 +200,6 @@ psa_status_t psa_driver_wrapper_export_public_key(
-                 return( status );
- #endif
- 
--
- #if (defined(PSA_CRYPTO_DRIVER_TEST) )
-             status = mbedtls_test_transparent_export_public_key
                  (attributes,
 diff --git a/include/psa/crypto_driver_contexts_composites.h b/include/psa/crypto_driver_contexts_composites.h
 index e2fd473ca..9fe770415 100644

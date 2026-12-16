@@ -1,4 +1,4 @@
-From 7bd966654cc878908472d080e65c680f7273c53b Mon Sep 17 00:00:00 2001
+From e48b0ea76e440f2a197cfb1b1aa1bd9d8944deb0 Mon Sep 17 00:00:00 2001
 From: Amjad Ouled-Ameur <amjad.ouled-ameur@arm.com>
 Date: Thu, 12 Mar 2026 13:41:43 +0000
 Subject: [PATCH 07/18] psa: mac: only call memset if key_length is less than
@@ -13,6 +13,7 @@ destination address.
 Instead, only call memset if key_length is less than block_size.
 
 Signed-off-by: Amjad Ouled-Ameur <amjad.ouled-ameur@arm.com>
+(cherry picked from commit fcf729af0df9bea470422812eb6f75e2c73cb250)
 ---
  drivers/builtin/src/psa_crypto_mac.c | 10 ++++++++--
  1 file changed, 8 insertions(+), 2 deletions(-)

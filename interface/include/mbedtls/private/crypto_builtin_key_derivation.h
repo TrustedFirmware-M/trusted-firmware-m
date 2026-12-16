@@ -186,6 +186,10 @@ typedef struct
     /* The block size depends on the key type and bits */
     size_t block_size;
 
+    /* Unread bytes from the last generated CMAC block. */
+    uint8_t MBEDTLS_PRIVATE(output_block)[PSA_MAC_MAX_SIZE];
+    size_t MBEDTLS_PRIVATE(bytes_available);
+
     /* Label, unless omitted, must be passed after the key */
     size_t MBEDTLS_PRIVATE(label_length);
 
@@ -193,7 +197,7 @@ typedef struct
     size_t MBEDTLS_PRIVATE(context_length);
 
     /* Derivation state */
-    bool capacity_set; /* capacity must be set only once */
+    bool capacity_set; /* The capacity encoded in the derivation is fixed. */
     enum sp800_108_counter_cmac_state MBEDTLS_PRIVATE(state);
     size_t MBEDTLS_PRIVATE(counter); /* 1-based */
 } psa_sp800_108_cmac_key_derivation_t;

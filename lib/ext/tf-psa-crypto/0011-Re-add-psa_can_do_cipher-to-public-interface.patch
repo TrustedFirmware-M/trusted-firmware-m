@@ -1,4 +1,4 @@
-From 488ab4cce2e27094ba401dfc318f8718adef7486 Mon Sep 17 00:00:00 2001
+From 4b922fa5e1144cf23b7ea6cd95673dddf821e1b0 Mon Sep 17 00:00:00 2001
 From: David Vincze <david.vincze@arm.com>
 Date: Thu, 12 Mar 2026 13:41:43 +0000
 Subject: [PATCH 11/18] Re-add psa_can_do_cipher() to public interface
@@ -7,6 +7,7 @@ Its prototype was removed from the public interface by 327c9c0.
 TF-M keeps using this function - add again to avoid build errors.
 
 Signed-off-by: David Vincze <david.vincze@arm.com>
+(cherry picked from commit 0a6ca1d517bc4c7e452a2b1109e05810297ffaa6)
 ---
  include/psa/crypto_compat.h | 11 +++++++++++
  1 file changed, 11 insertions(+)

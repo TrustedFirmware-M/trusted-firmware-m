@@ -119,6 +119,7 @@ target_include_directories(bl2_crypto
         ${TF_PSA_CRYPTO_PATH}/utilities
         ${TF_PSA_CRYPTO_PATH}/drivers/builtin/include
         ${TF_PSA_CRYPTO_PATH}/drivers/builtin/src
+        ${TF_PSA_CRYPTO_PATH}/drivers/pqcp/include
         ${CMAKE_CURRENT_SOURCE_DIR}/ext/mcuboot/include
 )
 
