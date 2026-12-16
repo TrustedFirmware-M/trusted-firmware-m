@@ -928,12 +928,9 @@ static psa_status_t psa_sp800_108_counter_cmac_read(psa_sp800_108_cmac_key_deriv
                                                     size_t output_length)
 {
 
-    const size_t num_blocks = PSA_ROUND_UP_TO_MULTIPLE(kdf->block_size, output_length) /
-                                kdf->block_size;
-    const size_t unaligned_block_size = output_length % kdf->block_size;
     psa_status_t status;
 
-    if (!num_blocks) {
+    if (output_length == 0) {
         /* Nothing to do */
         return PSA_SUCCESS;
     }
@@ -979,43 +976,35 @@ static psa_status_t psa_sp800_108_counter_cmac_read(psa_sp800_108_cmac_key_deriv
         kdf->state = SP800_108_COUNTER_CMAC_STATE_OUTPUT;
     }
 
-    for (size_t block = 0; block < num_blocks; block++) {
-        uint8_t tmp_tag[PSA_MAC_MAX_SIZE]; /* used only for the last partial block */
-        uint8_t *dst_ptr = (uint8_t *)output + block * kdf->block_size;
+    while (output_length != 0) {
+        if (kdf->bytes_available == 0) {
+            size_t mac_len = 0;
 
-        const bool is_last = (block == (num_blocks - 1));
-        const size_t last_copy_size = (is_last && unaligned_block_size > 0)
-                                          ? unaligned_block_size
-                                          : kdf->block_size;
-        const bool is_partial = (last_copy_size != kdf->block_size);
+            /* Generate a block only after consuming the previous one. */
+            MBEDTLS_PUT_UINT32_BE(kdf->counter, kdf->inputs,
+                                  SP800_108_INPUT_INTERATION_COUNTER_OFFSET(kdf));
 
-        uint8_t *mac_out = is_partial ? tmp_tag : dst_ptr;
-        size_t mac_len = 0;
+            status = psa_mac_compute(kdf->key, PSA_ALG_CMAC,
+                                      kdf->inputs, SP800_108_INPUT_LENGTH(kdf),
+                                      kdf->output_block, kdf->block_size, &mac_len);
+            if (status != PSA_SUCCESS) {
+                return status;
+            }
 
-        /* Copy counter in BE to the input buffer */
-        MBEDTLS_PUT_UINT32_BE(kdf->counter,
-                              kdf->inputs,
-                              SP800_108_INPUT_INTERATION_COUNTER_OFFSET(kdf));
-
-        status = psa_mac_compute(kdf->key,
-                                 PSA_ALG_CMAC,
-                                 kdf->inputs,
-                                 SP800_108_INPUT_LENGTH(kdf),
-                                 mac_out,
-                                 kdf->block_size,
-                                 &mac_len);
-        if (status != PSA_SUCCESS) {
-            return status;
+            assert(mac_len == kdf->block_size);
+            kdf->counter++;
+            kdf->bytes_available = kdf->block_size;
         }
 
-        assert(mac_len == kdf->block_size);
+        size_t copy_size = output_length;
 
-        if (is_partial) {
-            /* copy only requested bytes into output */
-            memcpy(dst_ptr, mac_out, last_copy_size);
+        if (copy_size > kdf->bytes_available) {
+            copy_size = kdf->bytes_available;
         }
-
-        kdf->counter++;
+        memcpy(output, kdf->output_block + kdf->block_size - kdf->bytes_available, copy_size);
+        output += copy_size;
+        output_length -= copy_size;
+        kdf->bytes_available -= copy_size;
     }
 
     return PSA_SUCCESS;
