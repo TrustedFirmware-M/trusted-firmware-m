@@ -21,6 +21,7 @@ target_sources(tfm_sprt
         $<$<C_COMPILER_ID:GNU>:${CMAKE_SOURCE_DIR}/platform/ext/common/syscalls_stub.c>
     PRIVATE
         assert.c
+        crt_memchr.c
         crt_memcmp.c
         crt_memmove.c
         crt_strnlen.c
