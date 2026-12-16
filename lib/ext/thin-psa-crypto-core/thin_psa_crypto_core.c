@@ -445,11 +445,7 @@ EXTERNAL_PSA_API(psa_hash_compute,
 {
     psa_status_t status;
 
-    if (!input_length) {
-        FIH_RET(PSA_SUCCESS);
-    }
-
-    assert(input != NULL);
+    assert((input != NULL) || (input_length == 0));
     assert(hash != NULL);
     assert(hash_size != 0);
     assert(hash_length != NULL);
