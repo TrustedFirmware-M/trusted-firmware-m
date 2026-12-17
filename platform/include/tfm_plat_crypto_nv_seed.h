@@ -17,7 +17,7 @@
 #define TFM_CRYPTO_NV_SEED_FAILED  -1
 
 /**
- * \brief Provision Seed to NV storage. Fails if a seed is already in storage.
+ * \brief Provision Seed to NV storage if it is not already present.
  *
  * \return Return TFM_CRYPTO_NV_SEED_SUCCESS on success,
  *         or TFM_CRYPTO_NV_SEED_FAILED on failure.

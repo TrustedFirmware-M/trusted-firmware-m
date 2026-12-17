@@ -18,13 +18,19 @@
 int tfm_plat_crypto_provision_entropy_seed(void)
 {
     enum tfm_plat_err_t plat_err;
+    struct psa_storage_info_t info;
+    psa_status_t status;
     int err;
     uint8_t buf[NV_SEED_SIZE];
 
     /* If the seed is already provisioned, then return successfully */
-    err = tfm_plat_crypto_nv_seed_read(buf, sizeof(buf));
-    if (err == TFM_CRYPTO_NV_SEED_SUCCESS) {
-        return err;
+    status = psa_its_get_info(NV_SEED_FILE_ID, &info);
+    if (status == PSA_SUCCESS) {
+        return TFM_CRYPTO_NV_SEED_SUCCESS;
+    }
+
+    if (status != PSA_ERROR_DOES_NOT_EXIST) {
+        return TFM_CRYPTO_NV_SEED_FAILED;
     }
 
     plat_err = tfm_plat_otp_read(PLAT_OTP_ID_ENTROPY_SEED, sizeof(buf), buf);
