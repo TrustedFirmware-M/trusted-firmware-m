@@ -18,6 +18,7 @@
 #include <string.h>
 #include <stdbool.h>
 #include "fih.h"
+#include "platform_helpers.h"
 
 /* This module includes the driver_wrappers which assumes that private access to the
  * fields of implementation structures is enabled through the following defined macro
@@ -1001,7 +1002,22 @@ static psa_status_t psa_sp800_108_counter_cmac_read(psa_sp800_108_cmac_key_deriv
         if (copy_size > kdf->bytes_available) {
             copy_size = kdf->bytes_available;
         }
-        memcpy(output, kdf->output_block + kdf->block_size - kdf->bytes_available, copy_size);
+
+        const uint8_t *src = kdf->output_block + kdf->block_size - kdf->bytes_available;
+        size_t word_bytes = 0;
+
+        if (copy_size >= sizeof(uint32_t) &&
+            ((uintptr_t)output | (uintptr_t)src) % sizeof(uint32_t) == 0) {
+            const size_t word_count = copy_size / sizeof(uint32_t);
+
+            __platform_word_copy((uint32_t *)output, (const uint32_t *)src, word_count);
+            word_bytes = word_count * sizeof(uint32_t);
+        }
+
+        if (word_bytes < copy_size) {
+            memcpy(output + word_bytes, src + word_bytes, copy_size - word_bytes);
+        }
+
         output += copy_size;
         output_length -= copy_size;
         kdf->bytes_available -= copy_size;

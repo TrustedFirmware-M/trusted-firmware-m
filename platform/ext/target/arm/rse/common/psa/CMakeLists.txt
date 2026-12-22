@@ -31,6 +31,8 @@ target_sources(bl1_1_psa_crypto
 target_link_libraries(bl1_1_psa_crypto
     PUBLIC
         bl1_cc3xx_psa_driver_api
+    PRIVATE
+        platform_region_defs
 )
 
 target_link_libraries(bl1_cc3xx_psa_driver_api

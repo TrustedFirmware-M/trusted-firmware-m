@@ -80,6 +80,8 @@ target_compile_definitions(platform_region_defs
         $<$<BOOL:${RSE_SKU_ENABLED}>:RSE_SKU_ENABLED>
         $<$<BOOL:${RSE_SUBPLATFORM_BOOT_MEASUREMENTS}>:RSE_SUBPLATFORM_BOOT_MEASUREMENTS>
         $<$<BOOL:${RSE_HAS_SE_DEV_SOFT_LCS}>:RSE_HAS_SE_DEV_SOFT_LCS>
+        PLATFORM_INCLUDE_FILE="dpa_hardened_word_copy.h"
+        PLATFORM_WORD_COPY=dpa_hardened_word_copy
 )
 
 target_link_options(platform_region_defs
